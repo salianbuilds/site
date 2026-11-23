@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites for small businesses — Chirag</title>
+<meta name="description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price agreed upfront: enquiry forms, a database, online payments and a site you own.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://chiragisded.github.io/website-samples/files/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Websites for small businesses — Chirag">
+<meta property="og:description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price, agreed before I start.">
+<meta property="og:url" content="https://chiragisded.github.io/website-samples/files/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Websites for small businesses — Chirag">
+<meta name="twitter:description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price, agreed before I start.">
 <!--
   ─────────────────────────────────────────────────────────────
   NOTHING LEFT TO CHANGE — the page is ready to send.
@@ -30,7 +41,7 @@
     --text:#eceae4;
     --muted:#9d9f98;
     --accent:#c8f24e;
-    --radius:18px;
+    --radius:4px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -44,6 +55,13 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
+  ::selection{background:rgba(200,242,78,.24);color:#0d0f0d}
+  :where(a,button,summary,input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  main{counter-reset:sec}
+  section{counter-increment:sec}
+  .kicker::before{content:counter(sec,decimal-leading-zero) " — ";color:var(--muted)}
+  .about .kicker::before{content:none}
+  p{text-wrap:pretty}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
 
@@ -56,13 +74,13 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px 2px rgba(200,242,78,.55)}
+  .dot{width:8px;height:8px;border-radius:2px;background:var(--accent)}
   .navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
   .navlinks a{text-decoration:none;transition:color .2s}
   .navlinks a:hover{color:var(--text)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:13px 22px;border-radius:999px;font-size:15px;font-weight:500;
+    padding:13px 22px;border-radius:3px;font-size:15px;font-weight:500;
     text-decoration:none;border:1px solid transparent;transition:transform .18s ease, background .2s, color .2s, border-color .2s;
     white-space:nowrap;
   }
@@ -83,12 +101,13 @@
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;
     font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin-bottom:30px;
+    border:1px solid var(--line);border-radius:2px;padding:7px 14px;margin-bottom:30px;
   }
   h1{
-    font-size:clamp(2.5rem,6.2vw,4.6rem);
-    line-height:1.03;letter-spacing:-.035em;font-weight:500;
-    margin:0 0 26px;max-width:17ch;
+    font-family:'Instrument Serif',Georgia,serif;font-weight:400;
+    font-size:clamp(2.9rem,6.6vw,5rem);
+    line-height:1;letter-spacing:-.018em;
+    margin:0 0 24px;max-width:16ch;
   }
   h1 em{font-style:italic;color:var(--accent)}
   .lede{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#c3c4bd;max-width:56ch;margin:0 0 38px}
@@ -107,13 +126,14 @@
   section{padding:88px 0}
   .sec-head{max-width:640px;margin-bottom:52px}
   .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-  h2{font-size:clamp(1.85rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:0 0 16px}
+  h2{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.04;letter-spacing:-.012em;font-weight:400;margin:0 0 16px}
   .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  /* one hairline-divided block, not three floating cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--line);border-radius:var(--radius);background:var(--line);overflow:hidden}
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:30px 28px;display:flex;flex-direction:column;
+    background:var(--ink);
+    padding:34px 30px;display:flex;flex-direction:column;
   }
   .card h3{font-size:19.5px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
   .card .tag{font-size:12.5px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
@@ -136,7 +156,7 @@
   /* about */
   .about{
     display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
-    border:1px solid var(--line);border-radius:24px;padding:46px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:46px;background:transparent;
   }
   .about h2{margin-bottom:18px}
   .about p{color:#c6c7c0;margin:0 0 14px;font-size:16px}
@@ -177,10 +197,9 @@
   /* contact */
   .contact{
     position:relative;overflow:hidden;text-align:center;
-    border:1px solid var(--line);border-radius:26px;padding:74px 32px;
-    background:
-      radial-gradient(70% 120% at 50% 0%, rgba(200,242,78,.13), transparent 65%),
-      var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:68px 32px;
+    background:var(--card);
+    box-shadow:inset 0 1px 0 rgba(200,242,78,.22);
   }
   .contact h2{max-width:20ch;margin:0 auto 18px}
   .contact p{color:var(--muted);margin:0 auto 34px;max-width:52ch}
@@ -196,7 +215,7 @@
     .strip{grid-template-columns:1fr 1fr}
     .about{grid-template-columns:1fr;gap:32px;padding:32px}
     section{padding:64px 0}
-    .hero{padding:64px 0 48px}
+    .hero{padding:64px 24px 48px}
     .contact{padding:56px 22px}
   }
   @media (max-width:520px){
@@ -204,7 +223,37 @@
     .costs li{flex-direction:column;gap:6px;padding:18px 20px}
     .contact .btn{width:100%;margin:0 0 12px}
   }
+  /* sticky mobile quote bar */
+  .sticky-cta{display:none}
+  @media (max-width:700px){
+    .sticky-cta{
+      display:flex;align-items:center;justify-content:center;
+      position:fixed;left:16px;right:16px;bottom:8px;z-index:60;
+      padding:8px 14px;border-radius:3px;
+      background:var(--accent);color:#101405;
+      font-size:14px;line-height:1.3;font-weight:600;text-decoration:none;
+      box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 1px rgba(200,242,78,.35);
+    }
+    body{padding-bottom:66px}
+    .nav .btn{display:none}
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Chirag — websites for small businesses",
+  "description": "Websites for small businesses in Mumbai and Navi Mumbai. Fixed-price builds, with enquiry forms, bookings, databases and online payments.",
+  "url": "https://chiragisded.github.io/website-samples/files/",
+  "telephone": "+919004910077",
+  "areaServed": [
+    { "@type": "City", "name": "Mumbai" },
+    { "@type": "City", "name": "Navi Mumbai" }
+  ],
+  "serviceType": ["Small business website", "Website with database", "Online payments and booking website"],
+  "priceRange": "₹12,000 - ₹55,000"
+}
+</script>
 </head>
 <body>
 
@@ -213,7 +262,7 @@
     <a class="brand" href="#top"><span class="dot"></span>Chirag</a>
     <nav class="navlinks">
       <a href="#services">What I build</a>
-      <a href="#prices">Prices</a>
+      <a href="#about">About</a>
       <a href="#running">Running costs</a>
       <a href="demos/index.html">Sample sites</a>
       <a href="#how">How it works</a>
@@ -275,10 +324,11 @@
           <p class="small">When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
           <ul>
             <li>Everything in the first package</li>
-            <li>Form submissions saved to a database you can search</li>
-            <li>Booking or enquiry calendar, with email alerts</li>
-            <li>Export your customer list to Excel any time</li>
-            <li>Simple login area for your staff</li>
+            <li>Enquiries saved to a database, not just an inbox</li>
+            <li>Database set up in your name — Supabase, Firebase or MySQL</li>
+            <li>I show you how to view, search and export your enquiries</li>
+            <li>Email alert to you for every new enquiry</li>
+            <li>A staff login area can be added — we scope it on the call</li>
           </ul>
           <p class="price"><b>From ₹35,000</b>One-off. Includes 30 days of fixes after launch.</p>
         </div>
@@ -286,13 +336,15 @@
         <div class="card">
           <p class="tag">Get paid online</p>
           <h3>Selling and payments</h3>
-          <p class="small">For anyone taking bookings, deposits, orders or subscriptions without a shop till.</p>
+          <p class="small">For anyone taking deposits or orders online, without a shop till.</p>
           <ul>
-            <li>Payments through Razorpay or PayU — UPI, cards and netbanking</li>
-            <li>Deposits, fixed-price services or a small shop</li>
-            <li>Automatic receipts and confirmation emails</li>
-            <li>Orders and payments in one dashboard</li>
-            <li>Refunds handled without calling anyone</li>
+            <li>A proper business website (the first package) — 4–6 pages, contact form, Google listing for the business name</li>
+            <li>Razorpay or PayU set up in your name — UPI, cards and netbanking</li>
+            <li>Deposits, fixed-price services or a small order</li>
+            <li>Orders saved in a database in your name (the same database from the second package, or your existing one)</li>
+            <li>Receipts and confirmation emails sent by the gateway</li>
+            <li>Orders and payments you can see in the gateway dashboard</li>
+            <li>Refunds you can issue yourself from the same dashboard</li>
           </ul>
           <p class="price"><b>From ₹55,000</b>One-off. Payment gateway fees are charged by them, not by me.</p>
         </div>
@@ -332,7 +384,7 @@
     </div>
   </section>
 
-  <section id="prices">
+  <section id="about">
     <div class="wrap">
       <div class="about">
         <div>
@@ -390,7 +442,52 @@
         </li>
       </ul>
 
-      <p class="cost-note">In practice that's about <strong style="color:var(--text);font-weight:500">₹2,000 – ₹4,500 a year</strong> to keep a typical site running. My build fee is separate and one-off, and the gateway's 2% comes out of the sale, not your pocket.</p>
+      <p class="cost-note">In practice that's about <strong style="color:var(--text);font-weight:500">₹2,000 – ₹4,500 a year</strong> to keep a typical site running. My build fee is separate and one-off, and the payment gateway's fee is about 2.36% of each payment — 2% plus GST — deducted by the gateway from what you receive. That comes out of the sale, not out of your build fee.</p>
+    </div>
+  </section>
+
+  <section id="scope">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">What I don't do</p>
+        <h2>Three things that aren't in the price.</h2>
+        <p>Saying it here is faster than saying it on the call.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>No apps or logins in the base price</h3>
+          <p>These are websites. A staff or customer login area is a separate job, quoted separately.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>No writing or photography</h3>
+          <p>I build with your words and pictures. I'll tidy a rough draft, but I don't write your copy or shoot your shop.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>No monthly retainer unless you ask</h3>
+          <p>Thirty days of fixes come with the build. After that the site is yours, and the care plan is optional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Terms, in plain English</p>
+        <h2>How the money and the dates work.</h2>
+        <p>This is the whole agreement, not a summary of one.</p>
+      </div>
+      <ul class="costs">
+        <li><div><b>Half now, half at launch</b><small>50% to start the work, the rest when the site goes live.</small></div></li>
+        <li><div><b>One fixed price</b><small>The quote doesn't move unless you ask for something extra, and then I price that separately before doing it.</small></div></li>
+        <li><div><b>Two rounds of changes</b><small>A round is one list of changes, sent together. Two are included before launch.</small></div></li>
+        <li><div><b>If your words and photos are late</b><small>The launch date moves with them. I'll tell you the new date instead of leaving you guessing.</small></div></li>
+        <li><div><b>The first thirty days</b><small>Fixes are free: anything broken, or not as we agreed. New pages or new features are quoted.</small></div></li>
+        <li><div><b>If you want to stop</b><small>Tell me as soon as you can and we'll agree what's fair for the work done so far. After launch, the site and everything in it is yours.</small></div></li>
+      </ul>
     </div>
   </section>
 
@@ -415,7 +512,11 @@
       </details>
       <details>
         <summary>Can you take card payments?</summary>
-        <p>Yes. I set up Razorpay (or PayU) so customers can pay by UPI, card or netbanking — pay a deposit, or buy a package online. The gateway charges around 2% per transaction; that's their fee, not mine.</p>
+        <p>Yes. I set up Razorpay or PayU in your name, so customers can pay by UPI, card or netbanking — a deposit, a fixed price, or a small order. The gateway sends the receipt and confirmation email, and you can issue refunds from its own dashboard. It charges around 2% per transaction; that's their fee, not mine.</p>
+      </details>
+      <details>
+        <summary>Can my staff log in to the site?</summary>
+        <p>Yes, a staff login area can be added. It's quoted separately, because the work depends on what your staff need to see and do. We talk it through on the call.</p>
       </details>
       <details>
         <summary>I already have a website, but it's old. Can you redo it?</summary>
@@ -446,6 +547,8 @@
     <span>Mumbai &amp; Navi Mumbai · working with clients anywhere</span>
   </div>
 </footer>
+
+<a class="sticky-cta" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20a%20quote%20for%20a%20website">Get a free quote</a>
 
 </body>
 </html>
