@@ -645,6 +645,35 @@ html[data-lang="hi"] .build__archive p{font-family:var(--deva-body);line-height:
 .proof-note{margin-top:26px;color:var(--muted);font-size:13px;line-height:1.7}
 html[data-lang="hi"] .proof-note{font-family:var(--deva-body);line-height:1.9}
 
+.samples-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,28px);
+}
+.samples-grid>.build{grid-column:auto;min-width:0}
+.samples-grid>.build--wide{grid-column:auto;min-height:0}
+.samples-grid .build__shot{
+  display:block;aspect-ratio:16/10;max-height:none;
+  color:inherit;text-decoration:none;
+}
+.samples-grid .build__shot img{filter:none}
+.samples-grid .build__shot::after{
+  background:linear-gradient(180deg,transparent 58%,rgba(8,7,6,.38));
+  mix-blend-mode:normal;
+}
+.samples-grid .build__shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.samples-grid .build__view{
+  position:absolute;right:14px;bottom:14px;z-index:1;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:40px;padding:8px 12px;border:1px solid rgba(212,175,55,.55);
+  background:rgba(12,10,9,.9);color:var(--sand);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.samples-grid .build__shot:hover .build__view,
+.samples-grid .build__shot:focus-visible .build__view{
+  background:var(--gold);border-color:var(--gold);color:var(--bg-obsidian);
+}
+
 /* ───────────────────────────────────────────────────────────── epilogue */
 .epilogue{background:linear-gradient(180deg,transparent,rgba(19,16,28,.6) 12%,rgba(19,16,28,.75))}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:start;padding-bottom:clamp(48px,7vh,80px);border-bottom:var(--line)}
@@ -914,6 +943,7 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .pkg__media{aspect-ratio:16/10}
   .creations__viewport{overflow:visible;clip-path:none}
   .creations .bento,.bento{display:grid;grid-template-columns:1fr;width:auto;padding-inline:var(--gutter);gap:16px}
+  .samples-grid{grid-template-columns:1fr;width:100%;padding-inline:0}
   .build,.build--a,.build--b,.build--c,.build--wide,.creations .build,.creations .build--a,.creations .build--b,.creations .build--c,.creations .build--wide{grid-column:auto;width:100%}
   .build__shot{aspect-ratio:16/9;max-height:none}
   .build__body{padding:20px}

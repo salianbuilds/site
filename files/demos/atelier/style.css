@@ -1,3 +1,4 @@
+@import url("../sample-return.css");
 :root{color-scheme:dark;--void:#07080a;--ink:#0b0d11;--panel:#101319;--text:#eceae4;--muted:#9d9fa2;--dim:#6f7378;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.065);--ice:#7cc7e8;--sand:#d8c3a5;--radius:3px;--ease:cubic-bezier(.22,1,.36,1);--display:'Fraunces',Georgia,'Times New Roman',serif;--body:'Manrope','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--edge:clamp(20px,4.4vw,56px);--measure:58ch;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--void)}

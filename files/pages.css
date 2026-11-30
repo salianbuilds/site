@@ -25,6 +25,8 @@ html[data-lang="hi"] .hero--doc h1{font-family:var(--deva);line-height:1.35;font
 /* ── page sections ── */
 main > section{padding-block:clamp(72px,11vh,120px)}
 main > section + section{border-top:var(--line)}
+.how-page > section:not(.hero--doc){padding-block:clamp(56px,7vh,88px)}
+.how-page .sec-head{margin-bottom:clamp(24px,3.5vh,40px)}
 
 /* ── section headings ── */
 .sec-head{margin-bottom:clamp(32px,5vh,52px)}
