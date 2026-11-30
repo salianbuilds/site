@@ -921,12 +921,24 @@
     var veil = doc.createElement('div');
     veil.className = 'veil';
     doc.body.appendChild(veil);
-    window.addEventListener('pageshow', function (event) {
-      if (!event.persisted) return;
+    function clearTransitionVeils() {
       doc.querySelectorAll('.veil').forEach(function (overlay) {
         overlay.classList.remove('is-in');
-        if (overlay !== veil) overlay.remove();
+        if (overlay === veil) {
+          overlay.style.transition = 'none';
+          overlay.style.opacity = '0';
+          window.requestAnimationFrame(function () {
+            overlay.style.removeProperty('transition');
+            overlay.style.removeProperty('opacity');
+          });
+        } else {
+          overlay.remove();
+        }
       });
+    }
+    window.addEventListener('pagehide', clearTransitionVeils);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) clearTransitionVeils();
     });
     doc.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -972,6 +984,17 @@
     renderIcons();
   })();
 
+  /* Allow sample cards to open the sample without hijacking their controls. */
+  doc.querySelectorAll('[data-card-href]').forEach(function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('a,button,summary,details,input,select,textarea')) return;
+      var href = card.getAttribute('data-card-href');
+      var sampleLink = Array.from(card.querySelectorAll('a[href]')).find(function (link) {
+        return link.getAttribute('href') === href;
+      });
+      if (sampleLink) sampleLink.click();
+    });
+  });
 
   /* ─────────────────────────────────────────────────── continuous motion
      Every library is driven from the same gsap.ticker rAF. Missing CDN
