@@ -1,554 +1,859 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-chapter-active="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Websites for small businesses — Chirag</title>
-<meta name="description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price agreed upfront: enquiry forms, a database, online payments and a site you own.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="canonical" href="https://chiragisded.github.io/website-samples/files/">
+<meta name="theme-color" content="#0c0a09">
+<title>Salian Builds · Fixed-price websites for small businesses · Edition 01</title>
+<meta name="description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price upfront: your hours and prices, a contact form that emails every enquiry, and a site you own.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=edition">
+<link rel="canonical" href="https://salianbuilds.github.io/site/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Websites for small businesses — Chirag">
-<meta property="og:description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price, agreed before I start.">
-<meta property="og:url" content="https://chiragisded.github.io/website-samples/files/">
+<meta property="og:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
+<meta property="og:description" content="Fixed price upfront: your hours and prices, a contact form that emails every enquiry, and a site you own.">
+<meta property="og:url" content="https://salianbuilds.github.io/site/">
 <meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Websites for small businesses — Chirag">
-<meta name="twitter:description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price, agreed before I start.">
-<!--
-  ─────────────────────────────────────────────────────────────
-  NOTHING LEFT TO CHANGE — the page is ready to send.
-  All buttons open WhatsApp on +91 90049 10077.
-  When you get a proper email address, add it next to the phone
-  number in the contact box near the bottom.
-
-  Prices are set to:
-    Basic site        From ₹12,000
-    Database/booking  From ₹35,000
-    Payments/shop     From ₹55,000
-  If you change one, change it in TWO places: the card near the
-  top and the table near the bottom.
-  ─────────────────────────────────────────────────────────────
--->
+<meta property="og:image" content="https://salianbuilds.github.io/site/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salian Builds, websites for small businesses in Mumbai and Navi Mumbai. From ₹3,000.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
+<meta name="twitter:description" content="Fixed price, agreed before I start.">
+<meta name="twitter:image" content="https://salianbuilds.github.io/site/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#0d0f0d;
-    --card:#151814;
-    --line:rgba(255,255,255,.09);
-    --text:#eceae4;
-    --muted:#9d9f98;
-    --accent:#c8f24e;
-    --radius:4px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--ink);
-    color:var(--text);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit}
-  ::selection{background:rgba(200,242,78,.24);color:#0d0f0d}
-  :where(a,button,summary,input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-  main{counter-reset:sec}
-  section{counter-increment:sec}
-  .kicker::before{content:counter(sec,decimal-leading-zero) " — ";color:var(--muted)}
-  .about .kicker::before{content:none}
-  p{text-wrap:pretty}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
-
-  /* nav */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(13,15,13,.82);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none}
-  .dot{width:8px;height:8px;border-radius:2px;background:var(--accent)}
-  .navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
-  .navlinks a{text-decoration:none;transition:color .2s}
-  .navlinks a:hover{color:var(--text)}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:13px 22px;border-radius:3px;font-size:15px;font-weight:500;
-    text-decoration:none;border:1px solid transparent;transition:transform .18s ease, background .2s, color .2s, border-color .2s;
-    white-space:nowrap;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn-accent{background:var(--accent);color:#101405}
-  .btn-accent:hover{background:#d5fb6d}
-  .btn-ghost{border-color:rgba(255,255,255,.18);color:var(--text)}
-  .btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
-  .nav .btn{padding:10px 18px;font-size:14px}
-
-  /* hero */
-  .hero{position:relative;overflow:hidden;padding:96px 0 72px}
-  .hero::before{
-    content:'';position:absolute;inset:-40% -10% auto -10%;height:120%;
-    background:radial-gradient(60% 50% at 50% 0%, rgba(200,242,78,.10), transparent 70%);
-    pointer-events:none;
-  }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:9px;
-    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    border:1px solid var(--line);border-radius:2px;padding:7px 14px;margin-bottom:30px;
-  }
-  h1{
-    font-family:'Instrument Serif',Georgia,serif;font-weight:400;
-    font-size:clamp(2.9rem,6.6vw,5rem);
-    line-height:1;letter-spacing:-.018em;
-    margin:0 0 24px;max-width:16ch;
-  }
-  h1 em{font-style:italic;color:var(--accent)}
-  .lede{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#c3c4bd;max-width:56ch;margin:0 0 38px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .under-cta{font-size:13.5px;color:var(--muted);margin-top:18px}
-
-  .strip{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-    margin-top:78px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line);
-  }
-  .strip div{background:var(--ink);padding:22px 20px}
-  .strip b{display:block;font-size:15px;font-weight:500;margin-bottom:3px}
-  .strip span{font-size:13.5px;color:var(--muted)}
-
-  /* sections */
-  section{padding:88px 0}
-  .sec-head{max-width:640px;margin-bottom:52px}
-  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-  h2{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.04;letter-spacing:-.012em;font-weight:400;margin:0 0 16px}
-  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
-
-  /* one hairline-divided block, not three floating cards */
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--line);border-radius:var(--radius);background:var(--line);overflow:hidden}
-  .card{
-    background:var(--ink);
-    padding:34px 30px;display:flex;flex-direction:column;
-  }
-  .card h3{font-size:19.5px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
-  .card .tag{font-size:12.5px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-  .card p.small{color:var(--muted);font-size:15px;margin:0 0 20px}
-  .card ul{list-style:none;padding:0;margin:0 0 26px;font-size:15px;color:#d4d5cf}
-  .card li{position:relative;padding-left:22px;margin-bottom:9px}
-  .card li::before{content:'';position:absolute;left:0;top:9px;width:11px;height:1.5px;background:var(--accent)}
-  .price{margin-top:auto;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
-  .price b{display:block;font-size:24px;font-weight:500;color:var(--text);letter-spacing:-.02em;margin-bottom:2px}
-
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 30px}
-  .step .num{
-    font-family:'Instrument Serif',Georgia,serif;font-size:34px;color:var(--accent);
-    line-height:1;display:block;margin-bottom:14px;
-  }
-  .step h3{font-size:17px;font-weight:600;margin:0 0 8px}
-  .step p{color:var(--muted);font-size:15px;margin:0}
-
-  /* about */
-  .about{
-    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
-    border:1px solid var(--line);border-radius:var(--radius);padding:46px;background:transparent;
-  }
-  .about h2{margin-bottom:18px}
-  .about p{color:#c6c7c0;margin:0 0 14px;font-size:16px}
-  .about .fine{font-size:14px;color:var(--muted);margin:0}
-  .facts{list-style:none;padding:0;margin:0;font-size:15px}
-  .facts li{border-top:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:16px}
-  .facts li:last-child{border-bottom:1px solid var(--line)}
-  .facts span{color:var(--muted)}
-
-  /* running costs */
-  .costs{
-    list-style:none;padding:0;margin:0;
-    border:1px solid var(--line);border-radius:var(--radius);
-    background:var(--card);overflow:hidden;
-  }
-  .costs li{
-    display:flex;justify-content:space-between;align-items:baseline;gap:20px;
-    padding:20px 26px;border-top:1px solid var(--line);font-size:15.5px;
-  }
-  .costs li:first-child{border-top:0}
-  .costs b{font-weight:500;display:block}
-  .costs small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
-  .costs em{font-style:normal;color:var(--accent);white-space:nowrap;font-size:15px}
-  .cost-note{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:72ch}
-
-  /* faq */
-  details{border-top:1px solid var(--line);padding:22px 0}
-  details:last-of-type{border-bottom:1px solid var(--line)}
-  summary{
-    cursor:pointer;list-style:none;font-size:16.5px;font-weight:500;
-    display:flex;justify-content:space-between;gap:20px;align-items:center;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';color:var(--accent);font-size:22px;line-height:1;transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--muted);font-size:15.5px;margin:14px 30px 0 0;max-width:78ch}
-
-  /* contact */
-  .contact{
-    position:relative;overflow:hidden;text-align:center;
-    border:1px solid var(--line);border-radius:var(--radius);padding:68px 32px;
-    background:var(--card);
-    box-shadow:inset 0 1px 0 rgba(200,242,78,.22);
-  }
-  .contact h2{max-width:20ch;margin:0 auto 18px}
-  .contact p{color:var(--muted);margin:0 auto 34px;max-width:52ch}
-  .contact .btn{margin:0 6px}
-  .contact .alt{margin-top:30px;font-size:14.5px;color:var(--muted)}
-  .contact .alt a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
-
-  footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
-  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  @media (max-width:860px){
-    .navlinks{display:none}
-    .strip{grid-template-columns:1fr 1fr}
-    .about{grid-template-columns:1fr;gap:32px;padding:32px}
-    section{padding:64px 0}
-    .hero{padding:64px 24px 48px}
-    .contact{padding:56px 22px}
-  }
-  @media (max-width:520px){
-    .strip{grid-template-columns:1fr}
-    .costs li{flex-direction:column;gap:6px;padding:18px 20px}
-    .contact .btn{width:100%;margin:0 0 12px}
-  }
-  /* sticky mobile quote bar */
-  .sticky-cta{display:none}
-  @media (max-width:700px){
-    .sticky-cta{
-      display:flex;align-items:center;justify-content:center;
-      position:fixed;left:16px;right:16px;bottom:8px;z-index:60;
-      padding:8px 14px;border-radius:3px;
-      background:var(--accent);color:#101405;
-      font-size:14px;line-height:1.3;font-weight:600;text-decoration:none;
-      box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 1px rgba(200,242,78,.35);
-    }
-    body{padding-bottom:66px}
-    .nav .btn{display:none}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/edition-hero.jpg">
+<link rel="stylesheet" href="edition.css">
+<!--
+  SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
+  A bilingual manuscript in five chapters, modelled on the structure of an
+  annual product edition:
+    प्रस्तावना · Prologue        the offer, in one screen
+    शिल्प · Craft               fixed price, two weeks, ownership (pinned)
+    वास्तुकला · Architecture     the four packages (horizontal archive)
+    सृजन · Builds               the three sample sites (bento)
+    संवाद · Connect             about, care plan, FAQ, contact
+  Every price, link and line of copy is the real business. Full package detail
+  lives in <template> drawers, never in invented cards.
+-->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Chirag — websites for small businesses",
+  "@id": "https://salianbuilds.github.io/site/#business",
+  "name": "Salian Builds · websites for small businesses",
+  "alternateName": "salianbuilds",
+  "legalName": "Chirag Dinesh Salian",
+  "email": "chiragsalian1601@gmail.com",
   "description": "Websites for small businesses in Mumbai and Navi Mumbai. Fixed-price builds, with enquiry forms, bookings, databases and online payments.",
-  "url": "https://chiragisded.github.io/website-samples/files/",
+  "url": "https://salianbuilds.github.io/site/",
   "telephone": "+919004910077",
-  "areaServed": [
-    { "@type": "City", "name": "Mumbai" },
-    { "@type": "City", "name": "Navi Mumbai" }
-  ],
-  "serviceType": ["Small business website", "Website with database", "Online payments and booking website"],
-  "priceRange": "₹12,000 - ₹55,000"
+  "priceRange": "₹3,000 - ₹25,000",
+  "currenciesAccepted": "INR",
+  "address": { "@type": "PostalAddress", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+  "areaServed": [ { "@type": "City", "name": "Mumbai" }, { "@type": "City", "name": "Navi Mumbai" } ],
+  "serviceType": ["Starter business website", "Small business website", "Website with database", "Online payments and booking website"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Website packages",
+    "itemListElement": [
+      { "@type": "Offer", "position": 1, "name": "A starter business website", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "INR" } },
+      { "@type": "Offer", "position": 2, "name": "A proper business website", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 6000, "priceCurrency": "INR" } },
+      { "@type": "Offer", "position": 3, "name": "Website with a database", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 9000, "priceCurrency": "INR" } },
+      { "@type": "Offer", "position": 4, "name": "Selling and payments (custom quote)", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 25000, "priceCurrency": "INR" } }
+    ]
+  }
 }
 </script>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top"><span class="dot"></span>Chirag</a>
-    <nav class="navlinks">
-      <a href="#services">What I build</a>
-      <a href="#about">About</a>
-      <a href="#running">Running costs</a>
-      <a href="demos/index.html">Sample sites</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
+<a class="skip" href="#prologue">Skip to content</a>
+
+<!-- fixed atmosphere: grain, lamp-light pools, rotating geometry -->
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true">
+  <span class="ambient__pool ambient__pool--lotus"></span>
+  <span class="ambient__pool ambient__pool--peacock"></span>
+</div>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <clipPath id="jharokhaClip" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.44 C0,0.40 0.02,0.37 0.06,0.365 C0.075,0.28 0.145,0.19 0.25,0.15 C0.285,0.065 0.385,0.015 0.5,0.015 C0.615,0.015 0.715,0.065 0.75,0.15 C0.855,0.19 0.925,0.28 0.94,0.365 C0.98,0.37 1,0.40 1,0.44 L1,1 Z"/>
+    </clipPath>
+
+    <!-- scalloped Rajasthani arch, nine cusps, drawn as one open path -->
+    <symbol id="arch" viewBox="0 0 1000 420" preserveAspectRatio="none">
+      <path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418" fill="none"/>
+      <path d="M996,418 L996,250 C996,196 960,150 904,141 C888,86 832,44 764,36 C738,8 694,8 668,30 C630,2 580,2 542,30 C516,8 472,8 446,36 C378,44 322,86 306,141 C250,150 214,196 214,250 L214,418" fill="none"/>
+    </symbol>
+
+    <symbol id="mandala" viewBox="0 0 600 600">
+      <g fill="none" stroke="currentColor" stroke-width=".6">
+        <circle cx="300" cy="300" r="292"/>
+        <circle cx="300" cy="300" r="256"/>
+        <circle cx="300" cy="300" r="196" stroke-dasharray="2 9"/>
+        <circle cx="300" cy="300" r="104"/>
+        <circle cx="300" cy="300" r="44"/>
+        <polygon points="300,36 566,478 34,478"/>
+        <polygon points="300,564 34,122 566,122"/>
+        <polygon points="300,120 480,420 120,420"/>
+        <path d="M300,300 L300,8 M300,300 L553,446 M300,300 L47,446 M300,300 L553,154 M300,300 L47,154"/>
+        <g>
+          <ellipse cx="300" cy="132" rx="30" ry="84"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(30 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(60 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(90 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(120 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(150 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(180 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(210 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(240 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(270 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(300 300 300)"/>
+          <ellipse cx="300" cy="132" rx="30" ry="84" transform="rotate(330 300 300)"/>
+        </g>
+      </g>
+    </symbol>
+
+    <symbol id="lotus" viewBox="0 0 100 60">
+      <g fill="none" stroke="currentColor" stroke-width=".9">
+        <path d="M50 6c8 12 10 24 0 36-10-12-8-24 0-36Z"/>
+        <path d="M50 42c-9-9-20-12-32-9 4 12 15 19 32 9Z"/>
+        <path d="M50 42c9-9 20-12 32-9-4 12-15 19-32 9Z"/>
+        <path d="M18 33c-6 0-12 3-16 8 8 3 17 2 24-3"/>
+        <path d="M82 33c6 0 12 3 16 8-8 3-17 2-24-3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="cursor" aria-hidden="true">
+  <span class="cursor__dot"></span>
+  <span class="cursor__ring"><span class="cursor__label">देखें / Explore</span></span>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#prologue" aria-label="Salian Builds, back to the top">
+      <span class="brand__mark" aria-hidden="true">◆</span>
+      <span class="brand__type">
+        <span class="brand__en">Salian <em>Builds</em></span>
+        <span class="brand__hi" lang="hi">सालियन बिल्ड्स</span>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="Chapters and pages">
+      <a href="#craft" data-hi="शिल्प">Craft</a>
+      <a href="#architecture" data-hi="वास्तुकला">Architecture</a>
+      <a href="#creations" data-hi="सृजन">Builds</a>
+      <a href="how-it-works.html" data-hi="कैसे काम होता है">How it works</a>
+      <a href="demos/index.html" target="_blank" rel="noopener" aria-label="Sample sites, opens in a new tab">Samples<span class="ext" aria-hidden="true">↗</span></a>
     </nav>
-    <a class="btn btn-accent" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20a%20quote%20for%20a%20website">Get a free quote</a>
+
+    <div class="topbar__actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang__btn is-on" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <button class="lang__btn" type="button" data-lang-btn="hi" aria-pressed="false" lang="hi">हिं</button>
+      </div>
+      <a class="btn btn--sm topbar__cta" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business."><span data-hi="कोटेशन लें">Get a quote</span><span class="btn__ico" aria-hidden="true">→</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open the chapter menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
+  <div class="topbar__rule" aria-hidden="true"><span></span></div>
 </header>
 
-<main id="top">
-
-  <div class="wrap hero">
-    <div class="eyebrow"><span class="dot"></span>Available for new projects · Mumbai &amp; Navi Mumbai</div>
-    <h1>Your customers are searching. <em>Make sure they find you.</em></h1>
-    <p class="lede">
-      I build websites for small businesses that don't have one yet — clean, fast, phone-friendly, and set up with the
-      things you actually need: enquiry forms, a customer database, online payments and bookings. Fixed price, agreed
-      before I start.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-accent" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20a%20quote%20for%20a%20website">Get a free quote</a>
-      <a class="btn btn-ghost" href="demos/index.html">See sample sites</a>
+<div class="mobilemenu" id="mobile-menu" aria-hidden="true">
+  <div class="mobilemenu__scrim" data-menu-close></div>
+  <div class="mobilemenu__panel" role="dialog" aria-modal="true" aria-label="Chapters and pages">
+    <div class="mobilemenu__top">
+      <span class="meta">Edition 01 · Index</span>
+      <button class="mobilemenu__close" type="button" data-menu-close aria-label="Close the menu">✕</button>
     </div>
-    <p class="under-cta">No obligation. Tell me what your business does and I'll reply with a price and a timeline.</p>
-
-    <div class="strip">
-      <div><b>Fixed quotes</b><span>Price agreed up front, in writing.</span></div>
-      <div><b>Live in ~2 weeks</b><span>Most small sites, once content is ready.</span></div>
-      <div><b>You own everything</b><span>Domain, accounts and code in your name.</span></div>
-      <div><b>One person</b><span>You talk to me, not a call centre.</span></div>
+    <nav class="mobilemenu__nav" aria-label="Mobile">
+      <a href="#prologue"><span>००</span><b data-hi="प्रस्तावना">Prologue</b><i lang="hi">प्रस्तावना</i></a>
+      <a href="#craft"><span>०१</span><b data-hi="शिल्प">Craft</b><i lang="hi">शिल्प</i></a>
+      <a href="#architecture"><span>०२</span><b data-hi="वास्तुकला">Architecture</b><i lang="hi">वास्तुकला</i></a>
+      <a href="#creations"><span>०३</span><b data-hi="सृजन">Builds</b><i lang="hi">सृजन</i></a>
+      <a href="#epilogue"><span>०४</span><b data-hi="संवाद">Connect</b><i lang="hi">संवाद</i></a>
+    </nav>
+    <div class="mobilemenu__also">
+      <a href="how-it-works.html" data-hi="कैसे काम होता है">How it works</a>
+      <a href="demos/index.html" target="_blank" rel="noopener">Sample sites ↗</a>
+      <a href="terms.html" data-hi="नियम और गोपनीयता">Terms &amp; privacy</a>
+    </div>
+    <div class="mobilemenu__foot">
+      <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business."><span data-hi="कोटेशन लें">Get a quote</span><span class="btn__ico" aria-hidden="true">→</span></a>
+      <p class="meta">Navi Mumbai · +91 90049 10077</p>
     </div>
   </div>
+</div>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">What I build</p>
-        <h2>Three kinds of website.</h2>
-        <p>Most businesses start with the first and grow into the others. You can always add features later — nothing gets thrown away.</p>
+<aside class="rail" aria-label="Edition chapters">
+  <div class="rail__rule" aria-hidden="true"><span class="rail__fill"></span></div>
+  <a class="rail__item is-active" href="#prologue" data-rail="prologue" data-short="०० · Prologue">
+    <span class="rail__no">००</span>
+    <span class="rail__words"><span class="rail__t">Prologue</span><span class="rail__hi" lang="hi">प्रस्तावना</span></span>
+  </a>
+  <a class="rail__item" href="#craft" data-rail="craft" data-short="०१ · Craft">
+    <span class="rail__no">०१</span>
+    <span class="rail__words"><span class="rail__t">Craft</span><span class="rail__hi" lang="hi">शिल्प</span></span>
+  </a>
+  <a class="rail__item" href="#architecture" data-rail="architecture" data-short="०२ · Architecture">
+    <span class="rail__no">०२</span>
+    <span class="rail__words"><span class="rail__t">Architecture</span><span class="rail__hi" lang="hi">वास्तुकला</span></span>
+  </a>
+  <a class="rail__item" href="#creations" data-rail="creations" data-short="०३ · Builds">
+    <span class="rail__no">०३</span>
+    <span class="rail__words"><span class="rail__t">Builds</span><span class="rail__hi" lang="hi">सृजन</span></span>
+  </a>
+  <a class="rail__item" href="#epilogue" data-rail="epilogue" data-short="०४ · Connect">
+    <span class="rail__no">०४</span>
+    <span class="rail__words"><span class="rail__t">Connect</span><span class="rail__hi" lang="hi">संवाद</span></span>
+  </a>
+</aside>
+
+<div class="mob-bar" aria-hidden="true">
+  <span class="mob-bar__bar"><i></i></span>
+  <span class="mob-bar__label">०० · Prologue</span>
+  <span class="mob-bar__pct">0%</span>
+  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business.">Quote</a>
+</div>
+
+<main id="main">
+
+  <!-- ══════════════════════════════════════════════════ प्रस्तावना · PROLOGUE -->
+  <section class="hero" id="prologue" data-chapter="0" aria-labelledby="hero-title">
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__sky"></div>
+      <div class="hero__figure">
+        <div class="hero__half hero__half--l"></div>
+        <div class="hero__half hero__half--r"></div>
+      </div>
+      <svg class="hero__mandala" aria-hidden="true"><use href="#mandala"/></svg>
+      <div class="hero__veil"></div>
+      <div class="hero__glow"></div>
+    </div>
+
+    <svg class="hero__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418"/>
+      <path class="arch-inner" d="M996,418 L996,250 C996,196 960,150 904,141 C888,86 832,44 764,36 C738,8 694,8 668,30 C630,2 580,2 542,30 C516,8 472,8 446,36 C378,44 322,86 306,141 C250,150 214,196 214,250 L214,418"/>
+    </svg>
+
+    <div class="hero__frame" aria-hidden="true">
+      <i class="tick tick--tl"></i><i class="tick tick--tr"></i>
+      <i class="tick tick--bl"></i><i class="tick tick--br"></i>
+      <svg class="hero__lotus hero__lotus--l"><use href="#lotus"/></svg>
+      <svg class="hero__lotus hero__lotus--r"><use href="#lotus"/></svg>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__topline">
+        <p class="meta"><span>Edition 01</span><span class="sep">·</span><span data-hi="तय कीमत का संस्करण">The fixed-price edition</span></p>
+        <p class="meta meta--dim"><span>Navi Mumbai</span><span class="sep">·</span><span>2026</span><span class="sep">·</span><span lang="hi">मुंबई</span></p>
       </div>
 
-      <div class="cards">
-        <div class="card">
-          <p class="tag">Be findable</p>
-          <h3>A proper business website</h3>
-          <p class="small">For a shop, salon, tradesperson or clinic that people search for and find nothing.</p>
-          <ul>
-            <li>4–6 pages that look right on phones</li>
-            <li>Your services, prices, hours and location on a map</li>
-            <li>Contact form that emails you every enquiry</li>
-            <li>Set up to appear on Google for your business name</li>
-          </ul>
-          <p class="price"><b>From ₹12,000</b>One-off. Domain and hosting from about ₹4,000 a year.</p>
+      <div class="hero__centre">
+        <h1 class="hero__lockup" id="hero-title">
+          <span class="sr-only">Salian Builds — fixed-price websites for small businesses in Mumbai and Navi Mumbai</span>
+          <span class="hero__line" aria-hidden="true"><span class="hero__line-in">Salian</span></span>
+          <span class="hero__line" aria-hidden="true"><span class="hero__line-in hero__line-in--em">Builds</span></span>
+          <span class="hero__hi" aria-hidden="true" lang="hi">सालियन बिल्ड्स</span>
+        </h1>
+
+        <p class="hero__statement">
+          <span class="hero__line"><span class="hero__line-in" data-hi="आपके ग्राहक">Your customers</span></span>
+          <span class="hero__line"><span class="hero__line-in" data-hi="खोज रहे हैं।">are searching.</span></span>
+          <span class="hero__line"><span class="hero__line-in hero__line-in--em" data-hi="अब आप मिल जाइए।">Make sure they find you.</span></span>
+        </p>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__brief">
+          <p class="hero__lede" data-hi="मैं उन छोटे कारोबारों के लिए वेबसाइट बनाता हूँ जिनकी अभी अपनी साइट नहीं है। साफ़, तेज़, मोबाइल पर आसान — आपके समय, पते, हर पूछताछ आपके ईमेल पर भेजने वाला फ़ॉर्म, और WhatsApp बटन के साथ। कीमत काम शुरू होने से पहले तय।">
+            I build websites for small businesses that don't have one yet. Clean, fast, phone-friendly, and set up with the
+            things you actually need: your hours and location, a contact form that emails you every enquiry, and a WhatsApp
+            button so people can message you. Fixed price, agreed before I start.
+          </p>
+          <p class="hero__status"><span class="dot" aria-hidden="true"></span><span data-hi="नए प्रोजेक्ट के लिए उपलब्ध · मुंबई और नवी मुंबई">Available for new projects · Mumbai &amp; Navi Mumbai</span></p>
         </div>
 
-        <div class="card">
-          <p class="tag">Handle enquiries properly</p>
-          <h3>Website with a database</h3>
-          <p class="small">When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
-          <ul>
-            <li>Everything in the first package</li>
-            <li>Enquiries saved to a database, not just an inbox</li>
-            <li>Database set up in your name — Supabase, Firebase or MySQL</li>
-            <li>I show you how to view, search and export your enquiries</li>
-            <li>Email alert to you for every new enquiry</li>
-            <li>A staff login area can be added — we scope it on the call</li>
-          </ul>
-          <p class="price"><b>From ₹35,000</b>One-off. Includes 30 days of fixes after launch.</p>
-        </div>
-
-        <div class="card">
-          <p class="tag">Get paid online</p>
-          <h3>Selling and payments</h3>
-          <p class="small">For anyone taking deposits or orders online, without a shop till.</p>
-          <ul>
-            <li>A proper business website (the first package) — 4–6 pages, contact form, Google listing for the business name</li>
-            <li>Razorpay or PayU set up in your name — UPI, cards and netbanking</li>
-            <li>Deposits, fixed-price services or a small order</li>
-            <li>Orders saved in a database in your name (the same database from the second package, or your existing one)</li>
-            <li>Receipts and confirmation emails sent by the gateway</li>
-            <li>Orders and payments you can see in the gateway dashboard</li>
-            <li>Refunds you can issue yourself from the same dashboard</li>
-          </ul>
-          <p class="price"><b>From ₹55,000</b>One-off. Payment gateway fees are charged by them, not by me.</p>
+        <div class="hero__do">
+          <div class="hero__actions">
+            <a class="btn btn--fill" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business."><span data-hi="मुफ़्त कोटेशन लें">Get a free quote</span><span class="btn__ico" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="demos/index.html" target="_blank" rel="noopener"><span data-hi="नमूना साइट देखें">See sample sites</span><span class="btn__ico" aria-hidden="true">↗</span></a>
+          </div>
+          <a class="hero__scroll" href="#craft">
+            <span class="hero__scroll-line" aria-hidden="true"><i></i></span>
+            <span class="meta" data-hi="अध्याय खोलिए">Open the chapter</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">How it works</p>
-        <h2>Four steps, no jargon.</h2>
-        <p>You don't need to know any technical words. I'll explain everything in plain English and do the technical part.</p>
+  <!-- ═══════════════════════════════════════════════════════ शिल्प · CRAFT -->
+  <section class="chapter craft" id="craft" data-chapter="1" aria-labelledby="craft-title">
+    <div class="chapter__ground" aria-hidden="true">
+      <span class="chapter__num" data-num>०१</span>
+      <svg class="chapter__mandala" aria-hidden="true"><use href="#mandala"/></svg>
+      <span class="chapter__coord">01 // 04</span>
+    </div>
+
+    <div class="chapter__inner craft__inner">
+      <div class="craft__copy">
+        <p class="chapter__mark">
+          <span class="meta">०१ <span class="sep">·</span> 01</span>
+          <span class="chapter__mark-hi" lang="hi">शिल्प</span>
+          <span class="meta meta--dim">Craft</span>
+        </p>
+        <h2 class="sr-only" id="craft-title">How the work works: price, time and ownership</h2>
+
+        <div class="craft__panels">
+          <article class="craft__panel is-active">
+            <h3 class="display" data-reveal-lines><span data-hi="एक कीमत जो">A price you can</span> <em data-hi="कॉल से पहले पढ़ी जा सके।">read before you call.</em></h3>
+            <p data-hi="बात से पहले हर पैकेज पर कीमत लिखी है। कोटेशन एक पेज का, लिखित, और बिना आपके कहे नहीं बदलता। आधा शुरू में, आधा लॉन्च पर।">
+              Every package carries a number before we speak. The quote is one page, in writing, and it does not move
+              unless you ask for something extra. Half up front, half at launch.
+            </p>
+            <ul class="facts">
+              <li><b>₹3,000–₹25,000</b><span data-hi="तय पैकेज">Fixed tiers</span></li>
+              <li><b>50 / 50</b><span data-hi="अब और लॉन्च पर">Now and at launch</span></li>
+              <li><b>1 page</b><span data-hi="लिखित कोटेशन">Written quote</span></li>
+            </ul>
+          </article>
+
+          <article class="craft__panel">
+            <h3 class="display" data-reveal-lines><span data-hi="लगभग दो हफ़्ते में">Live in about</span> <em data-hi="लाइव।">two weeks.</em></h3>
+            <p data-hi="आपके शब्द, फ़ोटो और लोगो मिलने के दिन से, ज़्यादातर छोटी साइटें दो हफ़्ते में लाइव हो जाती हैं। समय आपके कंटेंट से शुरू होता है, कॉल से नहीं।">
+              From the day your words, photos and logo reach me, most small sites are live within two weeks. The clock
+              starts with your content, not with the call.
+            </p>
+            <ul class="facts">
+              <li><b>2 weeks</b><span data-hi="कंटेंट तैयार होने पर">Once content is ready</span></li>
+              <li><b>2 rounds</b><span data-hi="बदलाव शामिल">Of changes</span></li>
+              <li><b>1 preview</b><span data-hi="पहले हफ़्ते में">In the first week</span></li>
+            </ul>
+          </article>
+
+          <article class="craft__panel">
+            <h3 class="display" data-reveal-lines><span data-hi="सब कुछ">Everything</span> <em data-hi="आपके नाम पर।">in your name.</em></h3>
+            <p data-hi="डोमेन, होस्टिंग, कोड और भुगतान खाता — सब आपके नाम पर। कभी जाना चाहें तो सब कुछ अपने साथ ले जाइए। मेरी अनुमति की ज़रूरत नहीं।">
+              Domain, hosting, code and any payment account are registered in your name. If you ever leave, you take all
+              of it with you. No permission needed from me.
+            </p>
+            <ul class="facts">
+              <li><b>100%</b><span data-hi="आपके नाम">In your name</span></li>
+              <li><b>₹0</b><span data-hi="जाने का शुल्क">To take it with you</span></li>
+              <li><b>1 person</b><span data-hi="पूरे काम पर">On the whole job</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="craft__counter">
+          <span class="craft__counter-hi" lang="hi">०१</span>
+          <span class="craft__counter-en meta">01</span>
+          <span class="sep">/</span>
+          <span class="meta" data-hi="तीन अध्याय">Three chapters</span>
+          <span class="craft__pips" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+        </div>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="num">01</span>
-          <h3>A 15-minute call</h3>
-          <p>Free. You tell me about the business, I ask a few questions. If I'm not the right fit, I'll say so.</p>
-        </div>
-        <div class="step">
-          <span class="num">02</span>
-          <h3>Fixed quote and plan</h3>
-          <p>One page: exactly what you get, the price, and the date it will be live. Half up front, half at launch.</p>
-        </div>
-        <div class="step">
-          <span class="num">03</span>
-          <h3>I build it</h3>
-          <p>You see a preview in the first week and tell me what to change. Two rounds of changes are included.</p>
-        </div>
-        <div class="step">
-          <span class="num">04</span>
-          <h3>Launch and handover</h3>
-          <p>I put it live, then show you how to update your own text and photos. Everything is in your name.</p>
-        </div>
+
+      <div class="craft__stage">
+        <figure class="artifact is-active">
+          <div class="artifact__well">
+            <img src="img/jali-hero.jpg" alt="Carved sandstone jaali screen lit by low sun" width="1100" height="1375" loading="eager">
+          </div>
+          <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
+            <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
+            <path class="jharokha__inner" d="M2.5,97.5 L2.5,45 C2.5,41.5 4.3,39 8,38.4 C9.4,30 16,21.5 26,17.6 C29.4,9.6 39,4.6 50,4.6 C61,4.6 70.6,9.6 74,17.6 C84,21.5 90.6,30 92,38.4 C95.7,39 97.5,41.5 97.5,45 L97.5,97.5"/>
+          </svg>
+          <figcaption class="artifact__label"><span class="meta" data-hi="शिल्प · तय कीमत">Craft · fair price</span><span class="artifact__idx">०१</span></figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="artifact__well">
+            <img src="img/craft-hands.jpg" alt="A craftsman's hands threading gold wire through a carved jaali screen" width="880" height="1184" loading="lazy">
+          </div>
+          <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
+            <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
+            <path class="jharokha__inner" d="M2.5,97.5 L2.5,45 C2.5,41.5 4.3,39 8,38.4 C9.4,30 16,21.5 26,17.6 C29.4,9.6 39,4.6 50,4.6 C61,4.6 70.6,9.6 74,17.6 C84,21.5 90.6,30 92,38.4 C95.7,39 97.5,41.5 97.5,45 L97.5,97.5"/>
+          </svg>
+          <figcaption class="artifact__label"><span class="meta" data-hi="दो हफ़्ते">Two weeks</span><span class="artifact__idx">०२</span></figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="artifact__well">
+            <img src="img/craft-shop.jpg" alt="A small shopfront lit by a single warm bulb at dusk" width="880" height="1184" loading="lazy">
+          </div>
+          <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
+            <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
+            <path class="jharokha__inner" d="M2.5,97.5 L2.5,45 C2.5,41.5 4.3,39 8,38.4 C9.4,30 16,21.5 26,17.6 C29.4,9.6 39,4.6 50,4.6 C61,4.6 70.6,9.6 74,17.6 C84,21.5 90.6,30 92,38.4 C95.7,39 97.5,41.5 97.5,45 L97.5,97.5"/>
+          </svg>
+          <figcaption class="artifact__label"><span class="meta" data-hi="आपका ही रहेगा">Yours to keep</span><span class="artifact__idx">०३</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <div class="about">
+  <!-- ═══════════════════════════════════════════ वास्तुकला · ARCHITECTURE -->
+  <section class="chapter archive" id="architecture" data-chapter="2" aria-labelledby="architecture-title">
+    <div class="chapter__ground" aria-hidden="true">
+      <span class="chapter__num" data-num>०२</span>
+      <span class="chapter__coord">02 // 04</span>
+    </div>
+
+    <div class="chapter__inner archive__head">
+      <div>
+        <p class="chapter__mark">
+          <span class="meta">०२ <span class="sep">·</span> 02</span>
+          <span class="chapter__mark-hi" lang="hi">वास्तुकला</span>
+          <span class="meta meta--dim">Architecture</span>
+        </p>
+        <h2 class="display display--sm" id="architecture-title" data-reveal-lines><span data-hi="चार रास्ते।">Four ways in.</span></h2>
+        <p class="lede" data-hi="ज़्यादातर कारोबार पहले से शुरू करते हैं और आगे बढ़ते हैं। बाद में सुविधाएँ जोड़ी जा सकती हैं, कुछ भी बेकार नहीं जाता।">
+          Most businesses start with the first and grow into the others. You can always add features later, and nothing
+          gets thrown away.
+        </p>
+      </div>
+      <div class="archive__aside">
+        <p class="archive__hint"><span class="meta">Scroll to travel <span lang="hi">खींचिए</span></span><span class="archive__arrow" aria-hidden="true">→</span></p>
+        <div class="archive__progress" aria-hidden="true"><span class="archive__progress-fill"></span></div>
+        <p class="archive__count"><span class="meta archive__count-now">01</span><span class="meta meta--dim"> / 04</span></p>
+      </div>
+    </div>
+
+    <div class="archive__viewport">
+      <div class="archive__track">
+
+        <article class="pkg" data-drawer="pkg1" data-cursor="explore" tabindex="0" aria-label="Open package details: A starter business website">
+          <div class="pkg__media">
+            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon sample site" width="1000" height="625" loading="lazy">
+            <span class="pkg__tag" data-hi="यहाँ से शुरू">Start here</span>
+            <span class="pkg__ghost" aria-hidden="true" lang="hi">०१</span>
+          </div>
+          <div class="pkg__body">
+            <p class="pkg__no meta">०१ · 01</p>
+            <h3 data-hi="शुरुआती बिज़नेस वेबसाइट">A starter business website</h3>
+            <p data-hi="उस दुकान, सैलून, कारीगर या क्लिनिक के लिए जिसे लोग खोजते हैं और कुछ नहीं मिलता।">For a shop, salon, tradesperson or clinic that people search for and find nothing yet.</p>
+            <p class="pkg__price"><b>From ₹3,000</b><span data-hi="एकमुश्त · डोमेन और होस्टिंग लगभग ₹4,000 सालाना से">One-off · domain &amp; hosting from about ₹4,000 a year</span></p>
+            <div class="pkg__actions">
+              <button class="link-arrow" type="button" data-drawer="pkg1"><span data-hi="विवरण">The details</span><span aria-hidden="true">→</span></button>
+              <a class="link-arrow" href="demos/salon/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open sample</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <template id="pkg1">
+            <p class="meta">Package 01 · From ₹3,000</p>
+            <h2 class="drawer__title" data-drawer-title>A starter business website</h2>
+            <p>For a shop, salon, tradesperson or clinic that people search for and find nothing yet.</p>
+            <ul>
+              <li data-hi="१–३ पेज: होम, सेवाएँ, संपर्क">1–3 pages: home, services, contact</li>
+              <li data-hi="आपकी सेवाएँ और कीमतें सूचीबद्ध">Your services and prices listed</li>
+              <li data-hi="हर पूछताछ आपके ईमेल पर भेजने वाला फ़ॉर्म">Contact form that emails you every enquiry</li>
+              <li data-hi="मोबाइल पर आसान, तेज़ लोड">Mobile-friendly and fast to load</li>
+              <li data-hi="WhatsApp बटन, ताकि लोग सीधे संदेश भेजें">A WhatsApp button so people can message you</li>
+            </ul>
+            <p class="drawer__price">From ₹3,000</p>
+            <p class="drawer__note" data-hi="एकमुश्त। डोमेन और होस्टिंग लगभग ₹4,000 सालाना से।">One-off. Domain and hosting from about ₹4,000 a year.</p>
+            <div class="drawer__actions">
+              <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20starter%20website%20for%20my%20business." data-hi="इसके बारे में पूछें">Ask about this one</a>
+              <a class="link-arrow" href="demos/salon/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open the sample</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </template>
+        </article>
+
+        <article class="pkg" data-drawer="pkg2" data-cursor="explore" tabindex="0" aria-label="Open package details: A proper business website">
+          <div class="pkg__media">
+            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
+            <span class="pkg__tag" data-hi="अपनी पहचान">Look the part</span>
+            <span class="pkg__ghost" aria-hidden="true" lang="hi">०२</span>
+          </div>
+          <div class="pkg__body">
+            <p class="pkg__no meta">०२ · 02</p>
+            <h3 data-hi="पूरी बिज़नेस वेबसाइट">A proper business website</h3>
+            <p data-hi="जब साइट सिर्फ़ हो नहीं, बल्कि बेचे भी।">When you want the site to do the selling, not just exist.</p>
+            <p class="pkg__price"><b>From ₹6,000</b><span data-hi="एकमुश्त · डोमेन और होस्टिंग लगभग ₹4,000 सालाना से">One-off · domain &amp; hosting from about ₹4,000 a year</span></p>
+            <div class="pkg__actions">
+              <button class="link-arrow" type="button" data-drawer="pkg2"><span data-hi="विवरण">The details</span><span aria-hidden="true">→</span></button>
+              <a class="link-arrow" href="demos/coaching/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open sample</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <template id="pkg2">
+            <p class="meta">Package 02 · From ₹6,000</p>
+            <h2 class="drawer__title" data-drawer-title>A proper business website</h2>
+            <p>When you want the site to do the selling, not just exist.</p>
+            <ul>
+              <li data-hi="शुरुआती पैकेज की सब सुविधाएँ">Everything in the starter package</li>
+              <li data-hi="४–६ पेज: सेवाएँ, कीमतें, समय और नक्शे पर पता">4–6 pages with services, prices, hours and location on a map</li>
+              <li data-hi="आपके कारोबार के नाम पर Google में दिखने के लिए तैयार">Set up to appear on Google for your business name</li>
+              <li data-hi="आपके काम की फ़ोटो गैलरी">A photo gallery of your work</li>
+              <li data-hi="पहले से लिखे संदेश वाले WhatsApp बटन">WhatsApp buttons with the message pre-written</li>
+            </ul>
+            <p class="drawer__price">From ₹6,000</p>
+            <p class="drawer__note" data-hi="एकमुश्त। डोमेन और होस्टिंग लगभग ₹4,000 सालाना से।">One-off. Domain and hosting from about ₹4,000 a year.</p>
+            <div class="drawer__actions">
+              <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20business%20website%20for%20my%20business." data-hi="इसके बारे में पूछें">Ask about this one</a>
+              <a class="link-arrow" href="demos/coaching/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open the sample</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </template>
+        </article>
+
+        <article class="pkg" data-drawer="pkg3" data-cursor="explore" tabindex="0" aria-label="Open package details: Website with a database">
+          <div class="pkg__media">
+            <img src="demos/previews/template-gym.jpg?v=2" alt="The Iron Yard sample site" width="1000" height="625" loading="lazy">
+            <span class="pkg__tag" data-hi="कोई पूछताछ न खोए">Never lose an enquiry</span>
+            <span class="pkg__ghost" aria-hidden="true" lang="hi">०३</span>
+          </div>
+          <div class="pkg__body">
+            <p class="pkg__no meta">०३ · 03</p>
+            <h3 data-hi="डेटाबेस वाली वेबसाइट">Website with a database</h3>
+            <p data-hi="जब पूछताछ, बुकिंग या आवेदन इनबॉक्स में खोने के बजाय दर्ज रहें।">When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
+            <p class="pkg__price"><b>From ₹9,000</b><span data-hi="एकमुश्त · लॉन्च के बाद 30 दिन की मरम्मत शामिल">One-off · includes 30 days of fixes after launch</span></p>
+            <div class="pkg__actions">
+              <button class="link-arrow" type="button" data-drawer="pkg3"><span data-hi="विवरण">The details</span><span aria-hidden="true">→</span></button>
+              <a class="link-arrow" href="demos/gym/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open sample</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <template id="pkg3">
+            <p class="meta">Package 03 · From ₹9,000</p>
+            <h2 class="drawer__title" data-drawer-title>Website with a database</h2>
+            <p>When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
+            <ul>
+              <li data-hi="पहले दो पैकेज की सब सुविधाएँ">Everything in the first two packages</li>
+              <li data-hi="पूछताछ इनबॉक्स के साथ डेटाबेस में सुरक्षित">Enquiries saved to a database, not just an inbox</li>
+              <li data-hi="डेटाबेस आपके नाम पर: Supabase, Firebase या MySQL">Database set up in your name: Supabase, Firebase or MySQL</li>
+              <li data-hi="पूछताछ देखना, खोजना और निर्यात करना सिखाता हूँ">I show you how to view, search and export your enquiries</li>
+              <li data-hi="हर नई पूछताछ पर ईमेल सूचना">Email alert to you for every new enquiry</li>
+              <li data-hi="स्टाफ़ लॉगिन जोड़ा जा सकता है; कॉल पर तय करेंगे">A staff login area can be added. We scope it on the call</li>
+            </ul>
+            <p class="drawer__price">From ₹9,000</p>
+            <p class="drawer__note" data-hi="एकमुश्त। लॉन्च के बाद 30 दिन की मरम्मत शामिल।">One-off. Includes 30 days of fixes after launch.</p>
+            <div class="drawer__actions">
+              <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20need%20a%20website%20with%20a%20database." data-hi="इसके बारे में पूछें">Ask about this one</a>
+              <a class="link-arrow" href="demos/gym/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open the sample</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </template>
+        </article>
+
+        <article class="pkg" data-drawer="pkg4" data-cursor="explore" tabindex="0" aria-label="Open package details: Selling and payments">
+          <div class="pkg__media">
+            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable &amp; Stone sample site" width="1000" height="625" loading="lazy">
+            <span class="pkg__tag" data-hi="ऑनलाइन भुगतान">Get paid online</span>
+            <span class="pkg__ghost" aria-hidden="true" lang="hi">०४</span>
+          </div>
+          <div class="pkg__body">
+            <p class="pkg__no meta">०४ · 04</p>
+            <h3 data-hi="बिक्री और भुगतान">Selling and payments</h3>
+            <p data-hi="जो ऑनलाइन एडवांस या ऑर्डर लेते हैं, बिना दुकान के काउंटर के। नीचे की कीमत अनुमान है, ज़रूरत के हिसाब से बदलती है।">For anyone taking deposits or orders online, without a shop till. The price below is an estimate, since it varies with the requirements.</p>
+            <p class="pkg__price"><b>From ₹25,000</b><span data-hi="अनुमान · अंतिम कीमत दायरे पर निर्भर">Estimate · final price depends on scope</span></p>
+            <div class="pkg__actions">
+              <button class="link-arrow" type="button" data-drawer="pkg4"><span data-hi="विवरण">The details</span><span aria-hidden="true">→</span></button>
+              <a class="link-arrow" href="demos/atelier/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open sample</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <template id="pkg4">
+            <p class="meta">Package 04 · From ₹25,000 (estimate)</p>
+            <h2 class="drawer__title" data-drawer-title>Selling and payments</h2>
+            <p>For anyone taking deposits or orders online, without a shop till. The price is an estimate, since it varies with the requirements.</p>
+            <ul>
+              <li data-hi="पहले तीन पैकेज की सब सुविधाएँ">Everything in the first three packages</li>
+              <li data-hi="Razorpay या PayU आपके नाम पर: UPI, कार्ड और नेटबैंकिंग">Razorpay or PayU set up in your name: UPI, cards and netbanking</li>
+              <li data-hi="एडवांस, तय कीमत की सेवा या छोटा ऑर्डर">Deposits, fixed-price services or a small order</li>
+              <li data-hi="ऑर्डर आपके नाम के डेटाबेस में">Orders saved in a database in your name</li>
+              <li data-hi="रसीद और पुष्टि ईमेल गेटवे भेजता है">Receipts and confirmation emails sent by the gateway</li>
+              <li data-hi="ऑर्डर और भुगतान गेटवे डैशबोर्ड में दिखेंगे">Orders and payments you can see in the gateway dashboard</li>
+              <li data-hi="रिफ़ंड आप खुद उसी डैशबोर्ड से कर सकते हैं">Refunds you can issue yourself from the same dashboard</li>
+              <li data-hi="चाहें तो कस्टम ब्रांड काम (एनिमेशन, 3D, शेडर), कॉल पर तय">Custom brand work (animations, 3D, shaders) if you want it, scoped on the call</li>
+            </ul>
+            <p class="drawer__price">From ₹25,000</p>
+            <p class="drawer__note" data-hi="अनुमान। अंतिम कीमत दायरे पर निर्भर। गेटवे शुल्क वे लेते हैं, मैं नहीं।">Estimate. Final price depends on scope. Payment gateway fees are charged by them, not by me.</p>
+            <div class="drawer__actions">
+              <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20need%20online%20payments%20on%20my%20site." data-hi="इसके बारे में पूछें">Ask about this one</a>
+              <a class="link-arrow" href="demos/atelier/index.html" target="_blank" rel="noopener"><span data-hi="नमूना खोलें">Open the sample</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </template>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════════════════ सृजन · BUILDS -->
+  <section class="chapter creations" id="creations" data-chapter="3" aria-labelledby="creations-title">
+    <div class="chapter__ground" aria-hidden="true">
+      <span class="chapter__num" data-num>०३</span>
+      <span class="chapter__coord">03 // 04</span>
+    </div>
+
+    <div class="chapter__inner">
+      <div class="chapter__head">
         <div>
-          <p class="kicker">About me</p>
-          <h2>I'm Chirag. I build these myself.</h2>
-          <p>
-            I'm a web developer based in Navi Mumbai, working across Mumbai and Navi Mumbai. I work with small businesses — the kind that have built something
-            real without ever needing a website, and now do. I handle the design, the build, the database and the
-            payment setup personally, so there's one person responsible for the whole thing.
+          <p class="chapter__mark">
+            <span class="meta">०३ <span class="sep">·</span> 03</span>
+            <span class="chapter__mark-hi" lang="hi">सृजन</span>
+            <span class="meta meta--dim">Builds</span>
           </p>
-          <p class="fine">
-            Straight answers: no monthly retainer unless you want one, no surprise invoices, and no holding your
-            website hostage if you ever want to move it.
+          <h2 class="display display--sm" id="creations-title" data-reveal-lines><span data-hi="तीन साइटें">Three sites</span> <em data-hi="अभी खोलिए।">you can open right now.</em></h2>
+          <p class="lede" data-hi="अभी क्लाइंट के कोट्स नहीं हैं। मैं शुरुआत में हूँ और कुछ बनाकर नहीं बताऊँगा। जो है वह मेरे बनाए पूरे साइट हैं — कल्पित कारोबार, असली पेज, शब्द और फ़ॉर्म। फ़ोन पर खोलिए और मेरे काम को परखिए, संदेश भेजने से पहले।">
+            No client quotes yet. I'm early in this and I won't invent any. What I do have is complete sites I built end
+            to end. The businesses in them are invented; the pages, the words and the forms are real; and each card below
+            carries what it actually weighs. Open one on your phone and judge the build before you message me.
           </p>
         </div>
-        <ul class="facts">
-          <li><b>Small business websites</b><span>From ₹12,000</span></li>
-          <li><b>Typical build time</b><span>1–3 weeks</span></li>
-          <li><b>Payment</b><span>50% up front</span></li>
-          <li><b>Changes after launch</b><span>Included for 30 days</span></li>
-          <li><b>Based in</b><span>Navi Mumbai · also working remotely</span></li>
-        </ul>
+        <p class="chapter__hint"><span class="meta">Select a card <span lang="hi">चुनिए</span></span></p>
       </div>
+
+      <div class="bento">
+        <article class="build build--a" data-drawer="proof1" data-cursor="explore" tabindex="0" aria-label="Open details: Neem Salon and Spa">
+          <div class="build__shot">
+            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon and Spa sample site" width="1000" height="625" loading="lazy">
+            <span class="build__badge meta">Package 1</span>
+          </div>
+          <div class="build__body">
+            <p class="meta">०१ · Package 1</p>
+            <h3>Neem Salon &amp; Spa</h3>
+            <p data-hi="तीन पेज, पूरी कीमत सूची, समय, नक्शा और WhatsApp पर बुकिंग बटन।">Three pages, a full price list, opening hours, a map and a booking button that opens WhatsApp.</p>
+            <p class="build__facts meta">4 pages, one of them photo credits · 38 KB of HTML and CSS · no JavaScript</p>
+            <span class="link-arrow"><span data-hi="बिल्ड पढ़ें">Read the build</span><span aria-hidden="true">→</span></span>
+          </div>
+          <template id="proof1">
+            <p class="meta">Proof · Package 1</p>
+            <h2 class="drawer__title" data-drawer-title>Neem Salon &amp; Spa</h2>
+            <p>Three pages, a full price list, opening hours, a map and a booking button that opens WhatsApp.</p>
+            <ul>
+              <li>4 pages, one of them photo credits</li>
+              <li>38 KB of HTML and CSS</li>
+              <li>No JavaScript</li>
+            </ul>
+            <div class="drawer__actions">
+              <a class="btn" href="demos/salon/index.html" target="_blank" rel="noopener">Open the salon site ↗</a>
+            </div>
+          </template>
+        </article>
+
+        <article class="build build--b" data-drawer="proof2" data-cursor="explore" tabindex="0" aria-label="Open details: Bright Minds Classes">
+          <div class="build__shot">
+            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
+            <span class="build__badge meta">Package 2</span>
+          </div>
+          <div class="build__body">
+            <p class="meta">०२ · Package 2</p>
+            <h3>Bright Minds Classes</h3>
+            <p data-hi="पूछताछ DM में खोने के बजाय सूची में दर्ज, मुफ़्त ट्रायल फ़ॉर्म के साथ। नमूने में वे ब्राउज़र में रहती हैं; असली साइट में आपके नाम का डेटाबेस।">Enquiries saved as a list instead of lost in a DM, with a free-trial booking form. In the sample they're kept in the browser; a real build swaps that for a database in your name.</p>
+            <p class="build__facts meta">4 pages, one of them photo credits · 43 KB of HTML and CSS · the form works without a server</p>
+            <span class="link-arrow"><span data-hi="बिल्ड पढ़ें">Read the build</span><span aria-hidden="true">→</span></span>
+          </div>
+          <template id="proof2">
+            <p class="meta">Proof · Package 2</p>
+            <h2 class="drawer__title" data-drawer-title>Bright Minds Classes</h2>
+            <p>Enquiries saved as a list instead of lost in a DM, with a free-trial booking form. In the sample they're kept in the browser; a real build swaps that for a database in your name.</p>
+            <ul>
+              <li>4 pages, one of them photo credits</li>
+              <li>43 KB of HTML and CSS</li>
+              <li>The form works without a server</li>
+            </ul>
+            <div class="drawer__actions">
+              <a class="btn" href="demos/coaching/index.html" target="_blank" rel="noopener">Open the tuition site ↗</a>
+            </div>
+          </template>
+        </article>
+
+        <article class="build build--c" data-drawer="proof3" data-cursor="explore" tabindex="0" aria-label="Open details: Sable and Stone">
+          <div class="build__shot build__shot--wide">
+            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable and Stone sample site" width="1000" height="625" loading="lazy">
+            <span class="build__badge meta">Custom quote</span>
+          </div>
+          <div class="build__body">
+            <p class="meta">०३ · Custom quote</p>
+            <h3>Sable &amp; Stone</h3>
+            <p data-hi="स्टूडियो ब्रांड साइट जहाँ टाइप, स्क्रॉल और फ़ोटो बेचते हैं। दायरा और कीमत लिखित में तय।">A studio brand site where the type, the scroll and the photographs do the selling. Scope and price agreed in writing.</p>
+            <p class="build__facts meta">4 pages · 113 KB across eleven files · animation libraries from a CDN, still readable if they fail</p>
+            <span class="link-arrow"><span data-hi="बिल्ड पढ़ें">Read the build</span><span aria-hidden="true">→</span></span>
+          </div>
+          <template id="proof3">
+            <p class="meta">Proof · Custom quote</p>
+            <h2 class="drawer__title" data-drawer-title>Sable &amp; Stone</h2>
+            <p>A studio brand site where the type, the scroll and the photographs do the selling. Scope and price agreed in writing.</p>
+            <ul>
+              <li>4 pages</li>
+              <li>113 KB across eleven files</li>
+              <li>Animation libraries from a CDN, still readable if they fail</li>
+            </ul>
+            <div class="drawer__actions">
+              <a class="btn" href="demos/atelier/index.html" target="_blank" rel="noopener">Open the studio site ↗</a>
+            </div>
+          </template>
+        </article>
+
+        <a class="build build--wide" href="demos/index.html" target="_blank" rel="noopener" data-cursor="explore">
+          <div class="build__archive">
+            <span class="build__archive-hi" lang="hi" aria-hidden="true">संग्रह</span>
+            <p class="meta">The royal archive · शाही संग्रह</p>
+            <h3 data-hi="चारों साइटें, एक साथ।">All four, side by side.</h3>
+            <p data-hi="हर नमूना, उसकी ताकत और मालिक को क्या देना होगा — एक पेज पर।">What each one fixes and what the owner would need to hand over, on one page.</p>
+            <span class="link-arrow"><span data-hi="संग्रह खोलें">Open the archive</span> <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+
+      <p class="proof-note" data-hi="हर कार्ड एक असली बनी साइट खोलता है, नई टैब में, ताकि यह पेज जहाँ है वहीं रहे।">Every card opens a real, finished site in a new tab, so this page stays where it is.</p>
     </div>
   </section>
 
-  <section id="running">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Running costs</p>
-        <h2>What it costs to keep it online.</h2>
-        <p>Nothing hidden after launch. These are the only ongoing costs, every account is opened in your name, and you pay the provider directly — not me.</p>
-      </div>
-
-      <ul class="costs">
-        <li>
-          <div><b>Domain name (.in or .com)</b><small>Your address on the internet. Renews every year.</small></div>
-          <em>₹500 – ₹1,500 a year</em>
-        </li>
-        <li>
-          <div><b>Hosting</b><small>Where the site lives. Free if we use a modern free platform — which suits most small sites.</small></div>
-          <em>₹0 – ₹3,000 a year</em>
-        </li>
-        <li>
-          <div><b>SSL / the padlock</b><small>So the site shows as secure and Google doesn't warn visitors.</small></div>
-          <em>Free</em>
-        </li>
-        <li>
-          <div><b>Business email on your domain</b><small>Optional — you can keep using your existing email instead.</small></div>
-          <em>₹0 – ₹900 a year</em>
-        </li>
-        <li>
-          <div><b>Payment gateway</b><small>Only if you take payments online. Razorpay/PayU take a small cut per transaction; no monthly fee and no setup cost.</small></div>
-          <em>~2% per payment</em>
-        </li>
-      </ul>
-
-      <p class="cost-note">In practice that's about <strong style="color:var(--text);font-weight:500">₹2,000 – ₹4,500 a year</strong> to keep a typical site running. My build fee is separate and one-off, and the payment gateway's fee is about 2.36% of each payment — 2% plus GST — deducted by the gateway from what you receive. That comes out of the sale, not out of your build fee.</p>
+  <!-- ═══════════════════════════════════════════════════ संवाद · CONNECT -->
+  <section class="chapter epilogue" id="epilogue" data-chapter="4" aria-labelledby="epilogue-title">
+    <div class="chapter__ground" aria-hidden="true">
+      <span class="chapter__num" data-num>०४</span>
+      <span class="chapter__coord">04 // 04</span>
     </div>
-  </section>
 
-  <section id="scope">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">What I don't do</p>
-        <h2>Three things that aren't in the price.</h2>
-        <p>Saying it here is faster than saying it on the call.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="num">01</span>
-          <h3>No apps or logins in the base price</h3>
-          <p>These are websites. A staff or customer login area is a separate job, quoted separately.</p>
+    <div class="chapter__inner">
+      <div class="about" id="about">
+        <div class="about__head">
+          <p class="chapter__mark">
+            <span class="meta">०४ <span class="sep">·</span> 04</span>
+            <span class="chapter__mark-hi" lang="hi">संवाद</span>
+            <span class="meta meta--dim">Connect</span>
+          </p>
+          <h2 class="display" id="epilogue-title" data-reveal-lines><span data-hi="मैं चिराग़ हूँ।">I'm Chirag.</span> <em data-hi="ये सब खुद बनाता हूँ।">I build these myself.</em></h2>
         </div>
-        <div class="step">
-          <span class="num">02</span>
-          <h3>No writing or photography</h3>
-          <p>I build with your words and pictures. I'll tidy a rough draft, but I don't write your copy or shoot your shop.</p>
+        <div class="about__body">
+          <p data-hi="मैं नवी मुंबई में रहने वाला वेब डेवलपर हूँ, मुंबई और नवी मुंबई में काम करता हूँ। छोटे कारोबारों के साथ काम करता हूँ: वे जिन्होंने बिना वेबसाइट के कुछ असली बनाया है, और अब साइट चाहिए। डिज़ाइन, बिल्ड, डेटाबेस और भुगतान — सब खुद करता हूँ, इसलिए पूरे काम की ज़िम्मेदारी एक ही व्यक्ति की है।">
+            I'm a web developer based in Navi Mumbai, working across Mumbai and Navi Mumbai. I work with small businesses:
+            the kind that have built something real without ever needing a website, and now do. I handle the design, the
+            build, the database and the payment setup personally, so there's one person responsible for the whole thing.
+          </p>
+          <p class="fine" data-hi="सीधे जवाब: बिना चाहे कोई मासिक शुल्क नहीं, कोई छिपा बिल नहीं, और साइट बदलनी हो तो उसे बंधक नहीं रखता।">
+            Straight answers: no monthly retainer unless you want one, no surprise invoices, and no holding your website
+            hostage if you ever want to move it.
+          </p>
+          <p><a class="link-arrow" href="how-it-works.html"><span data-hi="कैसे काम होता है और चलाने का खर्च">How it works &amp; what it costs to run</span> <span aria-hidden="true">→</span></a></p>
         </div>
-        <div class="step">
-          <span class="num">03</span>
-          <h3>No monthly retainer unless you ask</h3>
-          <p>Thirty days of fixes come with the build. After that the site is yours, and the care plan is optional.</p>
+      </div>
+
+      <div class="care" id="care-plan">
+        <div class="care__head">
+          <p class="meta">The care plan · देखभाल</p>
+          <h3><span data-hi="₹399 महीने, ताकि साइट चलती रहे।">₹399 a month, so the site keeps working.</span></h3>
+          <p class="care__lede" data-hi="आप WhatsApp पर सूची भेजिए (नई कीमतें, नई फ़ोटो, नई सेवा, छुट्टी के समय) और मैं बदलाव कर देता हूँ। बिल्ड की कीमत एकमुश्त रहती है; यह सिर्फ़ तब है जब आप खुद साइट नहीं छेड़ना चाहें।">
+            You send a list on WhatsApp (new prices, new photos, a service you've added, holiday hours) and I make the
+            changes. The build stays a one-off price; this is only for when you'd rather not touch the site yourself.
+          </p>
+        </div>
+        <div class="care__grid">
+          <ul class="care__list">
+            <li data-hi="महीने में दो बदलाव, एक सूची में">Two changes a month, sent as one list</li>
+            <li data-hi="हर बदलाव से पहले बैकअप, ताकि कुछ भी वापस हो सके">The site backed up before every change, so any of them can be undone</li>
+            <li data-hi="महीने में एक जाँच कि साइट ऑनलाइन, तेज़ और फ़ॉर्म काम कर रहा है">A monthly check that it's online, fast, and the enquiry form still reaches you</li>
+            <li data-hi="डोमेन और होस्टिंग का नवीनीकरण देखा जाता है, समय से पहले बताया जाता है">Domain and hosting renewals watched, and flagged before they lapse</li>
+            <li data-hi="हफ़्ते के दिनों में WhatsApp सहायता, मुझसे सीधे">WhatsApp support on weekdays, answered by me</li>
+          </ul>
+          <div class="care__buy">
+            <p class="care__amount">₹399 <span data-hi="महीना">a month</span></p>
+            <p class="care__alt" data-hi="या साल भर ₹3,999, दो महीने मुफ़्त।">or ₹3,999 for the year, two months free.</p>
+            <a class="btn" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20the%20care%20plan." data-hi="केयर प्लान शुरू करें">Start the care plan</a>
+            <p class="care__fine meta" data-hi="किसी भी महीने रद्द करें। साइट और डोमेन आपके ही रहेंगे।">Cancel any month. The site and the domain stay yours.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="terms">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Terms, in plain English</p>
-        <h2>How the money and the dates work.</h2>
-        <p>This is the whole agreement, not a summary of one.</p>
+      <div class="faq" id="faq">
+        <div class="faq__head">
+          <p class="meta">Questions · प्रश्न</p>
+          <h2 class="display display--sm" data-reveal-lines><span data-hi="जो सबसे पहले">The things people</span> <em data-hi="पूछा जाता है।">ask first.</em></h2>
+        </div>
+
+        <div class="faq__list">
+          <details>
+            <summary data-hi="वेबसाइट की असली कीमत कितनी है?">How much does a website actually cost?</summary>
+            <p>Most small business sites come in between ₹3,000 and ₹25,000 depending on how many pages you need and whether you need a database, bookings or payments. The ₹3,000, ₹6,000 and ₹9,000 packages are fixed prices, agreed in writing before any work starts, so the number never moves unless you ask for something extra. Payments and other custom work start at an estimated ₹25,000, and the quote is finalised once I know the requirements.</p>
+          </details>
+          <details>
+            <summary data-hi="इसमें कितना समय लगता है?">How long does it take?</summary>
+            <p>Usually one to three weeks. The main thing that slows a project down is waiting for your text and photos, so once I have those, most sites are live within two weeks.</p>
+          </details>
+          <details>
+            <summary data-hi="वेबसाइट मेरी होगी?">Do I own the website?</summary>
+            <p>Yes. The domain, the hosting account, the code and any payment account are all registered in your name. If you ever want to work with someone else, you take everything with you. No permission needed from me.</p>
+          </details>
+          <details>
+            <summary data-hi="कार्ड से भुगतान ले सकते हैं?">Can you take card payments?</summary>
+            <p>Yes. I set up Razorpay or PayU in your name, so customers can pay by UPI, card or netbanking: a deposit, a fixed price, or a small order. The gateway sends the receipt and confirmation email, and you can issue refunds from its own dashboard. It charges around 2% per transaction, which is their fee, not mine.</p>
+          </details>
+          <details>
+            <summary data-hi="मेरा स्टाफ़ साइट में लॉगिन कर सकता है?">Can my staff log in to the site?</summary>
+            <p>Yes, a staff login area can be added. It's quoted separately, because the work depends on what your staff need to see and do. We talk it through on the call.</p>
+          </details>
+          <details>
+            <summary data-hi="मेरी पुरानी साइट है, क्या आप नई बना सकते हैं?">I already have a website, but it's old. Can you redo it?</summary>
+            <p>Often, yes. It's usually cheaper than starting over, because we keep your existing text and photos. Send me the address and I'll tell you honestly whether it's worth rebuilding.</p>
+          </details>
+          <details>
+            <summary data-hi="लाइव होने के बाद क्या?">What happens after it goes live?</summary>
+            <p>Thirty days of fixes are included. After that you can update the text and photos yourself, and I'll show you how on the call. If you'd rather not touch it, the care plan is ₹399 a month: two changes, a backup before each one, and a monthly check that the site and the form are still working. Or manage it yourself. The site is yours either way.</p>
+          </details>
+        </div>
       </div>
-      <ul class="costs">
-        <li><div><b>Half now, half at launch</b><small>50% to start the work, the rest when the site goes live.</small></div></li>
-        <li><div><b>One fixed price</b><small>The quote doesn't move unless you ask for something extra, and then I price that separately before doing it.</small></div></li>
-        <li><div><b>Two rounds of changes</b><small>A round is one list of changes, sent together. Two are included before launch.</small></div></li>
-        <li><div><b>If your words and photos are late</b><small>The launch date moves with them. I'll tell you the new date instead of leaving you guessing.</small></div></li>
-        <li><div><b>The first thirty days</b><small>Fixes are free: anything broken, or not as we agreed. New pages or new features are quoted.</small></div></li>
-        <li><div><b>If you want to stop</b><small>Tell me as soon as you can and we'll agree what's fair for the work done so far. After launch, the site and everything in it is yours.</small></div></li>
-      </ul>
-    </div>
-  </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Questions</p>
-        <h2>The things people ask first.</h2>
+      <div class="contact" id="contact">
+        <svg class="contact__mandala" aria-hidden="true"><use href="#mandala"/></svg>
+        <p class="meta contact__meta">संवाद · Connect · 04</p>
+        <h2 class="contact__title" data-reveal-lines><span data-hi="अपने कारोबार के">Tell me about</span> <em data-hi="बारे में बताइए।">your business.</em></h2>
+        <p class="contact__lede" data-hi="एक संदेश काफ़ी है: आप क्या करते हैं, कहाँ हैं, और साइट से क्या चाहते हैं। मैं कीमत और समय के साथ जवाब दूँगा, आम तौर पर एक दिन में।">
+          One message is enough: what you do, where you are, and what you wish your website could do. I'll reply with a
+          price and a timeline, usually within a day.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--fill" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business."><span data-hi="WhatsApp करें">WhatsApp me</span><span class="btn__ico" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="tel:+919004910077" data-hi="+91 90049 10077 पर कॉल करें">Call +91 90049 10077</a>
+        </div>
+        <p class="contact__alt">Navi Mumbai · +91 90049 10077 · <a href="mailto:chiragsalian1601@gmail.com">chiragsalian1601@gmail.com</a></p>
       </div>
-
-      <details>
-        <summary>How much does a website actually cost?</summary>
-        <p>Most small business sites come in between ₹12,000 and ₹55,000 depending on whether you need a database, bookings or payments. You get one fixed price in writing before any work starts, so the number never moves unless you ask for something extra.</p>
-      </details>
-      <details>
-        <summary>How long does it take?</summary>
-        <p>Usually one to three weeks. The main thing that slows a project down is waiting for your text and photos, so once I have those, most sites are live within two weeks.</p>
-      </details>
-      <details>
-        <summary>Do I own the website?</summary>
-        <p>Yes. The domain, the hosting account, the code and any payment account are all registered in your name. If you ever want to work with someone else, you take everything with you — no permission needed from me.</p>
-      </details>
-      <details>
-        <summary>Can you take card payments?</summary>
-        <p>Yes. I set up Razorpay or PayU in your name, so customers can pay by UPI, card or netbanking — a deposit, a fixed price, or a small order. The gateway sends the receipt and confirmation email, and you can issue refunds from its own dashboard. It charges around 2% per transaction; that's their fee, not mine.</p>
-      </details>
-      <details>
-        <summary>Can my staff log in to the site?</summary>
-        <p>Yes, a staff login area can be added. It's quoted separately, because the work depends on what your staff need to see and do. We talk it through on the call.</p>
-      </details>
-      <details>
-        <summary>I already have a website, but it's old. Can you redo it?</summary>
-        <p>Often, yes — and it's usually cheaper than starting over, because we keep your existing text and photos. Send me the address and I'll tell you honestly whether it's worth rebuilding.</p>
-      </details>
-      <details>
-        <summary>What happens after it goes live?</summary>
-        <p>Thirty days of fixes are included. After that you can update the text and photos yourself — I'll show you how on the call. If you'd rather not touch it, I offer a small monthly care plan, or you're free to manage it yourself.</p>
-      </details>
     </div>
   </section>
-
-  <div class="wrap" style="padding-bottom:80px">
-    <div class="contact">
-      <h2>Tell me about your business.</h2>
-      <p>One message is enough: what you do, where you are, and what you wish your website could do. I'll reply with a price and a timeline — usually within a day.</p>
-      <a class="btn btn-accent" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20a%20quote%20for%20a%20website">WhatsApp me</a>
-      <a class="btn btn-ghost" href="tel:+919004910077">Call +91 90049 10077</a>
-      <p class="alt">Navi Mumbai · +91 90049 10077 · WhatsApp is fastest</p>
-    </div>
-  </div>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Chirag — websites for small businesses</span>
-    <span>Mumbai &amp; Navi Mumbai · working with clients anywhere</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="foot__mark">◆</span> © 2026 Chirag Dinesh Salian · salianbuilds
+        <span class="foot-sub">Mumbai &amp; Navi Mumbai · working with clients anywhere</span>
+      </div>
+      <nav class="foot-links" aria-label="More pages">
+        <a href="how-it-works.html">How it works &amp; costs</a>
+        <a href="demos/index.html" target="_blank" rel="noopener">Sample sites ↗</a>
+        <a href="terms.html">Terms, privacy and complaints</a>
+      </nav>
+    </div>
+    <div class="foot__edition">
+      <span>Edition 01 · The fixed-price edition</span>
+      <span lang="hi">संस्करण ०१ · शिल्प और वास्तुकला</span>
+      <span>Set in Cormorant Garamond, Rozha One, Plus Jakarta Sans</span>
+    </div>
   </div>
 </footer>
 
-<a class="sticky-cta" href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%27d%20like%20a%20quote%20for%20a%20website">Get a free quote</a>
+<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="document">
+    <button class="drawer__close" type="button" data-drawer-close aria-label="Close details">✕</button>
+    <div class="drawer__body" id="drawer-body"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="edition.js" defer></script>
 
 </body>
 </html>
