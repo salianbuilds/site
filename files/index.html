@@ -21,12 +21,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
 <meta name="twitter:description" content="Fixed price, agreed before I start.">
-<meta name="twitter:image" content="https://salianbuilds.github.io/site/files/index.htmlog-image.png">
+<meta name="twitter:image" content="https://salianbuilds.github.io/site/files/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/edition-hero.jpg">
-<link rel="stylesheet" href="edition.css?v=4">
+<link rel="preload" as="image" href="assets/images/hero-hands-clean.png" type="image/png">
+<link rel="stylesheet" href="edition.css?v=5">
+<script type="importmap">
+{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/"}}
+</script>
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -241,6 +244,9 @@
       <div class="hero__veil"></div>
       <div class="hero__glow"></div>
     </div>
+
+    <canvas id="hero-webgl-canvas" aria-hidden="true"></canvas>
+    <div class="hero__webgl-veil" aria-hidden="true"></div>
 
     <svg class="hero__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
       <path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418"/>
@@ -857,6 +863,7 @@
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 <script src="edition.js?v=4" defer></script>
+<script type="module" src="js/hero-three-scene.js"></script>
 
 </body>
 </html>
