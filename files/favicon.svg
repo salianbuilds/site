@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Chirag — salianbuilds'>
+  <rect width='32' height='32' rx='7' fill='#0C0A09'/>
+  <rect x='.5' y='.5' width='31' height='31' rx='6.5' fill='none' stroke='#D4AF37' stroke-opacity='.38'/>
+  <path d='M8.5 25.5V16a7.5 7.5 0 0 1 15 0v9.5' fill='none' stroke='#D4AF37' stroke-width='1.8' stroke-linecap='round'/>
+  <path d='M16 12.6l2.3 2.3L16 17.2l-2.3-2.3z' fill='#D4AF37'/>
+  <circle cx='16' cy='22' r='2' fill='#C84B31'/>
+</svg>
