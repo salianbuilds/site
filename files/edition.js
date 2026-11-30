@@ -71,12 +71,18 @@
   var lang = 'en';
   try { lang = localStorage.getItem('sb-lang') || 'en'; } catch (e) { lang = 'en'; }
 
+  /* Cards that a scroll-scrub tween also transforms must never be handed to
+     Flip: both systems write `transform` on the element and the card is flung
+     to the wrong grid cell. Scrub-owned elements carry `.sb-scrub`. */
+  var FLIP_SELECTOR = '.pkg:not(.sb-scrub), .build:not(.sb-scrub), .step:not(.sb-scrub), .costs li:not(.sb-scrub)';
+
   function applyLang(next) {
     var languageChanged = next !== lang;
     lang = next;
-    var flipState = (languageChanged && motion && window.Flip && Flip.getState)
-      ? Flip.getState('.pkg, .build, .step, .costs li')
-      : null;
+    var flipEls = (languageChanged && motion && window.Flip && Flip.getState)
+      ? $$(FLIP_SELECTOR)
+      : [];
+    var flipState = flipEls.length ? Flip.getState(flipEls) : null;
     root.setAttribute('data-lang', next);
     $$('[data-hi]').forEach(function (el) {
       if (!el.dataset.en) el.dataset.en = el.textContent;
@@ -91,7 +97,7 @@
     });
     try { localStorage.setItem('sb-lang', next); } catch (e) {}
     if (flipState) {
-      Flip.from(flipState, { duration: 0.55, ease: 'power2.inOut', absolute: true, prune: true });
+      Flip.from(flipState, { duration: 0.55, ease: 'power2.inOut', prune: true });
     }
     if (ST) ST.refresh();
     doc.dispatchEvent(new CustomEvent('sb:langchange', { detail: { lang: next } }));
@@ -1078,6 +1084,7 @@
         ? $$('.care, .faq details, .contact')
         : $$('.hero--doc, .sec-head, .step, .costs li, .terms, .proof-details, .build, .contact');
       blocks.forEach(function (el) {
+        el.classList.add('sb-scrub');
         gsap.fromTo(el, { y: 28 }, {
           y: 0, ease: 'none',
           scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 62%', scrub: 1 }
