@@ -158,17 +158,50 @@
   if (motion) {
     var hero = $('.hero');
     if (hero) {
-      var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      tl.from('.hero__lockup .hero__line-in', { yPercent: 112, duration: 1.15, stagger: .08 }, .1)
-        .from('.hero__hi', { y: 18, opacity: 0, duration: .9 }, .55)
-        .from('.hero__statement .hero__line-in', { yPercent: 115, duration: .95, stagger: .07 }, .5)
-        .from('.hero__topline, .hero__frame', { opacity: 0, duration: 1.2 }, .3)
-        .from('.hero__lede, .hero__status, .hero__actions, .hero__scroll', {
-          y: 22, opacity: 0, duration: .9, stagger: .07
-        }, .85)
-        .from('.hero__arch', { opacity: 0, duration: 1.4 }, .2)
-        .from('.hero__frame', { scale: .975, duration: 1.6 }, .2);
+      var firstVisit = !sessionStorage.getItem('sb-entered');
+      sessionStorage.setItem('sb-entered', '1');
 
+      /* preloader overlay */
+      var preloader = null;
+      if (firstVisit) {
+        preloader = doc.createElement('div');
+        preloader.className = 'preloader';
+        preloader.innerHTML =
+          '<div class="preloader__grain"></div>' +
+          '<svg class="preloader__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><use href="#arch"/></svg>' +
+          '<svg class="preloader__yantra" viewBox="0 0 600 600" aria-hidden="true"><use href="#mandala"/></svg>' +
+          '<p class="preloader__meta">सालियन बिल्ड्स · EDITION 01</p>' +
+          '<p class="preloader__counter"><span class="preloader__num">00</span><span class="preloader__pct">%</span></p>';
+        doc.body.appendChild(preloader);
+
+        /* draw arch strokes */
+        var archPaths = $$('.preloader__arch path');
+        archPaths.forEach(function (p, i) {
+          var len = 0;
+          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        });
+
+        /* counter 00 -> 100 */
+        var counterObj = { n: 0 };
+        gsap.to(counterObj, {
+          n: 100, duration: 0.85, ease: 'power2.inOut',
+          onUpdate: function () {
+            var v = Math.round(counterObj.n);
+            var el = $('.preloader__num', preloader);
+            if (el) el.textContent = (v < 10 ? '0' : '') + v;
+          }
+        });
+
+        /* draw arch */
+        archPaths.forEach(function (p, i) {
+          var len = 0;
+          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
+          gsap.to(p, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut', delay: 0.05 + i * 0.1 });
+        });
+      }
+
+      /* hero scrubbed parallax (always) */
       gsap.to('.hero__figure', {
         yPercent: 14, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
@@ -193,16 +226,55 @@
         yPercent: 10, opacity: .1, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 }
       });
-    }
 
-    /* heraldic arch draws itself on arrival */
-    $$('.hero__arch path').forEach(function (p, i) {
-      var len = 0;
-      try { len = p.getTotalLength(); } catch (e) { len = 2200; }
-      gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, {
-        strokeDashoffset: 0, duration: 2.4, delay: .25 + i * .18, ease: 'power2.inOut'
+      /* heraldic arch draws itself on arrival */
+      $$('.hero__arch path').forEach(function (p, i) {
+        var len = 0;
+        try { len = p.getTotalLength(); } catch (e) { len = 2200; }
+        gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, {
+          strokeDashoffset: 0, duration: 2.4, delay: .25 + i * .18, ease: 'power2.inOut'
+        });
       });
-    });
+
+      /* entry choreography */
+      function runHeroReveal(delay) {
+        var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: delay || 0 });
+        tl.from('.hero__lockup .hero__line-in', { yPercent: 112, duration: 1.15, stagger: .08 }, 0)
+          .from('.hero__hi', { y: 18, opacity: 0, duration: .9 }, 0.55)
+          .from('.hero__statement .hero__line-in', { yPercent: 115, duration: .95, stagger: .07 }, 0.5)
+          .from('.hero__topline, .hero__frame', { opacity: 0, duration: 1.2 }, 0.3)
+          .from('.hero__lede, .hero__status, .hero__actions, .hero__scroll', {
+            y: 22, opacity: 0, duration: .9, stagger: .07
+          }, 0.85)
+          .from('.hero__arch', { opacity: 0, duration: 1.4 }, 0.2)
+          .from('.hero__frame', { scale: .975, duration: 1.6 }, 0.2)
+          .from('.hero__figure', { scale: 1.12, duration: 1.6, ease: 'power3.out' }, 0)
+          .from('.hero__lotus', { scale: .85, opacity: 0, duration: 1.0, stagger: .1 }, 0.4)
+          .from('.topbar, .rail', { opacity: 0, x: -15, duration: 1.0, stagger: .05 }, 0.6);
+      }
+
+      if (firstVisit && preloader) {
+        /* hold hero hidden until curtain lifts */
+        gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
+        var master = gsap.timeline();
+        /* curtain wipe at 0.9s */
+        master.to(preloader, {
+          yPercent: -100, duration: 0.85, ease: 'power4.inOut', delay: 0.9,
+          onComplete: function () { preloader.remove(); }
+        });
+        master.add(function () {
+          gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+          runHeroReveal(0);
+        }, 1.35);
+      } else {
+        /* subsequent visit: fast 0.35s veil */
+        var fastVeil = doc.createElement('div');
+        fastVeil.className = 'veil is-in';
+        doc.body.appendChild(fastVeil);
+        gsap.to(fastVeil, { opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: function () { fastVeil.remove(); } });
+        runHeroReveal(0.1);
+      }
+    }
   }
 
   /* ──────────────────────────────────────────── geometry + background */
@@ -547,19 +619,38 @@
     var dot = $('.cursor__dot');
     var ring = $('.cursor__ring');
     if (cursor && dot && ring) {
+      /* ensure cursor is the last child of body, max z-index */
+      doc.body.appendChild(cursor);
+      cursor.style.zIndex = '2147483647';
       root.classList.add('has-cursor');
       var tx = window.innerWidth / 2, ty = window.innerHeight / 2, rx = tx, ry = ty;
       var shown = false;
-      doc.addEventListener('pointermove', function (e) {
+      function showCursor() {
+        cursor.style.opacity = '1';
+        cursor.style.visibility = 'visible';
+      }
+      function syncFirst(x, y) {
+        tx = x; ty = y; rx = x; ry = y;
+        dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+        ring.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      }
+      window.addEventListener('mousemove', function (e) {
+        if (!shown) { shown = true; syncFirst(e.clientX, e.clientY); showCursor(); return; }
         tx = e.clientX; ty = e.clientY;
-        if (!shown) {
-          shown = true;
-          rx = tx; ry = ty;
-          cursor.style.opacity = '1';
-        }
         dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+        showCursor();
+      }, { passive: true });
+      window.addEventListener('pointermove', function (e) {
+        if (!shown) { shown = true; syncFirst(e.clientX, e.clientY); showCursor(); return; }
+        tx = e.clientX; ty = e.clientY;
+        dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+        showCursor();
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { cursor.style.opacity = '0'; });
+      window.addEventListener('focus', function () { shown = false; });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) { shown = false; showCursor(); }
       });
-      doc.addEventListener('pointerleave', function () { cursor.style.opacity = '0'; });
       (function loop() {
         rx += (tx - rx) * .15;
         ry += (ty - ry) * .15;
