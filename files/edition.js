@@ -921,6 +921,13 @@
     var veil = doc.createElement('div');
     veil.className = 'veil';
     doc.body.appendChild(veil);
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      doc.querySelectorAll('.veil').forEach(function (overlay) {
+        overlay.classList.remove('is-in');
+        if (overlay !== veil) overlay.remove();
+      });
+    });
     doc.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
