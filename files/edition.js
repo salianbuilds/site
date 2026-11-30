@@ -573,7 +573,104 @@
     }
   }
 
-  /* ─────────────────────────────────────────────────── dust + veil + next chapter */\n  (function () {\n    if (reduce) return;\n    /* dust canvas */\n    if (fine) {\n      var canvas = doc.createElement('canvas');\n      canvas.className = 'dust';\n      canvas.setAttribute('aria-hidden', 'true');\n      doc.body.insertBefore(canvas, doc.body.firstChild);\n      var ctx = canvas.getContext('2d');\n      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);\n      var particles = [];\n      var N = 56;\n      function resize() {\n        W = window.innerWidth; H = window.innerHeight;\n        canvas.width = W * dpr; canvas.height = H * dpr;\n        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      function seed() {\n        particles = [];\n        for (var i = 0; i < N; i++) {\n          particles.push({\n            x: Math.random() * W, y: Math.random() * H,\n            r: 0.6 + Math.random() * 1.6,\n            vx: (Math.random() - 0.5) * 0.18,\n            vy: -0.08 - Math.random() * 0.22,\n            a: 0.15 + Math.random() * 0.4,\n            phase: Math.random() * Math.PI * 2\n          });\n        }\n      }\n      resize(); seed();\n      window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });\n      var mx = W / 2, my = H / 2;\n      doc.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });\n      var t0 = performance.now();\n      (function loop(now) {\n        var dt = Math.min(40, now - t0); t0 = now;\n        ctx.clearRect(0, 0, W, H);\n        for (var i = 0; i < particles.length; i++) {\n          var p = particles[i];\n          p.x += p.vx + (mx - W / 2) * 0.00004;\n          p.y += p.vy;\n          p.phase += 0.012;\n          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }\n          if (p.x < -10) p.x = W + 10;\n          if (p.x > W + 10) p.x = -10;\n          var alpha = p.a * (0.6 + 0.4 * Math.sin(p.phase));\n          ctx.beginPath();\n          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n          ctx.fillStyle = 'rgba(212,175,55,' + alpha.toFixed(3) + ')';\n          ctx.fill();\n        }\n        requestAnimationFrame(loop);\n      })(t0);\n    }\n\n    /* page transition veil */\n    var veil = doc.createElement('div');\n    veil.className = 'veil';\n    doc.body.appendChild(veil);\n    doc.addEventListener('click', function (e) {\n      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;\n      if (!a) return;\n      var href = a.getAttribute('href');\n      if (!href || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || a.target === '_blank') return;\n      /* same-page anchors: let the scroll handler deal with them */\n      var url = new URL(href, location.href);\n      if (url.pathname === location.pathname) return;\n      if (href.indexOf('.html') === -1 && href.indexOf('.htm') === -1) return;\n      e.preventDefault();\n      veil.classList.add('is-in');\n      setTimeout(function () { window.location.href = href; }, 320);\n    }, true);\n\n    /* next chapter banner */\n    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();\n    if (page === '' || page === '/') page = 'index.html';\n    var map = {\n      'index.html': { meta: 'अगला अध्याय · Next chapter', title: 'How it works &amp; what it costs to run', hi: 'कैसे काम होता है और खर्च', href: 'how-it-works.html' },\n      'how-it-works.html': { meta: 'अगला अध्याय · Next chapter', title: 'Terms, privacy &amp; who you\\'re dealing with', hi: 'नियम, गोपनीयता और कौन है', href: 'terms.html' },\n      'terms.html': { meta: 'अगला अध्याय · Next chapter', title: 'Sample sites', hi: 'नमूना साइटें', href: 'demos/index.html' },\n      'index.html#': null\n    };\n    /* demos hub lives one level down */\n    if (location.pathname.indexOf('/demos/') !== -1) {\n      map['index.html'] = { meta: 'अगला अध्याय · Next chapter', title: 'Get in touch', hi: 'संपर्क करें', href: '../index.html#epilogue' };\n    }\n    var nc = map[page];\n    if (nc) {\n      var banner = doc.createElement('a');\n      banner.className = 'next-chapter';\n      banner.href = nc.href;\n      banner.innerHTML = '<div class=\"wrap\"><div><p class=\"meta\">' + nc.meta + '</p><p class=\"nc-title\">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class=\"nc-go\">Open the chapter</span></div>';\n      var footer = doc.querySelector('footer.footer');\n      if (footer && footer.parentNode) footer.parentNode.insertBefore(banner, footer);\n    }\n  })();\n\n  /* ─────────────────────────────────────────────────── init + refresh */
+  /* ─────────────────────────────────────────────────── dust + veil + next chapter */
+  (function () {
+    if (reduce) return;
+    /* dust canvas */
+    if (fine) {
+      var canvas = doc.createElement('canvas');
+      canvas.className = 'dust';
+      canvas.setAttribute('aria-hidden', 'true');
+      doc.body.insertBefore(canvas, doc.body.firstChild);
+      var ctx = canvas.getContext('2d');
+      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var particles = [];
+      var N = 56;
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function seed() {
+        particles = [];
+        for (var i = 0; i < N; i++) {
+          particles.push({
+            x: Math.random() * W, y: Math.random() * H,
+            r: 0.6 + Math.random() * 1.6,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: -0.08 - Math.random() * 0.22,
+            a: 0.15 + Math.random() * 0.4,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+      resize(); seed();
+      window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
+      var mx = W / 2, my = H / 2;
+      doc.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+      var t0 = performance.now();
+      (function loop(now) {
+        var dt = Math.min(40, now - t0); t0 = now;
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx + (mx - W / 2) * 0.00004;
+          p.y += p.vy;
+          p.phase += 0.012;
+          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+          var alpha = p.a * (0.6 + 0.4 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(212,175,55,' + alpha.toFixed(3) + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      })(t0);
+    }
+
+    /* page transition veil */
+    var veil = doc.createElement('div');
+    veil.className = 'veil';
+    doc.body.appendChild(veil);
+    doc.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (!href || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || a.target === '_blank') return;
+      var url = new URL(href, location.href);
+      if (url.pathname === location.pathname) return;
+      if (href.indexOf('.html') === -1 && href.indexOf('.htm') === -1) return;
+      e.preventDefault();
+      veil.classList.add('is-in');
+      setTimeout(function () { window.location.href = href; }, 320);
+    }, true);
+
+    /* next chapter banner */
+    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (page === '' || page === '/') page = 'index.html';
+    var map = {
+      'index.html': { meta: 'अगला अध्याय · Next chapter', title: 'How it works &amp; what it costs to run', hi: 'कैसे काम होता है और खर्च', href: 'how-it-works.html' },
+      'how-it-works.html': { meta: 'अगला अध्याय · Next chapter', title: 'Terms, privacy &amp; who you are dealing with', hi: 'नियम, गोपनीयता और कौन है', href: 'terms.html' },
+      'terms.html': { meta: 'अगला अध्याय · Next chapter', title: 'Sample sites', hi: 'नमूना साइटें', href: 'demos/index.html' }
+    };
+    if (location.pathname.indexOf('/demos/') !== -1) {
+      map['index.html'] = { meta: 'अगला अध्याय · Next chapter', title: 'Get in touch', hi: 'संपर्क करें', href: '../index.html#epilogue' };
+    }
+    var nc = map[page];
+    if (nc) {
+      var banner = doc.createElement('a');
+      banner.className = 'next-chapter';
+      banner.href = nc.href;
+      banner.innerHTML = '<div class="wrap"><div><p class="meta">' + nc.meta + '</p><p class="nc-title">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class="nc-go">Open the chapter</span></div>';
+      var footer = doc.querySelector('footer.footer');
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(banner, footer);
+    }
+  })();
+
+  /* ─────────────────────────────────────────────────── init + refresh */
   applyLang(lang);
   window.addEventListener('load', function () {
     if (ST) ST.refresh();
