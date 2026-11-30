@@ -72,8 +72,11 @@
   try { lang = localStorage.getItem('sb-lang') || 'en'; } catch (e) { lang = 'en'; }
 
   function applyLang(next) {
+    var languageChanged = next !== lang;
     lang = next;
-    var flipState = (motion && window.Flip && Flip.getState) ? Flip.getState('.pkg, .build, .step, .costs li') : null;
+    var flipState = (languageChanged && motion && window.Flip && Flip.getState)
+      ? Flip.getState('.pkg, .build, .step, .costs li')
+      : null;
     root.setAttribute('data-lang', next);
     $$('[data-hi]').forEach(function (el) {
       if (!el.dataset.en) el.dataset.en = el.textContent;
