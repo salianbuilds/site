@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag · Edition 01</title>
+<meta name="theme-color" content="#0c0a09">
+<meta http-equiv="refresh" content="0; url=files/index.html">
+<link rel="canonical" href="files/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Rozha+One&family=Plus+Jakarta+Sans:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-obsidian:#0C0A09;
+    --text-sandstone:#F3EAD8;
+    --text-muted-ochre:#A89B86;
+    --accent-burnished-gold:#D4AF37;
+    --accent-saffron-terracotta:#C84B31;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding:28px;
+    background:var(--bg-obsidian);
+    color:var(--text-sandstone);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    text-align:center;
+    overflow:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:-20%;
+    background:
+      radial-gradient(45% 40% at 30% 30%,rgba(219,112,147,.16),transparent 65%),
+      radial-gradient(40% 40% at 74% 66%,rgba(20,145,155,.14),transparent 68%);
+    pointer-events:none;
+  }
+  main{position:relative;max-width:34ch;padding:clamp(28px,6vw,52px)}
+  main::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(212,175,55,.24);
+    pointer-events:none;
+  }
+  main::after{
+    content:'';
+    position:absolute;
+    inset:7px;
+    border:1px solid rgba(212,175,55,.1);
+    pointer-events:none;
+  }
+  .meta{
+    margin:0 0 22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent-burnished-gold);
+  }
+  h1{
+    margin:0 0 14px;
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:clamp(2rem,5vw,2.9rem);
+    font-weight:400;
+    line-height:.98;
+    letter-spacing:-.03em;
+  }
+  h1 em{font-style:italic;color:#e9c97a}
+  .hi{
+    margin:0 0 22px;
+    font-family:'Rozha One',serif;
+    font-size:1.05rem;
+    line-height:1.6;
+    color:rgba(243,234,216,.66);
+  }
+  .note{
+    margin:0 0 18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-muted-ochre);
+  }
+  .links{margin:0;font-size:13px;color:var(--text-muted-ochre)}
+  a{color:var(--text-sandstone);text-decoration-color:rgba(212,175,55,.4);text-underline-offset:3px}
+  a:hover{color:var(--accent-burnished-gold)}
+</style>
+</head>
+<body>
+<main>
+  <p class="meta">Edition 01 · Navi Mumbai</p>
+  <h1>Websites for <em>small businesses.</em></h1>
+  <p class="hi" lang="hi">छोटे कारोबारों के लिए वेबसाइट।</p>
+  <p class="note">Taking you to the edition…</p>
+  <p class="links"><a href="files/index.html">Open the edition</a> · <a href="files/demos/index.html">Four sample sites</a></p>
+</main>
+</body>
+</html>
