@@ -245,19 +245,9 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
   border-radius:50%;margin-right:7px;transform:translateY(-1px);
 }
 @media (min-width:1280px){.rail{display:block}}
-/* below 1520 the rail collapses to its numeral spine so it never crosses copy */
+/* 1280-1519: keep rail labels visible by nudging chapter content right */
 @media (min-width:1280px) and (max-width:1519px){
-  .rail{padding-left:18px}
-  .rail__words{
-    position:absolute;left:30px;top:50%;transform:translate(-5px,-50%);
-    opacity:0;pointer-events:none;white-space:nowrap;
-    padding:6px 10px;background:rgba(12,10,9,.94);
-    border:1px solid rgba(212,175,55,.22);
-    transition:opacity .22s var(--ease),transform .22s var(--ease);
-  }
-  .rail__item{position:relative}
-  .rail__item:hover .rail__words,
-  .rail__item:focus-visible .rail__words{opacity:1;transform:translate(0,-50%)}
+  .chapter__inner{padding-left:calc(var(--gutter) + 44px)}
 }
 
 /* ─────────────────────────────────────────────────────────── hero */
@@ -527,8 +517,8 @@ html[data-lang="hi"] .pkg__price span{font-family:var(--deva-body);letter-spacin
 .archive.is-pinned .chapter__mark{margin-bottom:10px}
 .archive.is-pinned .archive__head h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
 .archive.is-pinned .archive__head .lede{margin-top:10px;font-size:13.5px;line-height:1.65}
-.archive.is-pinned .archive__viewport{flex:0 1 auto;min-height:0;display:flex;align-items:stretch}
-.archive.is-pinned .archive__track{height:auto;align-items:stretch}
+.archive.is-pinned .archive__viewport{flex:0 1 auto;min-height:0;display:flex;align-items:flex-start}
+.archive.is-pinned .archive__track{height:auto;align-items:flex-start}
 .archive.is-pinned .pkg{height:auto}
 .archive.is-pinned .pkg__media{flex:0 0 auto;aspect-ratio:auto;height:clamp(150px,25vh,290px)}
 .archive.is-pinned .pkg__body{padding:16px 20px 18px;gap:8px}
@@ -744,7 +734,7 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--sand);opacity:0;transition:opacity .25s;white-space:nowrap;
 }
-.cursor.is-active .cursor__ring{width:86px;height:86px;border-color:var(--gold);background:rgba(12,10,9,.72);backdrop-filter:blur(4px)}
+.cursor.is-active .cursor__ring{width:64px;height:64px;border-color:var(--gold);background:rgba(12,10,9,.72);backdrop-filter:blur(4px)}
 .cursor.is-active .cursor__label{opacity:1}
 @media (pointer:fine) and (prefers-reduced-motion:no-preference){
   .cursor{display:block}

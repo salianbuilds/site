@@ -254,18 +254,23 @@
       }
 
       if (firstVisit && preloader) {
-        /* hold hero hidden until curtain lifts */
         gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
-        var master = gsap.timeline();
-        /* curtain wipe at 0.9s */
-        master.to(preloader, {
-          yPercent: -100, duration: 0.85, ease: 'power4.inOut', delay: 0.9,
-          onComplete: function () { preloader.remove(); }
-        });
-        master.add(function () {
-          gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
-          runHeroReveal(0);
-        }, 1.35);
+        var startCurtain = function () {
+          var master = gsap.timeline();
+          master.to(preloader, {
+            yPercent: -100, duration: 0.85, ease: 'power4.inOut',
+            onComplete: function () { preloader.remove(); }
+          });
+          master.add(function () {
+            gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+            runHeroReveal(0);
+          }, '+=0.05');
+        };
+        if (document.readyState === 'complete') {
+          gsap.delayedCall(0.9, startCurtain);
+        } else {
+          window.addEventListener('load', function () { gsap.delayedCall(0.9, startCurtain); }, { once: true });
+        }
       } else {
         /* subsequent visit: fast 0.35s veil */
         var fastVeil = doc.createElement('div');
@@ -736,7 +741,7 @@
       if (href.indexOf('.html') === -1 && href.indexOf('.htm') === -1) return;
       e.preventDefault();
       veil.classList.add('is-in');
-      setTimeout(function () { window.location.href = href; }, 320);
+      setTimeout(function () { window.location.href = href; }, 200);
     }, true);
 
     /* next chapter banner */
@@ -751,6 +756,7 @@
       map['index.html'] = { meta: 'अगला अध्याय · Next chapter', title: 'Get in touch', hi: 'संपर्क करें', href: '../index.html#epilogue' };
     }
     var nc = map[page];
+    if (page === 'index.html' && location.pathname.indexOf('/demos/') === -1) nc = null;
     if (nc) {
       var banner = doc.createElement('a');
       banner.className = 'next-chapter';
