@@ -258,7 +258,7 @@
         yPercent: 25, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 }
       });
-      gsap.to('.hero__figure', {
+      gsap.to('.hero__figure, .hero__depth', {
         yPercent: 14, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
       });
@@ -752,6 +752,80 @@
   /* ─────────────────────────────────────────────────── dust + veil + next chapter */
   (function () {
     if (reduce) return;
+    /* subtle 2.5D depth parallax on existing hero artwork */
+    var heroDepth = $('#hero-depth');
+    var heroLamp = $('.hero__lamp');
+    if (heroDepth && hero && !reduce && motion) {
+      (function initHeroDepth() {
+        var gl = heroDepth.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+        if (!gl) return;
+        var vsSrc = 'attribute vec2 aPos;varying vec2 vUv;void main(){vUv=vec2((aPos.x+1.0)*0.5,1.0-(aPos.y+1.0)*0.5);gl_Position=vec4(aPos,0.0,1.0);}';
+        var fsSrc = 'precision mediump float;uniform sampler2D uImg;uniform sampler2D uDepth;uniform vec2 uMouse;uniform float uTime;varying vec2 vUv;void main(){float d=texture2D(uDepth,vUv).r;float f=(d-0.5)*0.018;vec2 uv=clamp(vUv+uMouse*f,0.001,0.999);vec4 c=texture2D(uImg,uv);float lamp=1.0+0.035*smoothstep(0.55,0.0,distance(vUv,vec2(0.5+uMouse.x*1.8,0.56-uMouse.y*1.2)));float flicker=1.0+0.006*sin(uTime*1.7)+0.004*sin(uTime*2.6+1.2);gl_FragColor=vec4(c.rgb*lamp*flicker,c.a);}';
+        var vs = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+        var fs = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+        var prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        var uImg = gl.getUniformLocation(prog, 'uImg'), uDepth = gl.getUniformLocation(prog, 'uDepth'), uMouse = gl.getUniformLocation(prog, 'uMouse'), uTime = gl.getUniformLocation(prog, 'uTime');
+        function makeTex(unit, image) {
+          var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+          return t;
+        }
+        function loadImage(src, cb) { var i = new Image(); i.decoding = 'async'; i.onload = function () { cb(i); }; i.onerror = function () { cb(null); }; i.src = src; }
+        var imgTex = null, depthTex = null, assets = 0, failed = false;
+        loadImage('img/edition-hero.jpg', function (i) { if (!i) { failed = true; return; } imgTex = makeTex(0, i); assets++; ready(); });
+        loadImage('img/edition-hero-depth.png', function (i) { if (!i) { failed = true; return; } depthTex = makeTex(1, i); assets++; ready(); });
+        var mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, visible = true;
+        var toX = gsap && gsap.quickTo ? gsap.quickTo({ v: 0 }, 'v', { duration: 0.9, ease: 'power3.out', onUpdate: function () { mx = this.targets()[0].v; } }) : null;
+        var toY = gsap && gsap.quickTo ? gsap.quickTo({ v: 0 }, 'v', { duration: 0.9, ease: 'power3.out', onUpdate: function () { my = this.targets()[0].v; } }) : null;
+        function setTarget(nx, ny) {
+          nx = Math.max(-1, Math.min(1, nx)); ny = Math.max(-1, Math.min(1, ny));
+          tmx = nx * 0.018; tmy = ny * 0.018;
+          if (toX && toY) { toX(tmx); toY(tmy); } else { mx = tmx; my = tmy; }
+          if (heroLamp) heroLamp.style.transform = 'translate3d(' + (nx * 8) + 'px,' + (ny * 6) + 'px,0)';
+        }
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          setTarget(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2);
+        }, { passive: true });
+        hero.addEventListener('pointerleave', function () { setTarget(0, 0); }, { passive: true });
+        function resize() {
+          var r = hero.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+          heroDepth.width = Math.max(1, Math.round(r.width * dpr));
+          heroDepth.height = Math.max(1, Math.round(r.height * dpr));
+          gl.viewport(0, 0, heroDepth.width, heroDepth.height);
+        }
+        function draw(t) {
+          raf = requestAnimationFrame(draw);
+          if (!visible || doc.hidden || failed) return;
+          if (!toX) { mx += (tmx - mx) * 0.08; my += (tmy - my) * 0.08; }
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, imgTex); gl.uniform1i(uImg, 0);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, depthTex); gl.uniform1i(uDepth, 1);
+          gl.uniform2f(uMouse, mx, my);
+          gl.uniform1f(uTime, t * 0.001);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        function ready() {
+          if (assets < 2 || failed) return;
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          new IntersectionObserver(function (entries) { visible = entries[0] ? entries[0].isIntersecting : true; }, { threshold: 0 }).observe(hero);
+          doc.addEventListener('visibilitychange', function () { if (!doc.hidden && !raf) raf = requestAnimationFrame(draw); });
+          root.classList.add('has-hero-depth');
+          raf = requestAnimationFrame(draw);
+        }
+      })();
+    }
     /* dust canvas */
     if (fine) {
       var canvas = doc.createElement('canvas');

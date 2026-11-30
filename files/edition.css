@@ -274,6 +274,20 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
 }
 .hero__half--l{clip-path:inset(0 50% 0 0)}
 .hero__half--r{clip-path:inset(0 0 0 50%)}
+.hero__depth{
+  position:absolute;inset:-1.5%;width:103%;height:103%;z-index:1;
+  display:block;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
+  will-change:transform,opacity;
+}
+html.has-hero-depth .hero__depth{opacity:1}
+html.has-hero-depth .hero__figure{opacity:0}
+.hero__lamp{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 28% 22% at 50% 56%,rgba(255,214,140,.16),rgba(212,175,55,.08) 34%,rgba(12,10,9,0) 72%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .5s var(--ease);
+  will-change:transform,opacity;
+}
+html.has-hero-depth .hero__lamp{opacity:.55}
 .hero__mandala{
   position:absolute;left:50%;top:50%;width:min(92vmin,860px);height:min(92vmin,860px);
   transform:translate(-50%,-50%);color:var(--gold);opacity:.105;
