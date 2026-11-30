@@ -654,6 +654,27 @@ html[data-lang="hi"] .contact__lede{font-family:var(--deva-body);line-height:1.9
 .contact__alt a{border-bottom:1px solid rgba(212,175,55,.3);transition:color .3s,border-color .3s}
 .contact__alt a:hover{color:var(--gold);border-color:var(--gold)}
 
+/* ─────────────────────────────────────────────────────────── dust canvas */
+.dust{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:screen}
+@media (max-width:767px){.dust{display:none}}
+@media (prefers-reduced-motion: reduce){.dust{display:none}}
+
+/* ─────────────────────────────────────────────────────────── page veil */
+.veil{position:fixed;inset:0;z-index:500;pointer-events:none;background:var(--bg-obsidian);opacity:0;transition:opacity .35s var(--ease)}
+.veil.is-in{opacity:1}
+
+/* ─────────────────────────────────────────────────────────── next chapter */
+.next-chapter{display:block;padding:clamp(34px,5vh,56px) 0;border-top:var(--line);border-bottom:var(--line);background:rgba(243,234,216,.02);position:relative;overflow:hidden;transition:background-color .4s var(--ease)}
+.next-chapter:hover{background:rgba(212,175,55,.05)}
+.next-chapter .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.next-chapter .meta{color:var(--gold)}
+.next-chapter .nc-title{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.05;letter-spacing:-.02em;color:var(--sand)}
+.next-chapter .nc-title em{font-style:italic;color:var(--gold)}
+html[data-lang="hi"] .next-chapter .nc-title{font-family:var(--deva);line-height:1.35;letter-spacing:0}
+.next-chapter .nc-go{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+.next-chapter .nc-go::after{content:"→";transition:transform .4s var(--ease)}
+.next-chapter:hover .nc-go::after{transform:translateX(6px)}
+
 /* ───────────────────────────────────────────────────────────── footer */
 .footer{position:relative;z-index:2;border-top:var(--line);padding-block:30px 26px;background:rgba(12,10,9,.6)}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);line-height:1.7}
