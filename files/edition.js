@@ -500,7 +500,7 @@
           start: 'top top',
           end: function () { return '+=' + distance(); },
           pin: true,
-          scrub: 1,
+          scrub: lenis ? true : 0.4,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: function (self) {
@@ -511,13 +511,6 @@
       });
 
       $$('.pkg', arch).forEach(function (card) {
-        gsap.fromTo(card, { clipPath: 'inset(0 100% 0 0)' }, {
-          clipPath: 'inset(0 0% 0 0)', ease: 'none',
-          scrollTrigger: {
-            trigger: card, containerAnimation: tween,
-            start: 'left 95%', end: 'left 45%', scrub: 1
-          }
-        });
         var img = $('img', card);
         if (img) {
           gsap.fromTo(img, { xPercent: -4 }, {
@@ -557,14 +550,21 @@
 
       var refreshArchive = function () { ST.refresh(); };
       window.addEventListener('load', refreshArchive, { once: true });
+      var ro = null;
+      var roTimer = null;
       if (typeof ResizeObserver !== 'undefined' && viewport) {
-        var ro = new ResizeObserver(function () { ST.refresh(); });
+        ro = new ResizeObserver(function () {
+          clearTimeout(roTimer);
+          roTimer = setTimeout(function () { ST.refresh(); }, 120);
+        });
         ro.observe(track);
         ro.observe(viewport);
       }
 
       return function () {
         arch.classList.remove('is-pinned');
+        if (ro) ro.disconnect();
+        clearTimeout(roTimer);
         if (viewport) {
           viewport.style.overflow = '';
           viewport.removeEventListener('wheel', onWheelArchive, { passive: false });
@@ -595,7 +595,7 @@
           start: 'top top',
           end: function () { return '+=' + distance(); },
           pin: true,
-          scrub: 1,
+          scrub: lenis ? true : 0.4,
           anticipatePin: 1,
           invalidateOnRefresh: true
         }
@@ -618,13 +618,20 @@
 
       var refreshCreations = function () { ST.refresh(); };
       window.addEventListener('load', refreshCreations, { once: true });
+      var cro = null;
+      var croTimer = null;
       if (typeof ResizeObserver !== 'undefined') {
-        var cro = new ResizeObserver(function () { ST.refresh(); });
+        cro = new ResizeObserver(function () {
+          clearTimeout(croTimer);
+          croTimer = setTimeout(function () { ST.refresh(); }, 120);
+        });
         cro.observe(track);
         cro.observe(viewport);
       }
       return function () {
         sec.classList.remove('is-pinned');
+        if (cro) cro.disconnect();
+        clearTimeout(croTimer);
         viewport.style.overflow = '';
         viewport.removeEventListener('wheel', onWheel, { passive: false });
         gsap.set(track, { clearProps: 'transform' });
@@ -1105,29 +1112,6 @@
           scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 62%', scrub: 1 }
         });
       });
-
-      /* Scroll-velocity micro-tilt: cards lean into the scroll, then settle. */
-      var cards = $$('.pkg, .build');
-      if (cards.length && !coarse) {
-        gsap.set(cards, { transformOrigin: '50% 50%' });
-        var skewTo = gsap.quickTo(cards, 'skewY', { duration: .35, ease: 'power3.out' });
-        var scaleTo = gsap.quickTo(cards, 'scaleY', { duration: .35, ease: 'power3.out' });
-        var velocity = 0;
-        ST.create({ start: 0, end: 'max', onUpdate: function (self) {
-          velocity = clamp(-6, self.getVelocity() / -320, 6);
-        }});
-        gsap.ticker.add(function () {
-          if (Math.abs(velocity) > .02) {
-            skewTo(velocity);
-            scaleTo(1 + Math.abs(velocity) * .002);
-            velocity *= .86;
-          } else if (velocity !== 0) {
-            velocity = 0;
-            skewTo(0);
-            scaleTo(1);
-          }
-        });
-      }
 
       if (ST) ST.refresh();
     }).catch(function () {});
