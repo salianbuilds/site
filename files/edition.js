@@ -575,68 +575,6 @@
       };
     });
 
-    /* ─────────────────────────────────── creations: horizontal track */
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', function () {
-      var sec = $('#creations');
-      if (!sec) return;
-      var track = $('.bento', sec);
-      var viewport = $('.creations__viewport', sec);
-      if (!track || !viewport) return;
-
-      sec.classList.add('is-pinned');
-      viewport.style.overflow = 'hidden';
-      var distance = function () { return Math.max(0, track.scrollWidth - viewport.clientWidth); };
-
-      gsap.to(track, {
-        x: function () { return -distance(); },
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top top',
-          end: function () { return '+=' + distance(); },
-          pin: true,
-          scrub: lenis ? true : 0.4,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
-      });
-
-      /* horizontal wheel support for track */
-      var onWheel = function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-          e.preventDefault();
-          var st = ST.getAll().find(function (t) { return t.trigger === sec; });
-          if (st) {
-            var prog = st.progress;
-            var maxScroll = distance();
-            var newProg = Math.max(0, Math.min(1, prog + e.deltaX / maxScroll));
-            st.scroll(newProg * (st.end - st.start) + st.start);
-          }
-        }
-      };
-      viewport.addEventListener('wheel', onWheel, { passive: false });
-
-      var refreshCreations = function () { ST.refresh(); };
-      window.addEventListener('load', refreshCreations, { once: true });
-      var cro = null;
-      var croTimer = null;
-      if (typeof ResizeObserver !== 'undefined') {
-        cro = new ResizeObserver(function () {
-          clearTimeout(croTimer);
-          croTimer = setTimeout(function () { ST.refresh(); }, 120);
-        });
-        cro.observe(track);
-        cro.observe(viewport);
-      }
-      return function () {
-        sec.classList.remove('is-pinned');
-        if (cro) cro.disconnect();
-        clearTimeout(croTimer);
-        viewport.style.overflow = '';
-        viewport.removeEventListener('wheel', onWheel, { passive: false });
-        gsap.set(track, { clearProps: 'transform' });
-      };
-    });
   }
 
   /* ─────────────────────────────────────────────── rail + progress */
