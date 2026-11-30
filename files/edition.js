@@ -103,7 +103,7 @@
   if (window.Lenis && !reduce && !coarse) {
     try {
       lenis = new window.Lenis({
-        duration: 1.6,
+        duration: 1.1,
         easing: function (t) { return 1 - Math.pow(1 - t, 4); },
         smoothWheel: true,
         wheelMultiplier: 0.85,
@@ -539,6 +539,22 @@
           onLeaveBack: function () { card.classList.remove('is-lit'); }
         });
       });
+
+      /* horizontal wheel support for track */
+      var onWheelArchive = function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          e.preventDefault();
+          var st = ST.getAll().find(function (t) { return t.trigger === arch; });
+          if (st) {
+            var prog = st.progress;
+            var maxScroll = distance();
+            var newProg = Math.max(0, Math.min(1, prog + e.deltaX / maxScroll));
+            st.scroll(newProg * (st.end - st.start) + st.start);
+          }
+        }
+      };
+      viewport.addEventListener('wheel', onWheelArchive, { passive: false });
+
       var refreshArchive = function () { ST.refresh(); };
       window.addEventListener('load', refreshArchive, { once: true });
       if (typeof ResizeObserver !== 'undefined' && viewport) {
@@ -549,7 +565,10 @@
 
       return function () {
         arch.classList.remove('is-pinned');
-        if (viewport) viewport.style.overflow = '';
+        if (viewport) {
+          viewport.style.overflow = '';
+          viewport.removeEventListener('wheel', onWheelArchive, { passive: false });
+        }
         gsap.set(track, { clearProps: 'transform' });
         if (fill) fill.style.transform = 'scaleX(0)';
         gsap.set($$('.pkg', arch), { clearProps: 'all' });
@@ -581,6 +600,22 @@
           invalidateOnRefresh: true
         }
       });
+
+      /* horizontal wheel support for track */
+      var onWheel = function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          e.preventDefault();
+          var st = ST.getAll().find(function (t) { return t.trigger === sec; });
+          if (st) {
+            var prog = st.progress;
+            var maxScroll = distance();
+            var newProg = Math.max(0, Math.min(1, prog + e.deltaX / maxScroll));
+            st.scroll(newProg * (st.end - st.start) + st.start);
+          }
+        }
+      };
+      viewport.addEventListener('wheel', onWheel, { passive: false });
+
       var refreshCreations = function () { ST.refresh(); };
       window.addEventListener('load', refreshCreations, { once: true });
       if (typeof ResizeObserver !== 'undefined') {
@@ -591,6 +626,7 @@
       return function () {
         sec.classList.remove('is-pinned');
         viewport.style.overflow = '';
+        viewport.removeEventListener('wheel', onWheel, { passive: false });
         gsap.set(track, { clearProps: 'transform' });
       };
     });

@@ -262,6 +262,14 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
 @media (min-width:1024px) and (max-width:1519px){
   .chapter__inner{padding-left:calc(var(--gutter) + 44px)}
 }
+/* 1024-1399: collapse rail to icons-only to save space */
+@media (min-width:1024px) and (max-width:1399px){
+  .rail{padding-left:14px;padding-right:14px}
+  .rail__words{display:none}
+  .rail__item{justify-content:center;gap:0;min-width:44px;padding-inline:8px}
+  .rail__item.is-active .rail__t::before{margin-right:0}
+  .chapter__inner{padding-left:calc(var(--gutter) + 60px)}
+}
 
 /* ─────────────────────────────────────────────────────────── hero */
 .hero{
