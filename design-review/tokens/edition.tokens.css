@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SALIAN BUILDS — EDITION 01 · DESIGN LIBRARY TOKENS
+   "The Obsidian Manuscript" — documented token sheet
+   ─────────────────────────────────────────────────────────────────────────
+   SOURCE OF TRUTH: files/edition.css  (":root" block, lines 8–31)
+   This file is DOCUMENTATION ONLY. It is a standalone snapshot and is
+   NOT linked from any page; the live site keeps using files/edition.css.
+   Values marked  [PROPOSED]  are NOT present in the source — they are the
+   two tokens the source references but never defines. They are formalised
+   here so the system is complete; adopting them requires a one-line edit
+   to :root in files/edition.css (see the audit fix list, item P0-1).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── COLOR · surfaces ──────────────────────────────────────────────── */
+  --bg-obsidian: #0C0A09;                 /* page base — warm near-black        */
+  --bg-indigo: #13101C;                   /* drawer / raised panel surface      */
+  --parchment: rgba(243, 234, 216, .04);  /* faint card wash                    */
+  --parchment-strong: rgba(243, 234, 216, .07); /* hover / lit card wash         */
+
+  /* ── COLOR · ink ───────────────────────────────────────────────────── */
+  --sand: #F3EAD8;                        /* primary text / warm off-white      */
+  --muted: #A89B86;                       /* secondary text, captions, ledes    */
+
+  /* ── COLOR · accent (gold is the primary accent) ───────────────────── */
+  --gold: #D4AF37;                        /* primary accent, rules, active state*/
+  --gold-soft: rgba(212, 175, 55, .24);   /* = --line; hairlines, borders       */
+  --gold-bright: rgba(212, 175, 55, .65); /* = --line-bright; emphasised borders*/
+  --terra: #E2674A;                       /* secondary accent — brand dot, sep  */
+
+  /* ── COLOR · atmosphere glows ──────────────────────────────────────── */
+  --glow-lotus: rgba(219, 112, 147, .16); /* pink radial pool (ambient)         */
+  --glow-peacock: rgba(20, 145, 155, .14);/* teal radial pool (ambient)         */
+
+  /* ── COLOR · border shorthands (note: full shorthand, not a colour) ─── */
+  --line: 1px solid rgba(212, 175, 55, .24);
+  --line-bright: 1px solid rgba(212, 175, 55, .65);
+
+  /* ── TYPE · families ───────────────────────────────────────────────── */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;  /* headings */
+  --deva: "Rozha One", "Tiro Devanagari Hindi", "Noto Sans Devanagari", serif; /* HI display */
+  --deva-body: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif; /* HI body */
+  --body: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;  /* meta/labels */
+
+  /* ── LAYOUT ────────────────────────────────────────────────────────── */
+  --wrap: 1320px;                          /* max content width                */
+  --gutter: clamp(20px, 4vw, 52px);        /* horizontal page padding          */
+  --topbar: 78px;                          /* fixed header height (70px ≤1023) */
+
+  /* ── MOTION ────────────────────────────────────────────────────────────
+     Referenced 34× across edition.css/pages.css but ABSENT from the source.
+     Without these the declarations are invalid at computed-value time and
+     every eased transition silently collapses to 0s.                       */
+  --ease: cubic-bezier(.22, .61, .36, 1);  /* [PROPOSED] default easing        */
+  --ease-soft: cubic-bezier(.33, 0, .2, 1);/* [PROPOSED] ambient loops         */
+}
+
+/* ── TYPE SCALE (observed values, not custom properties in source) ────── */
+/*   .meta        11px / ls .14em / uppercase / --mono / --muted           */
+/*   .display     clamp(2.6rem, 6vw, 5.4rem) / lh .98 / ls -.03em          */
+/*   .display--sm clamp(2.2rem, 4.6vw, 4.1rem)                             */
+/*   .contact__title clamp(2.6rem, 7.2vw, 6.2rem) / lh .96 / ls -.035em    */
+/*   body         16px / weight 300 / lh 1.7                               */
+/*   .lede        15.5px / lh 1.8 / max-width 54ch                         */
+/*   .hero__lede  14.5px / lh 1.75                                         */
+
+/* ── RADII (observed) ─────────────────────────────────────────────────── */
+/*   12px  quote / note blocks      (edition.css:390)                      */
+/*   14px  hero bottom card         (edition.css:872)                      */
+/*   18px  rail hover halo          (edition.css:239)                      */
+/*   50%   dots, pools, cursor      (multiple)                             */
+
+/* ── Z-INDEX LADDER (observed, monotonic) ─────────────────────────────── */
+/*   ambient 0 · grain 250(overlay) · rail 110 · mob-bar 115 · topbar 120  */
+/*   mobilemenu 300 · drawer 320 · veil 500 · preloader 600                */
+/*   skip-link 999 · custom cursor 2147483647                              */
+
+/* ── FOCUS (observed) ─────────────────────────────────────────────────── */
+/*   :focus-visible { outline:2px solid var(--gold); outline-offset:4px }   */
+
+/* ── TAP TARGET (observed contract) ───────────────────────────────────── */
+/*   min 44px — rail__item, lang__btn, menu-btn, link-arrow comply.        */
