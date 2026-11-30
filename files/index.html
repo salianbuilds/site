@@ -26,7 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/edition-hero.jpg">
-<link rel="stylesheet" href="edition.css?v=11">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2">
+<link rel="stylesheet" href="edition.css?v=12">
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -71,7 +73,7 @@
 </head>
 <body>
 
-<a class="skip" href="#prologue">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- fixed atmosphere: grain, lamp-light pools, rotating geometry -->
 <div class="grain" aria-hidden="true"></div>
@@ -374,7 +376,7 @@
       <div class="craft__stage">
         <figure class="artifact is-active">
           <div class="artifact__well">
-            <img src="img/jali-hero.jpg" alt="Carved sandstone jaali screen lit by low sun" width="1100" height="1375" loading="eager">
+            <img src="img/jali-hero.jpg" alt="Carved sandstone jaali screen lit by low sun" width="1100" height="1375" loading="lazy">
           </div>
           <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
             <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
@@ -385,7 +387,7 @@
 
         <figure class="artifact">
           <div class="artifact__well">
-            <img src="img/craft-hands.jpg" alt="A craftsman's hands threading gold wire through a carved jaali screen" width="880" height="1184" loading="eager">
+            <img src="img/craft-hands.jpg" alt="A craftsman's hands threading gold wire through a carved jaali screen" width="880" height="1184" loading="lazy">
           </div>
           <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
             <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
@@ -396,7 +398,7 @@
 
         <figure class="artifact">
           <div class="artifact__well">
-            <img src="img/craft-shop.jpg" alt="A small shopfront lit by a single warm bulb at dusk" width="880" height="1184" loading="eager">
+            <img src="img/craft-shop.jpg" alt="A small shopfront lit by a single warm bulb at dusk" width="880" height="1184" loading="lazy">
           </div>
           <svg class="jharokha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-draw-frame>
             <path d="M0,100 L0,44 C0,40 2,37 6,36.5 C7.5,28 14.5,19 25,15 C28.5,6.5 38.5,1.5 50,1.5 C61.5,1.5 71.5,6.5 75,15 C85.5,19 92.5,28 94,36.5 C98,37 100,40 100,44 L100,100"/>
@@ -438,9 +440,9 @@
     <div class="archive__viewport">
       <div class="archive__track">
 
-        <article class="pkg" data-drawer="pkg1" data-cursor="explore" tabindex="0" aria-label="Open package details: A starter business website">
+        <article class="pkg" data-drawer="pkg1" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="यहाँ से शुरू">Start here</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०१</span>
           </div>
@@ -474,9 +476,9 @@
           </template>
         </article>
 
-        <article class="pkg" data-drawer="pkg2" data-cursor="explore" tabindex="0" aria-label="Open package details: A proper business website">
+        <article class="pkg" data-drawer="pkg2" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="अपनी पहचान">Look the part</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०२</span>
           </div>
@@ -510,9 +512,9 @@
           </template>
         </article>
 
-        <article class="pkg" data-drawer="pkg3" data-cursor="explore" tabindex="0" aria-label="Open package details: Website with a database">
+        <article class="pkg" data-drawer="pkg3" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-gym.jpg?v=2" alt="The Iron Yard sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-gym.jpg?v=2" alt="The Iron Yard sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="कोई पूछताछ न खोए">Never lose an enquiry</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०३</span>
           </div>
@@ -547,9 +549,9 @@
           </template>
         </article>
 
-        <article class="pkg" data-drawer="pkg4" data-cursor="explore" tabindex="0" aria-label="Open package details: Selling and payments">
+        <article class="pkg" data-drawer="pkg4" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable &amp; Stone sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable &amp; Stone sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="ऑनलाइन भुगतान">Get paid online</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०४</span>
           </div>
@@ -617,9 +619,9 @@
 
       <div class="creations__viewport">
       <div class="bento">
-        <article class="build build--a" data-drawer="proof1" data-cursor="explore" tabindex="0" aria-label="Open details: Neem Salon and Spa">
+        <article class="build build--a" data-drawer="proof1" data-cursor="explore">
           <div class="build__shot">
-            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon and Spa sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon and Spa sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Package 1</span>
           </div>
           <div class="build__body">
@@ -644,9 +646,9 @@
           </template>
         </article>
 
-        <article class="build build--b" data-drawer="proof2" data-cursor="explore" tabindex="0" aria-label="Open details: Bright Minds Classes">
+        <article class="build build--b" data-drawer="proof2" data-cursor="explore">
           <div class="build__shot">
-            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Package 2</span>
           </div>
           <div class="build__body">
@@ -671,9 +673,9 @@
           </template>
         </article>
 
-        <article class="build build--c" data-drawer="proof3" data-cursor="explore" tabindex="0" aria-label="Open details: Sable and Stone">
+        <article class="build build--c" data-drawer="proof3" data-cursor="explore">
           <div class="build__shot build__shot--wide">
-            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable and Stone sample site" width="1000" height="625" loading="eager">
+            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable and Stone sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Custom quote</span>
           </div>
           <div class="build__body">
@@ -863,7 +865,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="edition.js?v=13" defer></script>
+<script src="edition.js?v=16" defer></script>
 
 </body>
 </html>

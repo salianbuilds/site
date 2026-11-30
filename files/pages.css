@@ -127,6 +127,22 @@ html[data-lang="hi"] .contact p{font-family:var(--deva-body);line-height:1.95}
 .proof-details .proof-block li{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:14px;position:relative}
 .proof-details .proof-block li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:1px;background:var(--gold)}
 
+/* ── desktop rail clearance ──
+   Subpages lay their content in .wrap, not the front page's .chapter__inner,
+   so without help the fixed left rail sits on top of the text. Nudge .wrap's
+   left edge past the rail; as the centred wrap gains its own side margin on
+   wide screens the nudge shrinks to nothing, so content never drifts. */
+@media (min-width:1024px){
+  main .wrap,.footer .wrap{
+    padding-left:max(var(--gutter), calc(112px - max(0px, (100vw - var(--wrap)) / 2)));
+  }
+}
+@media (min-width:1400px){
+  main .wrap,.footer .wrap{
+    padding-left:max(var(--gutter), calc(216px - max(0px, (100vw - var(--wrap)) / 2)));
+  }
+}
+
 /* ── responsive ── */
 @media (max-width:767px){
   .costs li{flex-direction:column;gap:8px}
