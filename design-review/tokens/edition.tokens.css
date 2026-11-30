@@ -5,10 +5,10 @@
    SOURCE OF TRUTH: files/edition.css  (":root" block, lines 8–31)
    This file is DOCUMENTATION ONLY. It is a standalone snapshot and is
    NOT linked from any page; the live site keeps using files/edition.css.
-   Values marked  [PROPOSED]  are NOT present in the source — they are the
-   two tokens the source references but never defines. They are formalised
-   here so the system is complete; adopting them requires a one-line edit
-   to :root in files/edition.css (see the audit fix list, item P0-1).
+   UPDATE: the two motion tokens below were originally referenced by the
+   source but never defined. They have since been declared in :root in
+   files/edition.css (audit item P0-1, applied), so this snapshot matches
+   the live CSS.
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -49,11 +49,10 @@
   --topbar: 78px;                          /* fixed header height (70px ≤1023) */
 
   /* ── MOTION ────────────────────────────────────────────────────────────
-     Referenced 34× across edition.css/pages.css but ABSENT from the source.
-     Without these the declarations are invalid at computed-value time and
-     every eased transition silently collapses to 0s.                       */
-  --ease: cubic-bezier(.22, .61, .36, 1);  /* [PROPOSED] default easing        */
-  --ease-soft: cubic-bezier(.33, 0, .2, 1);/* [PROPOSED] ambient loops         */
+     Originally referenced 34× across edition.css/pages.css but absent from
+     the source; now declared in files/edition.css `:root`.                */
+  --ease: cubic-bezier(.22, .61, .36, 1);  /* default easing                   */
+  --ease-soft: cubic-bezier(.33, 0, .2, 1);/* ambient loops                    */
 }
 
 /* ── TYPE SCALE (observed values, not custom properties in source) ────── */

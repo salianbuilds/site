@@ -9,7 +9,28 @@
 
 **Method:** static review against the Vercel *Web Interface Guidelines*. Every item below was re-verified against the current file contents before writing. Severity: **HIGH** (broken behaviour) · **MED** (real defect, degraded UX) · **LOW** (polish / semantics) · **INFO** (note only).
 
-**Status of the originals:** unchanged. This document is a new artifact; no source file was edited.
+**Status of the originals:** ✅ **FIXES APPLIED** on request. The items below were applied to the source files; see the *Applied* log for the exact changes. `design-review/` remains the new documentation set.
+
+---
+
+## Applied log (this pass)
+
+| # | Fix | File(s) touched |
+|---|---|---|
+| P0-1 | Declared `--ease` / `--ease-soft` in `:root` | `files/edition.css` |
+| P0-2 | Fixed `defer"` → `defer` on ScrollTrigger | `files/demos/index.html` |
+| P0-3 | Re-synced cache-bust versions (`edition.css?v=12`, `pages.css?v=9`, `edition.js?v=13`) | all four pages |
+| P0-4 | `--text-sandstone` → `var(--sand)` | `files/how-it-works.html` |
+| P1-5 | Added `[id]{scroll-margin-top:calc(var(--topbar) + 12px)}` | `files/edition.css` |
+| P1-6 | `loading="eager"` → `loading="lazy"` on 10 + 4 below-fold images | `files/index.html`, `files/demos/index.html` |
+| P1-7 | Added 2 font preloads (Cormorant Garamond + Plus Jakarta Sans, latin variable woff2) | all four pages |
+| P2-8 | Skip link `#prologue` → `#main` | `files/index.html` |
+| P2-9 | Dropped `tabindex="0"`/`aria-label` from 7 card containers (inner button is the trigger) | `files/index.html` |
+| P2-10 | `font-variant-numeric:tabular-nums` on price figures | `files/edition.css` |
+| P2-11 | `#overview` `<div>` → `<section>` | `files/how-it-works.html` |
+| P2-12 | Close buttons bumped to 44×44 (`.drawer__close`, `.mobilemenu__close`) | `files/edition.css` |
+
+**Verified after applying:** no console errors on any of the four pages under headless Chrome; deferred CDN scripts load; `edition.js` executes (20 Lucide icons replaced); CSS braces balanced; `<section>` tags balanced.
 
 ---
 

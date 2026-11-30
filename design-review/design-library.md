@@ -124,14 +124,14 @@ spacing is expressed per-component. A future token set would codify `4 / 8 / 12 
 
 | Token | Value | Status |
 |---|---|---|
-| `--ease` | `cubic-bezier(.22,.61,.36,1)` | **[PROPOSED]** — referenced 33× in `edition.css`, 1× in `pages.css`, never defined |
-| `--ease-soft` | `cubic-bezier(.33,0,.2,1)` | **[PROPOSED]** — used by infinite ambient loops (`scrollcue`, `nudge`) |
+| `--ease` | `cubic-bezier(.22,.61,.36,1)` | **Now defined** in `edition.css` `:root` (was referenced 33× + 1× in `pages.css` with no definition) |
+| `--ease-soft` | `cubic-bezier(.33,0,.2,1)` | **Now defined** — drives the infinite ambient loops (`scrollcue`, `nudge`) |
 
 **Observed durations:** `.25s–.35s` micro (icons, dots) · `.45s–.55s` primary (buttons, drawer, veil) · `1.1s–1.2s` reveals/zooms.
 
-**Known defect (see audit P0-1):** because the two tokens are undefined, every
-`transition/animation … var(--ease)` is invalid-at-computed-value-time and collapses to `0s`.
-The system is *specified* for gentle easing but *renders* with none until the tokens are declared.
+**Resolved (was audit P0-1):** the two tokens were originally undefined, so every
+`transition/animation … var(--ease)` computed as invalid and collapsed to `0s`. They are now
+declared in `:root`, restoring all 34 eased transitions.
 
 **Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets `animation-duration`,
 `transition-duration` (and `scroll-behavior`) to `.01ms !important` site-wide.
@@ -220,9 +220,9 @@ The system is *specified* for gentle easing but *renders* with none until the to
 
 | Item | Referenced | Defined | Action |
 |---|---|---|---|
-| `--ease` | yes (34×) | **no** | Declare `cubic-bezier(.22,.61,.36,1)` |
-| `--ease-soft` | yes (2×) | **no** | Declare `cubic-bezier(.33,0,.2,1)` |
-| `--text-sandstone` | yes (1×, `how-it-works.html:252`) | **no** | Replace with `var(--sand)` |
+| `--ease` | yes (34×) | ✅ now defined | Done — declared in `:root` |
+| `--ease-soft` | yes (2×) | ✅ now defined | Done — declared in `:root` |
+| `--text-sandstone` | yes (1×, `how-it-works.html:252`) | ✅ removed | Done — replaced with `var(--sand)` |
 | Spacing scale (`--space-*`) | — | n/a | Optional: codify a numeric rhythm |
 | Type scale (`--text-*`, `--step-*`) | — | n/a | Optional: promote the observed scale to tokens |
 
