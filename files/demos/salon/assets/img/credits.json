@@ -1,0 +1,89 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f152759009-960.jpg",
+   "files": [
+    "photo-f152759009-500.jpg",
+    "photo-f152759009-960.jpg"
+   ],
+   "id": "f152759009",
+   "alt": "Hair salon - Arlington, MA",
+   "by": "Daderot",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f66692090.jpg",
+   "files": [
+    "photo-f66692090-500.jpg",
+    "photo-f66692090-960.jpg",
+    "photo-f66692090.jpg"
+   ],
+   "id": "f66692090",
+   "alt": "Inside the Hair Salon (5577833869)",
+   "by": "johnrosman",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Hair_Salon_(5577833869).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f194387615-1280.jpg",
+   "files": [
+    "photo-f194387615-500.jpg",
+    "photo-f194387615-960.jpg",
+    "photo-f194387615-1280.jpg"
+   ],
+   "id": "f194387615",
+   "alt": "Interior view of modern beauty salon",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Interior_view_of_modern_beauty_salon.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f22121932-500.jpg",
+   "files": [
+    "photo-f22121932-500.jpg"
+   ],
+   "id": "f22121932",
+   "alt": "Beauty salon interior by Gary Berkovich (Winnetka, Illinois)",
+   "by": "Gary Berkovich",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salon_interior_by_Gary_Berkovich_(Winnetka,_Illinois).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f138567437-500.jpg",
+   "files": [
+    "photo-f138567437-500.jpg"
+   ],
+   "id": "f138567437",
+   "alt": "Woman with long brown hair from behind (7 October 2023)",
+   "by": "Alex Neman",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_with_long_brown_hair_from_behind_(7_October_2023).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f37506789-960.jpg",
+   "files": [
+    "photo-f37506789-500.jpg",
+    "photo-f37506789-960.jpg"
+   ],
+   "id": "f37506789",
+   "alt": "理容 きむらさん (5575646565)",
+   "by": "ict.wa4",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%90%86%E5%AE%B9_%E3%81%8D%E3%82%80%E3%82%89%E3%81%95%E3%82%93_(5575646565).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

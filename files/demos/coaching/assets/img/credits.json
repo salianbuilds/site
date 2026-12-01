@@ -1,0 +1,34 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f195826256.jpg",
+   "files": [
+    "photo-f195826256-500.jpg",
+    "photo-f195826256-960.jpg",
+    "photo-f195826256.jpg"
+   ],
+   "id": "f195826256",
+   "alt": "Rows of Desks in Lecture Theatre",
+   "by": "Paul The Writer",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Rows_of_Desks_in_Lecture_Theatre.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f29733713-960.jpg",
+   "files": [
+    "photo-f29733713-500.jpg",
+    "photo-f29733713-960.jpg"
+   ],
+   "id": "f29733713",
+   "alt": "Blackboards – UNM Astrophysics",
+   "by": "Anthony J. Bentley",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackboards_%E2%80%93_UNM_Astrophysics.JPG",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
