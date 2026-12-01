@@ -8,10 +8,10 @@ Four demo websites for small businesses, built to show what a client actually ge
 |---|---|
 | `files/index.html` | My services and prices page |
 | `files/demos/index.html` | Hub page listing the four samples |
-| `files/demos/salon/` | Sample 1 — simple business site (₹12,000) |
-| `files/demos/coaching/` | Sample 2 — site with a working enquiry form (₹35,000) |
-| `files/demos/gym/` | Sample 3 — memberships with an online checkout (₹55,000) |
-| `files/demos/atelier/` | Sample 4 — premium, animation-led brand site |
+| `files/demos/salon/` | Sample 1 — simple business site (₹3,000) |
+| `files/demos/coaching/` | Sample 2 — site with a working enquiry form (₹6,000) |
+| `files/demos/gym/` | Sample 3 — memberships with an online checkout (₹9,000) |
+| `files/demos/atelier/` | Sample 4 — premium, animation-led brand site (₹25,000 estimate) |
 
 Every sample is a three-page site sharing one stylesheet per folder: home, a detail page, and a page where the customer does something (visit, book, pay, enquire).
 
@@ -36,7 +36,7 @@ The animation libraries load from a CDN at runtime. If they fail, or the visitor
 
 - The enquiry form in `demos/coaching/` stores submissions in the browser (localStorage) so the flow can be shown without a server.
 - The checkout in `demos/gym/` is a demo screen. On a live site it is replaced by Razorpay (UPI, cards, netbanking).
-- Photos are free-licence Unsplash images, linked from Unsplash's CDN rather than copied into this repo.
+- Photos are free-licence images (mostly Wikimedia Commons), copied into each sample's `assets/img/` folder. Each sample has a `credits.html` page listing the photographer, licence and source.
 
 ## Publishing it free with GitHub Pages
 

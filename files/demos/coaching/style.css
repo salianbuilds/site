@@ -68,12 +68,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.b
 
 section{padding:56px 0}
 .section-head{max-width:var(--measure);margin-bottom:30px}
+.band-tight{padding:34px 0}
 .section-head p{color:var(--muted)}
 
 /* photo strip */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);background:#e9edf4}
 .gallery img:first-child{grid-column:span 2;aspect-ratio:16/7}
+.gallery img:nth-child(2){grid-column:span 2;aspect-ratio:16/9}
 
 /* fee table */
 .table-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}

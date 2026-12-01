@@ -1,5 +1,5 @@
 @import url("../sample-return.css");
-/* Kaya Salon & Spa — shared styles */
+/* Neem Salon & Spa — shared styles */
 :root{
   --paper:#f4f2ed;
   --card:#fffefb;
@@ -98,6 +98,16 @@ section{padding:64px 0}
 .rule{border:0;border-top:1px solid var(--line);margin:0}
 
 .band-tight{padding:34px 0}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin:0 0 10px;
+  font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.page-head{padding-top:clamp(30px,5vw,58px);padding-bottom:clamp(16px,3vw,28px)}
+.page-head h1{max-width:17ch}
+.head-rule{border:0;border-top:1px solid var(--line);margin:0}
+.invite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+@media (max-width:640px){.invite-actions .btn{width:100%;text-align:center}}
 
 /* price list */
 .pricelist{border-top:1px solid var(--line)}
