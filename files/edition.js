@@ -268,16 +268,8 @@
         yPercent: 25, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 }
       });
-      gsap.to('.hero__figure, .hero__depth', {
+      gsap.to('.hero__plate, .hero__hands, .hero__depth', {
         yPercent: 14, scale: 1.08, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
-      });
-      gsap.to('.hero__half--l', {
-        x: -40, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
-      });
-      gsap.to('.hero__half--r', {
-        x: 40, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
       });
       gsap.to('.hero__frame', {
@@ -310,25 +302,113 @@
         });
       });
 
+      /* ── independent hands: entrance, idle life, cursor response ──────── */
+      var handEls = $$('.hero__hand');
+      var handState = handEls.map(function (el) {
+        return {
+          el: el,
+          lit: false,
+          qy: gsap.quickTo(el, 'y', { duration: .55, ease: 'power2.out' }),
+          qs: gsap.quickTo(el, 'scale', { duration: .55, ease: 'power2.out' }),
+          qr: gsap.quickTo(el, 'rotation', { duration: .55, ease: 'power2.out' })
+        };
+      });
+      var heroIdleStarted = false;
+
+      function startHeroIdle() {
+        if (heroIdleStarted || reduce || coarse || !handEls.length) return;
+        heroIdleStarted = true;
+        var l = $('.hero__hand--l .hero__hand-body');
+        var r = $('.hero__hand--r .hero__hand-body');
+        if (l) gsap.to(l, { y: -4, rotation: -0.8, duration: 3.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+        if (r) gsap.to(r, { y: 4, rotation: 0.8, duration: 4.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+        /* the masked fingers layer opens a hair and settles back */
+        $$('.hero__hand-flex').forEach(function (f, i) {
+          gsap.to(f, {
+            scaleY: 1.014, scaleX: 1.006, rotation: i ? 0.32 : -0.32,
+            duration: 4.1 + i * 0.35, yoyo: true, repeat: -1, ease: 'sine.inOut'
+          });
+        });
+      }
+
+      function heroHandHover(cx, cy) {
+        for (var i = 0; i < handState.length; i++) {
+          var s = handState[i];
+          var r = s.el.getBoundingClientRect();
+          if (!r.width) continue;
+          var inside = cx > r.left - 18 && cx < r.right + 18 && cy > r.top - 18 && cy < r.bottom + 18;
+          if (inside !== s.lit) {
+            s.lit = inside;
+            s.el.classList.toggle('is-lit', inside);
+          }
+          if (inside) {
+            var t = Math.max(-1, Math.min(1, (cx - (r.left + r.width / 2)) / (r.width / 2)));
+            s.qy(-8); s.qs(1.025); s.qr(t * 2);
+          } else {
+            s.qy(0); s.qs(1); s.qr(0);
+          }
+        }
+      }
+
+      /* background parallax: frame and depth canvas drift against the cursor */
+      var scene = $('.hero__scene');
+      if (scene && !coarse) {
+        (function initHeroParallax() {
+          var toX = gsap.quickTo(scene, 'x', { duration: .9, ease: 'power3.out' });
+          var toY = gsap.quickTo(scene, 'y', { duration: .9, ease: 'power3.out' });
+          var toRY = gsap.quickTo(scene, 'rotationY', { duration: .9, ease: 'power3.out' });
+          var toRX = gsap.quickTo(scene, 'rotationX', { duration: .9, ease: 'power3.out' });
+          var lampEl = $('.hero__lamp');
+          var lampX = lampEl ? gsap.quickTo(lampEl, 'x', { duration: .8, ease: 'power3.out' }) : null;
+          var lampY = lampEl ? gsap.quickTo(lampEl, 'y', { duration: .8, ease: 'power3.out' }) : null;
+
+          hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect();
+            var nx = ((e.clientX - r.left) / r.width - .5) * 2;
+            var ny = ((e.clientY - r.top) / r.height - .5) * 2;
+            toX(-nx * 16); toY(-ny * 12);
+            toRY(nx * 0.025); toRX(-ny * 0.018);
+            if (lampX) { lampX(e.clientX - r.left - r.width / 2); lampY(e.clientY - r.top - r.height / 2); }
+            heroHandHover(e.clientX, e.clientY);
+          }, { passive: true });
+
+          hero.addEventListener('pointerleave', function () {
+            toX(0); toY(0); toRY(0); toRX(0);
+            if (lampX) { lampX(0); lampY(0); }
+            handState.forEach(function (s) {
+              if (s.lit) { s.lit = false; s.el.classList.remove('is-lit'); }
+              s.qy(0); s.qs(1); s.qr(0);
+            });
+          }, { passive: true });
+        })();
+      }
+
       /* entry choreography */
       function runHeroReveal(delay) {
         var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: delay || 0 });
-        tl.from('.hero__lockup .hero__line-in', { yPercent: 112, duration: 1.15, stagger: .08 }, 0)
-          .from('.hero__hi', { y: 18, opacity: 0, duration: .9 }, 0.55)
-          .from('.hero__statement .hero__line-in', { yPercent: 115, duration: .95, stagger: .07 }, 0.5)
-          .from('.hero__topline, .hero__frame', { opacity: 0, duration: 1.2 }, 0.3)
-          .from('.hero__lede, .hero__status, .hero__actions, .hero__scroll', {
-            y: 22, opacity: 0, duration: .9, stagger: .07
-          }, 0.85)
+        /* hands arrive first and settle into the composition, then the type */
+        tl.from('.hero__hand--l', { x: -140, opacity: 0, duration: 1.25, ease: 'power3.out' }, 0)
+          .from('.hero__hand--r', { x: 140, opacity: 0, duration: 1.25, ease: 'power3.out' }, 0)
           .from('.hero__arch', { opacity: 0, duration: 1.4 }, 0.2)
           .from('.hero__frame', { scale: .975, duration: 1.6 }, 0.2)
-          .from('.hero__figure', { scale: 1.12, duration: 1.6, ease: 'power3.out' }, 0)
           .from('.hero__lotus', { scale: .85, opacity: 0, duration: 1.0, stagger: .1 }, 0.4)
-          .from('.topbar, .rail', { opacity: 0, x: -15, duration: 1.0, stagger: .05 }, 0.6);
+          .from('.hero__topline, .hero__frame', { opacity: 0, duration: 1.2 }, 0.5);
+
+        var ui = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        ui.from('.hero__lockup .hero__line-in', { yPercent: 112, duration: 1.15, stagger: .08 }, 0)
+          .from('.hero__hi', { y: 18, opacity: 0, duration: .9 }, 0.55)
+          .from('.hero__statement .hero__line-in', { yPercent: 115, duration: .95, stagger: .07 }, 0.5)
+          .from('.hero__lede, .hero__status, .hero__actions, .hero__scroll', {
+            y: 22, opacity: 0, duration: .9, stagger: .07
+          }, 0.35)
+          .from('.topbar, .rail', { opacity: 0, x: -15, duration: 1.0, stagger: .05 }, 0.1);
+
+        tl.add(ui, 0.62);
+        tl.add(function () { startHeroIdle(); }, 1.3);
       }
 
       if (firstVisit && preloader) {
-        gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
+        gsap.set('.hero__inner, .hero__hand, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
         var startCurtain = function () {
           var master = gsap.timeline();
           master.to(preloader, {
@@ -336,7 +416,7 @@
             onComplete: function () { preloader.remove(); }
           });
           master.add(function () {
-            gsap.set('.hero__inner, .hero__figure, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+            gsap.set('.hero__inner, .hero__hand, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
             runHeroReveal(0);
           }, '+=0.05');
         };
@@ -826,7 +906,7 @@
         }
         function loadImage(src, cb) { var i = new Image(); i.decoding = 'async'; i.onload = function () { cb(i); }; i.onerror = function () { cb(null); }; i.src = src; }
         var imgTex = null, depthTex = null, assets = 0, failed = false;
-        loadImage('img/edition-hero.jpg', function (i) { if (!i) { failed = true; return; } imgTex = makeTex(0, i); assets++; ready(); });
+        loadImage('img/edition-hero-bg.jpg', function (i) { if (!i) { failed = true; return; } imgTex = makeTex(0, i); assets++; ready(); });
         loadImage('img/edition-hero-depth.png', function (i) { if (!i) { failed = true; return; } depthTex = makeTex(1, i); assets++; ready(); });
         var mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, visible = true;
         var toX = gsap && gsap.quickTo ? gsap.quickTo({ v: 0 }, 'v', { duration: 0.9, ease: 'power3.out', onUpdate: function () { mx = this.targets()[0].v; } }) : null;
@@ -835,7 +915,6 @@
           nx = Math.max(-1, Math.min(1, nx)); ny = Math.max(-1, Math.min(1, ny));
           tmx = nx * 0.018; tmy = ny * 0.018;
           if (toX && toY) { toX(tmx); toY(tmy); } else { mx = tmx; my = tmy; }
-          if (heroLamp) heroLamp.style.transform = 'translate3d(' + (nx * 8) + 'px,' + (ny * 6) + 'px,0)';
         }
         hero.addEventListener('pointermove', function (e) {
           var r = hero.getBoundingClientRect();

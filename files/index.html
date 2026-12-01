@@ -15,8 +15,8 @@
 <meta property="og:locale" content="en_IN">
 <meta property="og:image" content="https://salianbuilds.github.io/site/files/img/edition-hero.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1392">
-<meta property="og:image:height" content="752">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Salian Builds, websites for small businesses in Mumbai and Navi Mumbai. From ₹3,000.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
@@ -25,10 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/edition-hero.jpg">
+<link rel="preload" as="image" href="img/edition-hero-bg.jpg" media="(min-width:768px)">
+<link rel="preload" as="image" href="img/edition-hero-mobile.jpg" media="(max-width:767px)">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2">
-<link rel="stylesheet" href="edition.css?v=13">
+<link rel="stylesheet" href="edition.css?v=14">
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -235,11 +236,31 @@
   <section class="hero" id="prologue" data-chapter="0" aria-labelledby="hero-title">
     <div class="hero__art" aria-hidden="true">
       <div class="hero__sky"></div>
-      <div class="hero__figure">
-        <div class="hero__half hero__half--l"></div>
-        <div class="hero__half hero__half--r"></div>
+      <div class="hero__scene">
+        <picture class="hero__plate">
+          <source media="(max-width:767px)" srcset="img/edition-hero-mobile.jpg">
+          <img src="img/edition-hero-bg.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero__hands">
+          <div class="hero__stage">
+            <div class="hero__hand hero__hand--l">
+              <div class="hero__hand-body">
+                <img class="hero__hand-img" src="img/hero-hand-left.png" alt="" width="523" height="780" decoding="async">
+                <span class="hero__hand-flex"></span>
+                <span class="hero__hand-glow"></span>
+              </div>
+            </div>
+            <div class="hero__hand hero__hand--r">
+              <div class="hero__hand-body">
+                <img class="hero__hand-img" src="img/hero-hand-right.png" alt="" width="360" height="800" decoding="async">
+                <span class="hero__hand-flex"></span>
+                <span class="hero__hand-glow"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas class="hero__depth" id="hero-depth" aria-hidden="true"></canvas>
       </div>
-      <canvas class="hero__depth" id="hero-depth" aria-hidden="true"></canvas>
       <div class="hero__lamp" aria-hidden="true"></div>
       <svg class="hero__mandala" aria-hidden="true"><use href="#mandala"/></svg>
       <div class="hero__topshade" aria-hidden="true"></div>
@@ -865,7 +886,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="edition.js?v=18" defer></script>
+<script src="edition.js?v=19" defer></script>
 
 </body>
 </html>

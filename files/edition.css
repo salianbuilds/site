@@ -283,7 +283,9 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
   display:flex;flex-direction:column;
   border-bottom:var(--line);
 }
-.hero__art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#080706}
+html,body{overflow-x:clip}
+.hero,.hero__art,main{overflow-x:clip}
+.hero__art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#080706;perspective:1400px;container-type:size}
 .hero__sky{
   position:absolute;inset:0;
   background:
@@ -291,22 +293,51 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
     radial-gradient(ellipse 40% 30% at 50% 60%,rgba(20,145,155,.06),transparent 70%),
     #080706;
 }
-.hero__figure{position:absolute;inset:0;opacity:0.15}
-.hero__half{
-  position:absolute;inset:0;
-  background-image:url("img/edition-hero-depth.png");
-  background-size:cover;background-position:center 42%;background-repeat:no-repeat;
-  filter:saturate(1.08) contrast(1.06) brightness(.92);
+/* layered hero: floral plate, independent hands, depth canvas */
+.hero__scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.hero__plate{position:absolute;inset:0;z-index:0;display:block}
+.hero__plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.hero__hands{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* mirrors the plate's cover geometry so the cutouts stay glued to the composition */
+.hero__stage{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:max(100%,calc(100svh * 16 / 9));
+  width:max(100cqw,calc(100cqh * 16 / 9));
+  aspect-ratio:16/9;height:auto;
 }
-.hero__half--l{clip-path:inset(0 50% 0 0)}
-.hero__half--r{clip-path:inset(0 0 0 50%)}
+.hero__hand{position:absolute;transform-origin:50% 92%;will-change:transform}
+.hero__hand--l{left:9.375%;top:15.3%;width:32.7%}
+.hero__hand--r{left:68.13%;top:13.1%;width:22.5%}
+.hero__hand-body{position:relative;display:block;transform-origin:50% 88%;will-change:transform}
+.hero__hand-img{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 18px 26px rgba(4,4,5,.5));
+  transition:filter .5s var(--ease);
+}
+/* masked duplicate of the fingers, nudged to read as a slow flex */
+.hero__hand-flex{
+  position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;
+  transform-origin:50% 100%;will-change:transform;
+  -webkit-mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
+  mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
+}
+.hero__hand--l .hero__hand-flex{background-image:url("img/hero-hand-left.png")}
+.hero__hand--r .hero__hand-flex{background-image:url("img/hero-hand-right.png")}
+.hero__hand-glow{
+  position:absolute;inset:8% -22% -4%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,198,112,.5),rgba(255,170,80,.15) 58%,transparent 80%);
+  filter:blur(16px);mix-blend-mode:screen;opacity:0;transition:opacity .5s var(--ease);
+}
+.hero__hand.is-lit .hero__hand-glow{opacity:.9}
+.hero__hand.is-lit .hero__hand-img{
+  filter:brightness(1.12) saturate(1.05) drop-shadow(0 18px 26px rgba(4,4,5,.5)) drop-shadow(0 0 24px rgba(255,190,100,.3));
+}
 .hero__depth{
   position:absolute;inset:-1.5%;width:103%;height:103%;z-index:1;
   display:block;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
   will-change:transform,opacity;
 }
 html.has-hero-depth .hero__depth{opacity:1}
-html.has-hero-depth .hero__figure{opacity:0}
 .hero__lamp{
   position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(ellipse 28% 22% at 50% 56%,rgba(255,214,140,.16),rgba(212,175,55,.08) 34%,rgba(12,10,9,0) 72%);
@@ -896,15 +927,17 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .hero__hi{font-size:1.05rem;margin-top:4px}
   .hero__statement{font-size:1.05rem;max-width:26ch}
   .hero__statement .hero__line-in{font-size:inherit}
-  .hero__veil{background:radial-gradient(ellipse 80% 46% at 50% 40%,rgba(8,7,6,.88),rgba(8,7,6,.46) 58%,rgba(8,7,6,.16) 78%),linear-gradient(180deg,rgba(8,7,6,.82),rgba(8,7,6,.16) 28%,rgba(8,7,6,.12) 46%,rgba(8,7,6,.88) 78%,rgba(8,7,6,.96) 100%)}
-  .hero__topshade{background:linear-gradient(180deg,rgba(12,10,9,.96) 0%,rgba(12,10,9,.7) 24%,rgba(12,10,9,.22) 48%,rgba(12,10,9,0) 66%)}
-  .hero__half{background-position:center 38%}
+  .hero__hands,.hero__stage,.hero__depth,.hero__hand-glow{display:none}
+  .hero__plate img{object-position:center 50%}
+  .hero__art{perspective:none}
+  .hero__veil{background:radial-gradient(ellipse 74% 42% at 50% 42%,rgba(8,7,6,.62),rgba(8,7,6,.24) 56%,rgba(8,7,6,.04) 78%),linear-gradient(180deg,rgba(8,7,6,.55),rgba(8,7,6,.06) 26%,rgba(8,7,6,.04) 48%,rgba(8,7,6,.8) 80%,rgba(8,7,6,.96) 100%)}
+  .hero__topshade{background:linear-gradient(180deg,rgba(12,10,9,.86) 0%,rgba(12,10,9,.42) 22%,rgba(12,10,9,.08) 46%,rgba(12,10,9,0) 64%)}
   .hero__arch{inset:calc(var(--topbar) + 8px) 8px 8px;width:calc(100% - 16px);height:calc(100% - var(--topbar) - 16px)}
   .hero__frame{inset:8px}
   .hero__frame::before{inset:4px}
   .hero__lotus,.petal{display:none}
   .hero__bottom{grid-template-columns:1fr;gap:14px;padding:14px 14px 16px;margin-top:auto;border-top:1px solid rgba(212,175,55,.18);background:linear-gradient(180deg,rgba(12,10,9,0) 0%,rgba(12,10,9,.72) 18%,rgba(12,10,9,.92) 100%);border-radius:14px}
-  .hero__intro-card{max-width:none;padding:16px 18px;background:rgba(12,10,9,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero__intro-card{max-width:none;padding:16px 18px;background:rgba(11,9,8,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .hero__lede{font-size:13px;line-height:1.7}
   .hero__do{flex-direction:column;align-items:stretch;gap:14px}
   .hero__actions{flex-direction:column;align-items:stretch}
@@ -967,9 +1000,16 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .grain{opacity:.03}
 }
 @media (max-width:379px){
-  .hero__line-in{font-size:15.5vw}
-  .hero__statement{font-size:.98rem}
+  .hero__line-in{font-size:15.2vw}
+  .hero__centre{gap:6px;padding-top:0}
+  .hero__hi{font-size:.95rem;margin-top:2px}
+  .hero__statement{font-size:.92rem;line-height:1.12;max-width:22ch}
   .hero__lede{display:none}
+  .hero__inner{gap:10px;padding-top:10px;padding-bottom:10px}
+  .hero__bottom{gap:10px;padding:10px 10px 12px}
+  .hero__intro-card{padding:12px 14px}
+  .hero__status{margin-top:8px;font-size:10px;letter-spacing:.04em}
+  .hero__actions .btn{min-height:44px}
 }
 
 /* ───────────────────────────────────────────────────────────── motion rest */
