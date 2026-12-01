@@ -68,7 +68,7 @@ html[data-lang="hi"] .cost-note{font-family:var(--deva-body);line-height:1.95}
 
 /* ── agreement terms ── */
 .terms{border:var(--line);padding:clamp(24px,3.2vw,36px);background:var(--parchment)}
-.terms ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.terms ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(26px,3.6vw,46px)}
 .terms li{padding-left:18px;border-left:1px solid rgba(212,175,55,.22)}
 .terms b{display:block;color:var(--sand);font-weight:500;margin-bottom:8px;line-height:1.45}
 .terms span{display:block;font-size:13px;line-height:1.75;color:var(--muted)}

@@ -25,11 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/edition-hero-bg.jpg" media="(min-width:768px)">
-<link rel="preload" as="image" href="img/edition-hero-mobile.jpg" media="(max-width:767px)">
+<link rel="preload" as="image" href="img/edition-hero-bg.webp" media="(min-width:768px)">
+<link rel="preload" as="image" href="img/edition-hero-mobile.webp" media="(max-width:767px)">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2">
-<link rel="stylesheet" href="edition.css?v=14">
+<link rel="stylesheet" href="edition.css?v=15">
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -238,28 +238,27 @@
       <div class="hero__sky"></div>
       <div class="hero__scene">
         <picture class="hero__plate">
-          <source media="(max-width:767px)" srcset="img/edition-hero-mobile.jpg">
-          <img src="img/edition-hero-bg.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+          <source media="(max-width:767px)" srcset="img/edition-hero-mobile.webp" type="image/webp">
+          <img src="img/edition-hero-bg.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
         </picture>
         <div class="hero__hands">
           <div class="hero__stage">
             <div class="hero__hand hero__hand--l">
               <div class="hero__hand-body">
-                <img class="hero__hand-img" src="img/hero-hand-left.png" alt="" width="523" height="780" decoding="async">
+                <img class="hero__hand-img" src="img/hero-hand-left.webp" alt="" width="615" height="544" decoding="async">
                 <span class="hero__hand-flex"></span>
                 <span class="hero__hand-glow"></span>
               </div>
             </div>
             <div class="hero__hand hero__hand--r">
               <div class="hero__hand-body">
-                <img class="hero__hand-img" src="img/hero-hand-right.png" alt="" width="360" height="800" decoding="async">
+                <img class="hero__hand-img" src="img/hero-hand-right.webp" alt="" width="541" height="546" decoding="async">
                 <span class="hero__hand-flex"></span>
                 <span class="hero__hand-glow"></span>
               </div>
             </div>
           </div>
         </div>
-        <canvas class="hero__depth" id="hero-depth" aria-hidden="true"></canvas>
       </div>
       <div class="hero__lamp" aria-hidden="true"></div>
       <svg class="hero__mandala" aria-hidden="true"><use href="#mandala"/></svg>
@@ -886,7 +885,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="edition.js?v=19" defer></script>
+<script src="edition.js?v=20" defer></script>
 
 </body>
 </html>

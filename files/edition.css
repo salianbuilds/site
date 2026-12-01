@@ -263,12 +263,8 @@ html[data-lang="hi"] .link-arrow{font-family:var(--deva-body);font-size:12px;let
   border-radius:50%;margin-right:7px;transform:translateY(-1px);
 }
 @media (min-width:1024px){.rail{display:block}}
-/* 1024-1519: keep rail labels visible by nudging chapter content right */
+/* 1024-1519: rail keeps its icons only, so chapter copy never runs under it */
 @media (min-width:1024px) and (max-width:1519px){
-  .chapter__inner{padding-left:calc(var(--gutter) + 44px)}
-}
-/* 1024-1399: collapse rail to icons-only to save space */
-@media (min-width:1024px) and (max-width:1399px){
   .rail{padding-left:14px;padding-right:14px}
   .rail__words{display:none}
   .rail__item{justify-content:center;gap:0;min-width:44px;padding-inline:8px}
@@ -306,8 +302,8 @@ html,body{overflow-x:clip}
   aspect-ratio:16/9;height:auto;
 }
 .hero__hand{position:absolute;transform-origin:50% 92%;will-change:transform}
-.hero__hand--l{left:9.375%;top:15.3%;width:32.7%}
-.hero__hand--r{left:68.13%;top:13.1%;width:22.5%}
+.hero__hand--l{left:3.75%;top:30.333%;width:38.438%}
+.hero__hand--r{left:59.938%;top:30.111%;width:33.812%}
 .hero__hand-body{position:relative;display:block;transform-origin:50% 88%;will-change:transform}
 .hero__hand-img{
   display:block;width:100%;height:auto;
@@ -321,8 +317,8 @@ html,body{overflow-x:clip}
   -webkit-mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
   mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
 }
-.hero__hand--l .hero__hand-flex{background-image:url("img/hero-hand-left.png")}
-.hero__hand--r .hero__hand-flex{background-image:url("img/hero-hand-right.png")}
+.hero__hand--l .hero__hand-flex{background-image:url("img/hero-hand-left.webp")}
+.hero__hand--r .hero__hand-flex{background-image:url("img/hero-hand-right.webp")}
 .hero__hand-glow{
   position:absolute;inset:8% -22% -4%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,198,112,.5),rgba(255,170,80,.15) 58%,transparent 80%);
@@ -332,19 +328,12 @@ html,body{overflow-x:clip}
 .hero__hand.is-lit .hero__hand-img{
   filter:brightness(1.12) saturate(1.05) drop-shadow(0 18px 26px rgba(4,4,5,.5)) drop-shadow(0 0 24px rgba(255,190,100,.3));
 }
-.hero__depth{
-  position:absolute;inset:-1.5%;width:103%;height:103%;z-index:1;
-  display:block;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
-  will-change:transform,opacity;
-}
-html.has-hero-depth .hero__depth{opacity:1}
 .hero__lamp{
   position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(ellipse 28% 22% at 50% 56%,rgba(255,214,140,.16),rgba(212,175,55,.08) 34%,rgba(12,10,9,0) 72%);
-  mix-blend-mode:screen;opacity:0;transition:opacity .5s var(--ease);
+  mix-blend-mode:screen;opacity:.5;transition:opacity .5s var(--ease);
   will-change:transform,opacity;
 }
-html.has-hero-depth .hero__lamp{opacity:.55}
 .hero__mandala{
   position:absolute;left:50%;top:50%;width:min(92vmin,860px);height:min(92vmin,860px);
   transform:translate(-50%,-50%);color:var(--gold);opacity:.105;
@@ -386,8 +375,8 @@ html.has-hero-depth .hero__lamp{opacity:.55}
 .hero__lotus--r{right:22px;bottom:24px}
 .hero__inner{
   position:relative;z-index:10;flex:1;width:100%;max-width:1360px;margin-inline:auto;
-  padding:clamp(18px,2.6vh,30px) var(--gutter) clamp(20px,3.4vh,38px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(14px,3vh,34px);
+  padding:clamp(18px,2.4vh,28px) var(--gutter) clamp(10px,1.8vh,22px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(12px,2.4vh,30px);
   min-height:calc(100svh - var(--topbar));
 }
 .hero__topline{
@@ -420,7 +409,7 @@ html.has-hero-depth .hero__lamp{opacity:.55}
 .hero__bottom{
   display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   gap:clamp(24px,5vw,70px);align-items:end;
-  border-top:var(--line);padding-top:clamp(16px,2.6vh,28px);
+  border-top:var(--line);padding-top:clamp(12px,2vh,24px);
 }
 .hero__intro-card{
   max-width:46ch;padding:18px 22px;border-radius:12px;
@@ -595,7 +584,7 @@ html[data-lang="hi"] .pkg__price span{font-family:var(--deva-body);letter-spacin
 .archive.is-pinned{
   height:100svh;overflow:hidden;
   padding:calc(var(--topbar) + 14px) 0 18px;
-  display:flex;flex-direction:column;justify-content:center;
+  display:flex;flex-direction:column;justify-content:flex-start;
 }
 .archive.is-pinned .archive__head{
   width:100%;max-width:var(--wrap);margin-inline:auto;
@@ -604,8 +593,12 @@ html[data-lang="hi"] .pkg__price span{font-family:var(--deva-body);letter-spacin
 .archive.is-pinned .chapter__mark{margin-bottom:10px}
 .archive.is-pinned .archive__head h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
 .archive.is-pinned .archive__head .lede{margin-top:10px;font-size:13.5px;line-height:1.65}
-.archive.is-pinned .archive__viewport{flex:0 1 auto;min-height:0;display:flex;align-items:flex-start}
-.archive.is-pinned .archive__track{height:auto;align-items:flex-start;will-change:transform}
+.archive.is-pinned .archive__viewport{
+  flex:0 1 auto;min-height:0;display:flex;align-items:flex-start;
+  /* outgoing cards stop at the content gutter instead of sliding under the rail */
+  clip-path:inset(0 0 0 max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter))));
+}
+.archive.is-pinned .archive__track{height:auto;align-items:stretch;will-change:transform}
 .archive.is-pinned .pkg{height:auto}
 .archive.is-pinned .pkg__media{flex:0 0 auto;aspect-ratio:16/10;height:auto;max-height:clamp(150px,24vh,260px)}
 .archive.is-pinned .pkg__media img{will-change:transform}
@@ -927,7 +920,7 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .hero__hi{font-size:1.05rem;margin-top:4px}
   .hero__statement{font-size:1.05rem;max-width:26ch}
   .hero__statement .hero__line-in{font-size:inherit}
-  .hero__hands,.hero__stage,.hero__depth,.hero__hand-glow{display:none}
+  .hero__hands,.hero__stage,.hero__hand-glow{display:none}
   .hero__plate img{object-position:center 50%}
   .hero__art{perspective:none}
   .hero__veil{background:radial-gradient(ellipse 74% 42% at 50% 42%,rgba(8,7,6,.62),rgba(8,7,6,.24) 56%,rgba(8,7,6,.04) 78%),linear-gradient(180deg,rgba(8,7,6,.55),rgba(8,7,6,.06) 26%,rgba(8,7,6,.04) 48%,rgba(8,7,6,.8) 80%,rgba(8,7,6,.96) 100%)}
