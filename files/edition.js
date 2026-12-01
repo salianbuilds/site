@@ -320,13 +320,13 @@
         heroIdleStarted = true;
         var l = $('.hero__hand--l .hero__hand-body');
         var r = $('.hero__hand--r .hero__hand-body');
-        if (l) gsap.to(l, { y: -4, rotation: -0.8, duration: 3.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-        if (r) gsap.to(r, { y: 4, rotation: 0.8, duration: 4.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+        if (l) gsap.to(l, { y: -4, rotation: -1.2, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+        if (r) gsap.to(r, { y: -4, rotation: 1.2, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
         /* the masked fingers layer opens a hair and settles back */
         $$('.hero__hand-flex').forEach(function (f, i) {
           gsap.to(f, {
-            scaleY: 1.014, scaleX: 1.006, rotation: i ? 0.32 : -0.32,
-            duration: 4.1 + i * 0.35, yoyo: true, repeat: -1, ease: 'sine.inOut'
+            rotation: i ? 2.8 : -2.8,
+            duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut'
           });
         });
       }
@@ -343,7 +343,7 @@
           }
           if (inside) {
             var t = Math.max(-1, Math.min(1, (cx - (r.left + r.width / 2)) / (r.width / 2)));
-            s.qy(-8); s.qs(1.025); s.qr(t * 2);
+            s.qy(-7); s.qs(1.02); s.qr(t * 2);
           } else {
             s.qy(0); s.qs(1); s.qr(0);
           }
@@ -366,7 +366,7 @@
             var r = hero.getBoundingClientRect();
             var nx = ((e.clientX - r.left) / r.width - .5) * 2;
             var ny = ((e.clientY - r.top) / r.height - .5) * 2;
-            toX(-nx * 16); toY(-ny * 12);
+            toX(-nx * 14); toY(-ny * 12);
             toRY(nx * 0.025); toRX(-ny * 0.018);
             if (lampX) { lampX(e.clientX - r.left - r.width / 2); lampY(e.clientY - r.top - r.height / 2); }
             heroHandHover(e.clientX, e.clientY);
@@ -387,8 +387,8 @@
       function runHeroReveal(delay) {
         var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: delay || 0 });
         /* hands arrive first and settle into the composition, then the type */
-        tl.from('.hero__hand--l', { x: -140, opacity: 0, duration: 1.25, ease: 'power3.out' }, 0)
-          .from('.hero__hand--r', { x: 140, opacity: 0, duration: 1.25, ease: 'power3.out' }, 0)
+        tl.from('.hero__hand--l', { x: -120, rotate: -4, opacity: 0, duration: 1.1, ease: 'power3.out' }, 0)
+          .from('.hero__hand--r', { x: 120, rotate: 4, opacity: 0, duration: 1.1, ease: 'power3.out' }, 0)
           .from('.hero__arch', { opacity: 0, duration: 1.4 }, 0.2)
           .from('.hero__frame', { scale: .975, duration: 1.6 }, 0.2)
           .from('.hero__lotus', { scale: .85, opacity: 0, duration: 1.0, stagger: .1 }, 0.4)

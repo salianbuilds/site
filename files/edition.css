@@ -292,7 +292,10 @@ html,body{overflow-x:clip}
 /* layered hero: floral plate, independent hands, depth canvas */
 .hero__scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .hero__plate{position:absolute;inset:0;z-index:0;display:block}
-.hero__plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.hero__plate img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;
+  filter:brightness(1.18) contrast(1.08) saturate(1.14);
+}
 .hero__hands{position:absolute;inset:0;z-index:2;pointer-events:none}
 /* mirrors the plate's cover geometry so the cutouts stay glued to the composition */
 .hero__stage{
@@ -307,7 +310,7 @@ html,body{overflow-x:clip}
 .hero__hand-body{position:relative;display:block;transform-origin:50% 88%;will-change:transform}
 .hero__hand-img{
   display:block;width:100%;height:auto;
-  filter:drop-shadow(0 18px 26px rgba(4,4,5,.5));
+  filter:brightness(1.18) contrast(1.08) saturate(1.14) drop-shadow(0 18px 26px rgba(4,4,5,.5));
   transition:filter .5s var(--ease);
 }
 /* masked duplicate of the fingers, nudged to read as a slow flex */
@@ -317,8 +320,8 @@ html,body{overflow-x:clip}
   -webkit-mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
   mask-image:linear-gradient(to top,transparent 36%,#000 58%,#000 100%);
 }
-.hero__hand--l .hero__hand-flex{background-image:url("img/hero-hand-left.webp")}
-.hero__hand--r .hero__hand-flex{background-image:url("img/hero-hand-right.webp")}
+.hero__hand--l .hero__hand-flex{background-image:url("img/hero-hand-left.webp?v=2")}
+.hero__hand--r .hero__hand-flex{background-image:url("img/hero-hand-right.webp?v=2")}
 .hero__hand-glow{
   position:absolute;inset:8% -22% -4%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,198,112,.5),rgba(255,170,80,.15) 58%,transparent 80%);
@@ -326,12 +329,12 @@ html,body{overflow-x:clip}
 }
 .hero__hand.is-lit .hero__hand-glow{opacity:.9}
 .hero__hand.is-lit .hero__hand-img{
-  filter:brightness(1.12) saturate(1.05) drop-shadow(0 18px 26px rgba(4,4,5,.5)) drop-shadow(0 0 24px rgba(255,190,100,.3));
+  filter:brightness(1.32) contrast(1.08) saturate(1.2) drop-shadow(0 18px 26px rgba(4,4,5,.5)) drop-shadow(0 0 26px rgba(255,190,100,.34));
 }
 .hero__lamp{
   position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse 28% 22% at 50% 56%,rgba(255,214,140,.16),rgba(212,175,55,.08) 34%,rgba(12,10,9,0) 72%);
-  mix-blend-mode:screen;opacity:.5;transition:opacity .5s var(--ease);
+  background:radial-gradient(ellipse 30% 24% at 50% 56%,rgba(255,200,95,.28),rgba(255,176,64,.12) 38%,rgba(12,10,9,0) 74%);
+  mix-blend-mode:screen;opacity:.8;transition:opacity .5s var(--ease);
   will-change:transform,opacity;
 }
 .hero__mandala{
@@ -340,19 +343,20 @@ html,body{overflow-x:clip}
 }
 .petal{position:absolute;z-index:3;width:14px;height:28px;color:var(--gold);opacity:.42;pointer-events:none;filter:drop-shadow(0 0 6px rgba(212,175,55,.25))}
 .petal svg{width:100%;height:100%;fill:rgba(212,175,55,.26);stroke:currentColor;stroke-width:.7}
+/* one localised backdrop behind the lockup only — the artwork stays bright */
 .hero__veil{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 46% 52% at 50% 44%,rgba(8,7,6,.93) 0%,rgba(8,7,6,.72) 42%,rgba(8,7,6,.26) 66%,rgba(8,7,6,0) 82%),
-    linear-gradient(180deg,rgba(8,7,6,.86) 0%,rgba(8,7,6,.18) 22%,rgba(8,7,6,.1) 62%,rgba(8,7,6,.92) 100%);
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 34% 38% at 50% 45%,rgba(8,7,6,.5) 0%,rgba(8,7,6,.28) 46%,rgba(8,7,6,0) 74%);
 }
 .hero__glow{
   position:absolute;left:50%;top:54%;width:60vw;height:34vh;transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,rgba(219,112,147,.1),transparent 70%);filter:blur(30px);
 }
+/* header vignette: 115px tall, never a full-screen curtain */
 .hero__topshade{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,rgba(12,10,9,.94) 0%,rgba(12,10,9,.62) 28%,rgba(12,10,9,.18) 54%,rgba(12,10,9,0) 72%);
+  position:absolute;top:0;left:0;right:0;z-index:2;pointer-events:none;
+  height:115px;max-height:115px;
+  background:linear-gradient(180deg,rgba(12,10,9,.9) 0%,rgba(12,10,9,.52) 58%,rgba(12,10,9,0) 100%);
 }
 .hero__arch{
   position:absolute;inset:calc(var(--topbar) + 12px) 14px 14px;z-index:3;
@@ -537,7 +541,10 @@ html[data-lang="hi"] .facts span{font-family:var(--deva-body);letter-spacing:0;t
 .archive__progress-fill{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
 .archive__count{display:flex;align-items:baseline;gap:2px}
 .archive__count-now{color:var(--gold)}
-.archive__viewport{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.archive__viewport{
+  --content-left:max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+}
 .archive__viewport::-webkit-scrollbar{display:none}
 .archive__track{display:flex;gap:clamp(24px,2.5vw,36px);width:max-content;padding-inline:max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter)));align-items:stretch}
 .pkg{
@@ -596,7 +603,7 @@ html[data-lang="hi"] .pkg__price span{font-family:var(--deva-body);letter-spacin
 .archive.is-pinned .archive__viewport{
   flex:0 1 auto;min-height:0;display:flex;align-items:flex-start;
   /* outgoing cards stop at the content gutter instead of sliding under the rail */
-  clip-path:inset(0 0 0 max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter))));
+  clip-path:inset(0 0 0 var(--content-left,220px));
 }
 .archive.is-pinned .archive__track{height:auto;align-items:stretch;will-change:transform}
 .archive.is-pinned .pkg{height:auto}
@@ -911,20 +918,24 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .brand__hi{font-size:11px}
   .topbar__actions{gap:10px}
   .lang{font-size:11px}
-  .hero{padding-top:var(--topbar);min-height:calc(100svh - 54px)}
-  .hero__inner{min-height:calc(100svh - var(--topbar) - 54px);padding-top:14px;padding-bottom:14px;gap:14px}
+  /* the portrait hero grows with its content instead of clipping the lockup */
+  .hero{padding-top:var(--topbar);min-height:calc(100svh - 54px);overflow:visible}
+  .hero__inner{min-height:0;padding-top:18px;padding-bottom:14px;gap:16px;justify-content:flex-start}
+  /* the edition stamp collides with the arch on portrait — the lockup owns the top */
+  .hero__topline{display:none}
+  .hero__bottom{margin-top:auto}
   .hero__topline{gap:6px 14px;padding-bottom:10px}
   .hero__topline .meta{font-size:11px;letter-spacing:.06em}
   .hero__topline .meta:last-child{display:none}
-  .hero__line-in{font-size:clamp(3.1rem,16.5vw,5.2rem)}
+  .hero__line-in{font-size:clamp(2.9rem,14.6vw,4.7rem)}
   .hero__hi{font-size:1.05rem;margin-top:4px}
   .hero__statement{font-size:1.05rem;max-width:26ch}
   .hero__statement .hero__line-in{font-size:inherit}
   .hero__hands,.hero__stage,.hero__hand-glow{display:none}
   .hero__plate img{object-position:center 50%}
   .hero__art{perspective:none}
-  .hero__veil{background:radial-gradient(ellipse 74% 42% at 50% 42%,rgba(8,7,6,.62),rgba(8,7,6,.24) 56%,rgba(8,7,6,.04) 78%),linear-gradient(180deg,rgba(8,7,6,.55),rgba(8,7,6,.06) 26%,rgba(8,7,6,.04) 48%,rgba(8,7,6,.8) 80%,rgba(8,7,6,.96) 100%)}
-  .hero__topshade{background:linear-gradient(180deg,rgba(12,10,9,.86) 0%,rgba(12,10,9,.42) 22%,rgba(12,10,9,.08) 46%,rgba(12,10,9,0) 64%)}
+  .hero__veil{background:radial-gradient(ellipse 92% 31% at 50% 18%,rgba(8,7,6,.8) 0%,rgba(8,7,6,.6) 44%,rgba(8,7,6,0) 78%)}
+  .hero__topshade{height:96px;max-height:96px;background:linear-gradient(180deg,rgba(12,10,9,.82) 0%,rgba(12,10,9,.4) 60%,rgba(12,10,9,0) 100%)}
   .hero__arch{inset:calc(var(--topbar) + 8px) 8px 8px;width:calc(100% - 16px);height:calc(100% - var(--topbar) - 16px)}
   .hero__frame{inset:8px}
   .hero__frame::before{inset:4px}
@@ -992,12 +1003,18 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .drawer__actions .btn{width:100%}
   .grain{opacity:.03}
 }
+@media (max-width:767px) and (max-height:860px){
+  .hero__line-in{font-size:clamp(2.6rem,13.4vw,3.9rem)}
+  .hero__hi{font-size:1rem}
+  .hero__statement{font-size:1rem}
+  .hero__centre{gap:8px}
+}
 @media (max-width:379px){
-  .hero__line-in{font-size:15.2vw}
+  .hero__line-in{font-size:15.6vw}
   .hero__centre{gap:6px;padding-top:0}
   .hero__hi{font-size:.95rem;margin-top:2px}
   .hero__statement{font-size:.92rem;line-height:1.12;max-width:22ch}
-  .hero__lede{display:none}
+  .hero__lede{display:block;font-size:.86rem;line-height:1.34}
   .hero__inner{gap:10px;padding-top:10px;padding-bottom:10px}
   .hero__bottom{gap:10px;padding:10px 10px 12px}
   .hero__intro-card{padding:12px 14px}
