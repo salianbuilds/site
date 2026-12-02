@@ -268,7 +268,7 @@
         yPercent: 25, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 }
       });
-      gsap.to('.hero__plate, .hero__hands', {
+      gsap.to('.hero__puppet-stage', {
         yPercent: 14, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
       });
@@ -302,44 +302,63 @@
         });
       });
 
-      /* ── independent hands: entrance, idle life, cursor response ──────── */
-      var handEls = $$('.hero__hand');
-      var handState = handEls.map(function (el) {
+      /* ── 2D puppet rig: transform-only, one hit zone per hand ─────────── */
+      var puppets = $$('.hero__puppet').map(function (el) {
+        var left = el.classList.contains('hero__puppet--left');
         return {
           el: el,
+          dir: left ? -1 : 1,
           lit: false,
-          qy: gsap.quickTo(el, 'y', { duration: .55, ease: 'power2.out' }),
-          qs: gsap.quickTo(el, 'scale', { duration: .55, ease: 'power2.out' }),
-          qr: gsap.quickTo(el, 'rotation', { duration: .55, ease: 'power2.out' })
+          arm: $('.puppet__arm', el),
+          fingers: $('.puppet__fingers', el),
+          flexTween: null,
+          qy: gsap.quickTo(el, 'y', { duration: .45, ease: 'power2.out' }),
+          qs: gsap.quickTo(el, 'scale', { duration: .45, ease: 'power2.out' }),
+          qr: gsap.quickTo(el, 'rotation', { duration: .45, ease: 'power2.out' })
         };
       });
       var heroIdleStarted = false;
 
       function startHeroIdle() {
-        if (heroIdleStarted || reduce || coarse || !handEls.length) return;
+        if (heroIdleStarted || reduce || coarse || !puppets.length) return;
         heroIdleStarted = true;
-        var l = $('.hero__hand--l .hero__hand-body');
-        var r = $('.hero__hand--r .hero__hand-body');
-        if (l) gsap.to(l, { y: -4, rotation: -1.2, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-        if (r) gsap.to(r, { y: -4, rotation: 1.2, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-        /* the masked fingers layer opens a hair and settles back */
-        $$('.hero__hand-flex').forEach(function (f, i) {
-          gsap.to(f, {
-            rotation: i ? 2.8 : -2.8,
-            duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut'
-          });
+        puppets.forEach(function (s) {
+          if (s.arm) {
+            gsap.to(s.arm, { y: -4, rotation: s.dir * 1.1, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+          }
+          if (s.fingers) {
+            s.flexTween = gsap.to(s.fingers, {
+              rotation: s.dir * 2.4, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut'
+            });
+          }
+        });
+      }
+
+      function closeFingers(s) {
+        if (!s.fingers) return;
+        gsap.to(s.fingers, {
+          rotation: 0, duration: .45, ease: 'power2.out', overwrite: true,
+          onComplete: function () { if (s.flexTween) s.flexTween.resume(); }
         });
       }
 
       function heroHandHover(cx, cy) {
-        for (var i = 0; i < handState.length; i++) {
-          var s = handState[i];
-          var r = s.el.getBoundingClientRect();
+        for (var i = 0; i < puppets.length; i++) {
+          var s = puppets[i];
+          var r = (s.arm || s.el).getBoundingClientRect();
           if (!r.width) continue;
-          var inside = cx > r.left - 18 && cx < r.right + 18 && cy > r.top - 18 && cy < r.bottom + 18;
+          var inside = cx > r.left - 14 && cx < r.right + 14 && cy > r.top - 14 && cy < r.bottom + 14;
           if (inside !== s.lit) {
             s.lit = inside;
             s.el.classList.toggle('is-lit', inside);
+            if (inside) {
+              if (s.flexTween) s.flexTween.pause();
+              if (s.fingers) gsap.to(s.fingers, {
+                rotation: s.dir * 4.2, duration: .45, ease: 'power2.out', overwrite: true
+              });
+            } else {
+              closeFingers(s);
+            }
           }
           if (inside) {
             var t = Math.max(-1, Math.min(1, (cx - (r.left + r.width / 2)) / (r.width / 2)));
@@ -350,14 +369,13 @@
         }
       }
 
-      /* background parallax: frame and depth canvas drift against the cursor */
-      var scene = $('.hero__scene');
-      if (scene && !coarse) {
+      /* background parallax: the plate drifts against the cursor, the lamp follows it */
+      var plateEl = $('.hero__bg-plate');
+      if (plateEl && !coarse) {
         (function initHeroParallax() {
-          var toX = gsap.quickTo(scene, 'x', { duration: .9, ease: 'power3.out' });
-          var toY = gsap.quickTo(scene, 'y', { duration: .9, ease: 'power3.out' });
-          var toRY = gsap.quickTo(scene, 'rotationY', { duration: .9, ease: 'power3.out' });
-          var toRX = gsap.quickTo(scene, 'rotationX', { duration: .9, ease: 'power3.out' });
+          gsap.set(plateEl, { scale: 1.04 });
+          var toX = gsap.quickTo(plateEl, 'x', { duration: .85, ease: 'power3.out' });
+          var toY = gsap.quickTo(plateEl, 'y', { duration: .85, ease: 'power3.out' });
           var lampEl = $('.hero__lamp');
           var lampX = lampEl ? gsap.quickTo(lampEl, 'x', { duration: .8, ease: 'power3.out' }) : null;
           var lampY = lampEl ? gsap.quickTo(lampEl, 'y', { duration: .8, ease: 'power3.out' }) : null;
@@ -366,17 +384,16 @@
             var r = hero.getBoundingClientRect();
             var nx = ((e.clientX - r.left) / r.width - .5) * 2;
             var ny = ((e.clientY - r.top) / r.height - .5) * 2;
-            toX(-nx * 14); toY(-ny * 12);
-            toRY(nx * 0.025); toRX(-ny * 0.018);
+            toX(-nx * 14); toY(-ny * 14);
             if (lampX) { lampX(e.clientX - r.left - r.width / 2); lampY(e.clientY - r.top - r.height / 2); }
             heroHandHover(e.clientX, e.clientY);
           }, { passive: true });
 
           hero.addEventListener('pointerleave', function () {
-            toX(0); toY(0); toRY(0); toRX(0);
+            toX(0); toY(0);
             if (lampX) { lampX(0); lampY(0); }
-            handState.forEach(function (s) {
-              if (s.lit) { s.lit = false; s.el.classList.remove('is-lit'); }
+            puppets.forEach(function (s) {
+              if (s.lit) { s.lit = false; s.el.classList.remove('is-lit'); closeFingers(s); }
               s.qy(0); s.qs(1); s.qr(0);
             });
           }, { passive: true });
@@ -387,8 +404,8 @@
       function runHeroReveal(delay) {
         var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: delay || 0 });
         /* hands arrive first and settle into the composition, then the type */
-        tl.from('.hero__hand--l', { x: -120, rotate: -4, opacity: 0, duration: 1.1, ease: 'power3.out' }, 0)
-          .from('.hero__hand--r', { x: 120, rotate: 4, opacity: 0, duration: 1.1, ease: 'power3.out' }, 0)
+        tl.from('.hero__puppet--left', { x: -110, rotate: -3.5, opacity: 0, duration: 1.05, ease: 'power3.out' }, 0)
+          .from('.hero__puppet--right', { x: 110, rotate: 3.5, opacity: 0, duration: 1.05, ease: 'power3.out' }, 0.08)
           .from('.hero__arch', { opacity: 0, duration: 1.4 }, 0.2)
           .from('.hero__frame', { scale: .975, duration: 1.6 }, 0.2)
           .from('.hero__lotus', { scale: .85, opacity: 0, duration: 1.0, stagger: .1 }, 0.4)
@@ -408,7 +425,7 @@
       }
 
       if (firstVisit && preloader) {
-        gsap.set('.hero__inner, .hero__hand, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
+        gsap.set('.hero__inner, .hero__puppet, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
         var startCurtain = function () {
           var master = gsap.timeline();
           master.to(preloader, {
@@ -416,7 +433,7 @@
             onComplete: function () { preloader.remove(); }
           });
           master.add(function () {
-            gsap.set('.hero__inner, .hero__hand, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+            gsap.set('.hero__inner, .hero__puppet, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
             runHeroReveal(0);
           }, '+=0.05');
         };
@@ -661,6 +678,72 @@
         gsap.set(track, { clearProps: 'transform' });
         if (fill) fill.style.transform = 'scaleX(0)';
         gsap.set($$('.pkg', arch), { clearProps: 'all' });
+      };
+    });
+
+    /* ────────────────────────── creations: one-screen horizontal track */
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', function () {
+      var sec = $('#creations');
+      if (!sec) return;
+      var track = $('.bento', sec);
+      var viewport = $('.creations__viewport', sec);
+      if (!track || !viewport) return;
+
+      sec.classList.add('is-pinned');
+      viewport.style.overflow = 'hidden';
+
+      var distance = function () {
+        return Math.max(0, track.scrollWidth - viewport.clientWidth);
+      };
+
+      var tween = gsap.to(track, {
+        x: function () { return -distance(); },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top top',
+          end: function () { return '+=' + distance(); },
+          pin: true,
+          scrub: lenis ? true : 0.4,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+
+      $$('.build', sec).forEach(function (card) {
+        var img = $('.build__shot img', card);
+        if (img) {
+          gsap.fromTo(img, { xPercent: -3 }, {
+            xPercent: 3, ease: 'none',
+            scrollTrigger: {
+              trigger: card, containerAnimation: tween,
+              start: 'left right', end: 'right left', scrub: true
+            }
+          });
+        }
+      });
+
+      var refreshSamples = function () { ST.refresh(); };
+      window.addEventListener('load', refreshSamples, { once: true });
+      var roS = null;
+      var roTimerS = null;
+      if (typeof ResizeObserver !== 'undefined') {
+        roS = new ResizeObserver(function () {
+          clearTimeout(roTimerS);
+          roTimerS = setTimeout(function () { ST.refresh(); }, 120);
+        });
+        roS.observe(track);
+        roS.observe(viewport);
+      }
+
+      return function () {
+        sec.classList.remove('is-pinned');
+        if (roS) roS.disconnect();
+        clearTimeout(roTimerS);
+        window.removeEventListener('load', refreshSamples);
+        viewport.style.overflow = '';
+        gsap.set(track, { clearProps: 'transform' });
+        gsap.set($$('.build__shot img', sec), { clearProps: 'transform' });
       };
     });
 
@@ -974,7 +1057,7 @@
     if (page === '' || page === '/') page = 'index.html';
     var map = {
       'index.html': { meta: 'अगला अध्याय · Next chapter', title: 'How it works &amp; what it costs to run', hi: 'कैसे काम होता है और खर्च', href: 'how-it-works.html' },
-      'how-it-works.html': { meta: 'अगला अध्याय · Next chapter', title: 'Sample sites you can open right now', hi: 'नमूना साइटें', href: 'demos/index.html' },
+      'how-it-works.html': { meta: 'अगला अध्याय · Next chapter', title: 'Sample sites, and the job each one does', hi: 'नमूना साइटें', href: 'demos/index.html' },
       'terms.html': { meta: 'अगला अध्याय · Next chapter', title: 'Sample sites', hi: 'नमूना साइटें', href: 'demos/index.html' }
     };
     if (location.pathname.indexOf('/demos/') !== -1) {

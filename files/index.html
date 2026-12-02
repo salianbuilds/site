@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0c0a09">
 <title>Salian Builds · Fixed-price websites for small businesses · Edition 01</title>
 <meta name="description" content="I build websites for small businesses in Mumbai and Navi Mumbai. Fixed price upfront: your hours and prices, a contact form that emails every enquiry, and a site you own.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=edition">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
 <link rel="canonical" href="https://salianbuilds.github.io/site/files/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
 <meta property="og:description" content="Fixed price upfront: your hours and prices, a contact form that emails every enquiry, and a site you own.">
 <meta property="og:url" content="https://salianbuilds.github.io/site/files/index.html">
 <meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://salianbuilds.github.io/site/files/img/edition-hero.jpg?v=2">
+<meta property="og:image" content="https://salianbuilds.github.io/site/files/img/edition-hero.jpg?v=10">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -21,15 +21,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Salian Builds · websites for small businesses in Mumbai &amp; Navi Mumbai">
 <meta name="twitter:description" content="Fixed price, agreed before I start.">
-<meta name="twitter:image" content="https://salianbuilds.github.io/site/files/img/edition-hero.jpg?v=2">
+<meta name="twitter:image" content="https://salianbuilds.github.io/site/files/img/edition-hero.jpg?v=10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/edition-hero-bg.webp?v=2" media="(min-width:768px)">
-<link rel="preload" as="image" href="img/edition-hero-mobile.webp?v=2" media="(max-width:767px)">
+<link rel="preload" as="image" href="img/hero-bg-plate.webp?v=10" media="(min-width:768px)">
+<link rel="preload" as="image" href="img/edition-hero-mobile.webp?v=10" media="(max-width:767px)">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2">
-<link rel="stylesheet" href="edition.css?v=18">
+<link rel="stylesheet" href="edition.css?v=10">
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -237,35 +237,29 @@
     <div class="hero__art" aria-hidden="true">
       <div class="hero__sky"></div>
       <div class="hero__scene">
-        <picture class="hero__plate">
-          <source media="(max-width:767px)" srcset="img/edition-hero-mobile.webp?v=2" type="image/webp">
-          <img src="img/edition-hero-bg.webp?v=2" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="hero__hands">
-          <div class="hero__stage">
-            <div class="hero__hand hero__hand--l">
-              <div class="hero__hand-body">
-                <img class="hero__hand-img" src="img/hero-hand-left.webp?v=2" alt="" width="615" height="544" decoding="async">
-                <span class="hero__hand-flex"></span>
-                <span class="hero__hand-glow"></span>
-              </div>
-            </div>
-            <div class="hero__hand hero__hand--r">
-              <div class="hero__hand-body">
-                <img class="hero__hand-img" src="img/hero-hand-right.webp?v=2" alt="" width="541" height="546" decoding="async">
-                <span class="hero__hand-flex"></span>
-                <span class="hero__hand-glow"></span>
-              </div>
-            </div>
+        <div class="hero__puppet-stage">
+          <img class="hero__bg-plate" src="./img/hero-bg-plate.webp?v=10" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+          <div class="hero__puppet hero__puppet--left">
+            <img class="puppet__arm" src="./img/hero-hand-left-arm.webp?v=10" alt="" width="678" height="514" decoding="async">
+            <img class="puppet__fingers" src="./img/hero-hand-left-fingers.webp?v=10" alt="" width="367" height="189" decoding="async">
+          </div>
+          <div class="hero__puppet hero__puppet--right">
+            <img class="puppet__arm" src="./img/hero-hand-right-arm.webp?v=10" alt="" width="644" height="498" decoding="async">
+            <img class="puppet__fingers" src="./img/hero-hand-right-fingers.webp?v=10" alt="" width="234" height="136" decoding="async">
           </div>
         </div>
       </div>
+      <picture class="hero__mobile-art">
+        <source media="(max-width:767px)" srcset="img/edition-hero-mobile.webp?v=10" type="image/webp">
+        <img src="img/edition-hero-mobile.jpg?v=10" alt="" width="900" height="1600" decoding="async">
+      </picture>
       <div class="hero__lamp" aria-hidden="true"></div>
       <svg class="hero__mandala" aria-hidden="true"><use href="#mandala"/></svg>
       <div class="hero__topshade" aria-hidden="true"></div>
       <div class="hero__veil"></div>
       <div class="hero__glow"></div>
     </div>
+    <noscript><img class="hero__fallback" src="./img/edition-hero.jpg?v=10" alt="Two hennaed hands with gold bangles holding a glowing stone cube inside a Mughal floral border"></noscript>
 
     <svg class="hero__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
       <path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418"/>
@@ -462,7 +456,7 @@
 
         <article class="pkg" data-drawer="pkg1" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-salon.jpg?v=10" alt="The Neem Salon sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="यहाँ से शुरू">Start here</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०१</span>
           </div>
@@ -498,7 +492,7 @@
 
         <article class="pkg" data-drawer="pkg2" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-coaching.jpg?v=10" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="अपनी पहचान">Look the part</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०२</span>
           </div>
@@ -534,7 +528,7 @@
 
         <article class="pkg" data-drawer="pkg3" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-gym.jpg?v=2" alt="The Iron Yard sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-gym.jpg?v=10" alt="The Iron Yard sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="कोई पूछताछ न खोए">Never lose an enquiry</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०३</span>
           </div>
@@ -571,7 +565,7 @@
 
         <article class="pkg" data-drawer="pkg4" data-cursor="explore">
           <div class="pkg__media">
-            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable &amp; Stone sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-atelier.jpg?v=10" alt="The Sable &amp; Stone sample site" width="1000" height="625" loading="lazy">
             <span class="pkg__tag" data-hi="ऑनलाइन भुगतान">Get paid online</span>
             <span class="pkg__ghost" aria-hidden="true" lang="hi">०४</span>
           </div>
@@ -641,7 +635,7 @@
       <div class="bento">
         <article class="build build--a" data-drawer="proof1" data-cursor="explore">
           <div class="build__shot">
-            <img src="demos/previews/template-salon.jpg?v=2" alt="The Neem Salon and Spa sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-salon.jpg?v=10" alt="The Neem Salon and Spa sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Package 1</span>
           </div>
           <div class="build__body">
@@ -668,7 +662,7 @@
 
         <article class="build build--b" data-drawer="proof2" data-cursor="explore">
           <div class="build__shot">
-            <img src="demos/previews/template-coaching.jpg?v=2" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-coaching.jpg?v=10" alt="The Bright Minds Classes sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Package 2</span>
           </div>
           <div class="build__body">
@@ -695,7 +689,7 @@
 
         <article class="build build--c" data-drawer="proof3" data-cursor="explore">
           <div class="build__shot build__shot--wide">
-            <img src="demos/previews/template-atelier.jpg?v=2" alt="The Sable and Stone sample site" width="1000" height="625" loading="lazy">
+            <img src="demos/previews/template-atelier.jpg?v=10" alt="The Sable and Stone sample site" width="1000" height="625" loading="lazy">
             <span class="build__badge meta">Custom quote</span>
           </div>
           <div class="build__body">
@@ -885,7 +879,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="edition.js?v=21" defer></script>
+<script src="edition.js?v=10" defer></script>
 
 </body>
 </html>
