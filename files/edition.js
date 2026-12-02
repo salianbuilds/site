@@ -13,6 +13,11 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
   var clamp = function (min, val, max) { return Math.min(max, Math.max(min, val)); };
 
+  /* ─── Quote form config ─── */
+  var WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+  var WHATSAPP_NUMBER = '919004910077';
+  var WHATSAPP_QUOTE_TEXT = 'Hi Chirag, I\'d like to get a quote for a website for my business.';
+
   /* Every pinned CDN is checked before boot; unpkg is the second source.
      Each script is checked against its published SRI hash, so a tampered
      or substituted file is refused even though the page still renders.
@@ -1147,6 +1152,81 @@
     if (menuOpen) closeMenu();
     if (ST) ST.refresh();
   });
+
+  /* ─── Quote form (Web3Forms) ─── */
+  function initQuoteForm() {
+    var forms = $$('form[data-quote-form]');
+    forms.forEach(function (form) {
+      var status = form.querySelector('[data-quote-status]');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var submitLabel = submitBtn ? submitBtn.textContent : '';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var botcheck = form.querySelector('input[name="botcheck"]');
+        if (botcheck && botcheck.value) return;
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+        if (status) { status.textContent = ''; status.className = 'quote-status'; }
+
+        var data = new FormData(form);
+        var payload = {};
+        data.forEach(function (v, k) { payload[k] = v; });
+        payload.access_key = WEB3FORMS_ACCESS_KEY;
+        payload.subject = 'New website enquiry — Salian Builds';
+
+        var keyUnset = (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY');
+        if (keyUnset) {
+          // mailto fallback
+          var name = (payload.name || '').toString();
+          var email = (payload.email || '').toString();
+          var phone = (payload.phone || '').toString();
+          var message = (payload.message || '').toString();
+          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPhone/WhatsApp: ' + phone + '\n\n' + message);
+          var mailto = 'mailto:chiragsalian1601@gmail.com?subject=' + encodeURIComponent('Website enquiry') + '&body=' + body;
+          window.location.href = mailto;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+          if (status) { status.textContent = 'Opened your email app. Or WhatsApp me at +91 90049 10077.'; status.className = 'quote-status quote-status--ok'; }
+          return;
+        }
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (json) {
+          if (json && json.success) {
+            form.reset();
+            if (status) { status.textContent = 'Thank you — I\'ll reply within a day with a price and timeline.'; status.className = 'quote-status quote-status--ok'; }
+          } else {
+            throw new Error((json && json.message) || 'Submission failed');
+          }
+        }).catch(function (err) {
+          if (status) { status.textContent = 'Couldn\'t send just now. WhatsApp me at +91 90049 10077 or email chiragsalian1601@gmail.com.'; status.className = 'quote-status quote-status--err'; }
+        }).finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+        });
+      });
+    });
+  }
+
+  /* WhatsApp deep-links: ensure prefilled text */
+  function initWhatsAppLinks() {
+    var links = $$('a[href*="wa.me/"]');
+    links.forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        if (!u.searchParams.get('text')) {
+          u.searchParams.set('text', WHATSAPP_QUOTE_TEXT);
+          a.href = u.toString();
+        }
+      } catch (e) {}
+    });
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', function () { initQuoteForm(); initWhatsAppLinks(); });
+  } else {
+    initQuoteForm(); initWhatsAppLinks();
+  }
 
   window.SalianEdition = {
     refresh: function () { if (ST) ST.refresh(); syncScrollUi(); },
