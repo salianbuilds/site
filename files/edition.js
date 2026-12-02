@@ -87,6 +87,7 @@
   /* ─────────────────────────────────────────────────────── language */
   var lang = 'en';
   try { lang = localStorage.getItem('sb-lang') || 'en'; } catch (e) { lang = 'en'; }
+  if (lang !== 'en' && lang !== 'hi' && lang !== 'mr') lang = 'en';
 
   /* Cards that a scroll-scrub tween also transforms must never be handed to
      Flip: both systems write `transform` on the element and the card is flung
@@ -101,11 +102,15 @@
       : [];
     var flipState = flipEls.length ? Flip.getState(flipEls) : null;
     root.setAttribute('data-lang', next);
-    $$('[data-hi]').forEach(function (el) {
+    $$('[data-hi], [data-mr]').forEach(function (el) {
       if (!el.dataset.en) el.dataset.en = el.textContent;
-      var text = next === 'hi' ? el.dataset.hi : el.dataset.en;
+      var text;
+      if (next === 'hi') text = el.dataset.hi;
+      else if (next === 'mr') text = el.dataset.mr;
+      else text = el.dataset.en;
+      if (text == null) text = el.dataset.en;
       if (text != null) el.textContent = text;
-      el.setAttribute('lang', next === 'hi' ? 'hi' : 'en');
+      el.setAttribute('lang', next === 'hi' ? 'hi' : (next === 'mr' ? 'mr' : 'en'));
     });
     $$('[data-lang-btn]').forEach(function (btn) {
       var on = btn.getAttribute('data-lang-btn') === next;
