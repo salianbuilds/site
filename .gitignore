@@ -1,0 +1,15 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+.netrc
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+*.swp

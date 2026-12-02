@@ -28,7 +28,7 @@ setTimeout(() => {
 async function initReveals() {
   let motion = null;
   try {
-    motion = await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');
+    motion = await import('https://cdn.jsdelivr.net/npm/motion@12.43.0/+esm');
   } catch (err) {
     motion = null;
   }
@@ -69,7 +69,7 @@ async function initSplitText() {
   let anime = null;
   if (!reduce) {
     try {
-      anime = await import('https://cdn.jsdelivr.net/npm/animejs@4/+esm');
+      anime = await import('https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm');
     } catch (err) {
       anime = null;
     }

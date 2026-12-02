@@ -14,12 +14,29 @@
   var clamp = function (min, val, max) { return Math.min(max, Math.max(min, val)); };
 
   /* Every pinned CDN is checked before boot; unpkg is the second source.
+     Each script is checked against its published SRI hash, so a tampered
+     or substituted file is refused even though the page still renders.
      If a library cannot load at all, boot still renders a readable page. */
+  var SRI = {
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js': 'sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt',
+    'https://unpkg.com/gsap@3.12.5/dist/gsap.min.js': 'sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt',
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js': 'sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d',
+    'https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js': 'sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d',
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js': 'sha384-CHvG5TSBYWY4gs18D+se5IrGOZ6r8JlhAWob7LbkaUcfqD8PWzaYz2pqZdH7LsXQ',
+    'https://unpkg.com/gsap@3.12.5/dist/Flip.min.js': 'sha384-CHvG5TSBYWY4gs18D+se5IrGOZ6r8JlhAWob7LbkaUcfqD8PWzaYz2pqZdH7LsXQ',
+    'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js': 'sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm',
+    'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js': 'sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm',
+    'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
+    'https://unpkg.com/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
+    'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu',
+    'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu'
+  };
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var el = doc.createElement('script');
       el.src = src;
       el.async = true;
+      if (SRI[src]) { el.integrity = SRI[src]; el.crossOrigin = 'anonymous'; }
       el.onload = function () { resolve(true); };
       el.onerror = function () { reject(new Error('Could not load ' + src)); };
       doc.head.appendChild(el);
