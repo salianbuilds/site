@@ -289,43 +289,43 @@ html,body{overflow-x:clip}
     radial-gradient(ellipse 40% 30% at 50% 60%,rgba(20,145,155,.06),transparent 70%),
     #080706;
 }
-/* layered hero: one hand-free plate, one two-part puppet per hand */
+/* hand-free hero: ornate Ajanta/Mughal border, obsidian void, falling petals */
 .hero__scene{position:absolute;inset:0;will-change:transform}
-/* 16:9 geometry shared by the plate and both puppets, so x:0,y:0,rotate:0 is the reference frame */
-.hero__puppet-stage{
+/* the painted plate keeps its 16:9 frame so the floral border is never cropped */
+.hero__stage{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:max(100cqw,calc(100cqh * 16 / 9));
-  aspect-ratio:16/9;
+  width:max(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9;
 }
 .hero__bg-plate{
   position:absolute;inset:0;display:block;width:100%;height:100%;
-  object-fit:cover;object-position:center 50%;
   transform-origin:50% 48%;will-change:transform;
-  filter:brightness(1.16) contrast(1.07) saturate(1.12);
 }
-.hero__puppet{position:absolute;inset:0;pointer-events:none;will-change:transform}
-.hero__puppet--left{transform-origin:12% 88%}
-.hero__puppet--right{transform-origin:88% 88%}
-.puppet__arm,.puppet__fingers{position:absolute;display:block;height:auto;will-change:transform}
-.hero__puppet--left .puppet__arm{left:0;top:30%;width:42.375%;transform-origin:50% 96%}
-.hero__puppet--left .puppet__fingers{left:19.375%;top:30.111%;width:22.9375%;transform-origin:45% 84%}
-.hero__puppet--right .puppet__arm{left:59.75%;top:31.778%;width:40.25%;transform-origin:50% 96%}
-.hero__puppet--right .puppet__fingers{left:60.6875%;top:50.111%;width:14.625%;transform-origin:55% 7%}
-.puppet__arm,.puppet__fingers{
-  filter:brightness(1.16) contrast(1.07) saturate(1.12);
-  transition:filter .45s var(--ease);
+.hero__bg-plate img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 50%;
+  filter:brightness(1.05) contrast(1.04) saturate(1.05);
 }
-/* the shadow belongs to the outer hand silhouette only: a second one on the
-   finger layer would paint across the cube the fingers rest against */
-.hero__puppet .puppet__arm{filter:brightness(1.16) contrast(1.07) saturate(1.12) drop-shadow(0 16px 22px rgba(4,4,5,.45))}
-.hero__puppet.is-lit .puppet__arm{
-  filter:brightness(1.2) contrast(1.07) saturate(1.14)
-         drop-shadow(0 16px 22px rgba(4,4,5,.45))
-         drop-shadow(0 0 18px rgba(212,175,55,.3));
+.hero__petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero__petal{
+  position:absolute;top:0;left:var(--x,50%);
+  width:var(--s,14px);height:calc(var(--s,14px) * 1.4);
+  opacity:0;will-change:transform,opacity;
+  animation:petalFall var(--d,20s) linear infinite;
+  animation-delay:var(--dl,0s);
 }
-.hero__puppet.is-lit .puppet__fingers{filter:brightness(1.2) contrast(1.07) saturate(1.14)}
-/* portrait artwork replaces the stage entirely on phones — never stretched */
-.hero__mobile-art{display:none}
+.hero__petal svg{display:block;width:100%;height:100%;fill:url(#petalGrad)}
+.hero__petal--far{filter:blur(1.6px)}
+.hero__petal--far svg{opacity:.75}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-14vh,0) rotate(var(--r,0deg)) scaleX(1);opacity:0}
+  9%{opacity:var(--o,.7)}
+  22%{transform:translate3d(18px,10vh,0) rotate(calc(var(--r,0deg) + 60deg)) scaleX(.92)}
+  42%{transform:translate3d(-16px,34vh,0) rotate(calc(var(--r,0deg) + 140deg)) scaleX(1)}
+  62%{transform:translate3d(20px,58vh,0) rotate(calc(var(--r,0deg) + 220deg)) scaleX(.93)}
+  82%{transform:translate3d(-9px,82vh,0) rotate(calc(var(--r,0deg) + 305deg)) scaleX(1);opacity:var(--o,.7)}
+  100%{transform:translate3d(5px,114vh,0) rotate(calc(var(--r,0deg) + 390deg)) scaleX(1);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){.hero__petals{display:none}}
 .hero__fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hero__lamp{
   position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -954,9 +954,8 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .brand__hi{font-size:11px}
   .topbar__actions{gap:10px}
   .lang{font-size:11px}
-  /* portrait poster: fixed art plate, hands frame the lockup from above and below */
-  .hero{padding-top:var(--topbar);min-height:1088px;overflow:visible}
-  .hero__inner{min-height:0;padding:0 var(--gutter) 14px;gap:0;justify-content:flex-start}
+  .hero{padding-top:var(--topbar);min-height:calc(100svh - 54px);overflow:visible}
+  .hero__inner{min-height:0;padding-top:18px;padding-bottom:14px;gap:16px;justify-content:flex-start}
   /* the edition stamp collides with the arch on portrait — the lockup owns the top */
   .hero__topline{display:none}
   .hero__topline{gap:6px 14px;padding-bottom:10px}
@@ -966,21 +965,17 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .hero__hi{font-size:1.05rem;margin-top:4px}
   .hero__statement{font-size:1.05rem;max-width:26ch}
   .hero__statement .hero__line-in{font-size:inherit}
-  /* phones get the 900x1600 portrait plate, never the stretched 16:9 desktop art */
-  .hero__scene{display:none}
-  .hero__mobile-art{display:block;position:absolute;top:0;left:0;right:0;height:1000px;z-index:0}
-  .hero__mobile-art img{
-    display:block;width:100%;height:1000px;
-    object-fit:cover;object-position:center top;
-  }
+  /* phones get the 900x1600 portrait plate, never a stretched 16:9 crop */
+  .hero__stage{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;transform:none}
+  .hero__bg-plate img{object-position:center top}
   .hero__art{perspective:none;background:#0c0a09}
-  .hero__veil{background:radial-gradient(ellipse 92% 31% at 50% 18%,rgba(8,7,6,.8) 0%,rgba(8,7,6,.6) 44%,rgba(8,7,6,0) 78%)}
-  .hero__topshade{height:96px;max-height:96px;background:linear-gradient(180deg,rgba(12,10,9,.82) 0%,rgba(12,10,9,.4) 60%,rgba(12,10,9,0) 100%)}
+  .hero__veil{background:radial-gradient(ellipse 74% 34% at 50% 46%,rgba(8,7,6,.55) 0%,rgba(8,7,6,.3) 52%,rgba(8,7,6,0) 80%)}
+  .hero__topshade{height:74px;max-height:74px;background:linear-gradient(180deg,rgba(12,10,9,.7) 0%,rgba(12,10,9,.26) 58%,rgba(12,10,9,0) 100%)}
   .hero__arch{inset:calc(var(--topbar) + 8px) 8px 8px;width:calc(100% - 16px);height:calc(100% - var(--topbar) - 16px)}
   .hero__frame{inset:8px}
   .hero__frame::before{inset:4px}
   .hero__lotus,.petal{display:none}
-  .hero__bottom{grid-template-columns:1fr;gap:14px;padding:14px 14px 16px;margin-top:260px;border-top:1px solid rgba(212,175,55,.18);background:linear-gradient(180deg,rgba(12,10,9,0) 0%,rgba(12,10,9,.72) 18%,rgba(12,10,9,.92) 100%);border-radius:14px}
+  .hero__bottom{grid-template-columns:1fr;gap:14px;padding:14px 14px 16px;margin-top:auto;border-top:1px solid rgba(212,175,55,.18);background:linear-gradient(180deg,rgba(12,10,9,0) 0%,rgba(12,10,9,.72) 18%,rgba(12,10,9,.92) 100%);border-radius:14px}
   .hero__intro-card{max-width:none;padding:16px 18px;background:rgba(11,9,8,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .hero__lede{font-size:13px;line-height:1.7}
   .hero__do{flex-direction:column;align-items:stretch;gap:14px}
@@ -989,7 +984,7 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
   .hero__scroll{display:none}
   .hero__scroll-line{flex:1}
   .hero__status{font-size:11px;letter-spacing:.06em}
-  .hero__centre{padding-top:0;margin-top:194px}
+  .hero__centre{padding-top:clamp(8px,2vh,18px)}
   .chapter{padding-block:72px}
   .chapter__num{font-size:13rem;right:-.14em;opacity:.05}
   .chapter__coord{display:none}

@@ -268,8 +268,8 @@
         yPercent: 25, scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 }
       });
-      gsap.to('.hero__puppet-stage', {
-        yPercent: 14, scale: 1.08, ease: 'none',
+      gsap.to('.hero__scene', {
+        yPercent: 9, scale: 1.06, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 }
       });
       gsap.to('.hero__frame', {
@@ -302,76 +302,9 @@
         });
       });
 
-      /* ── 2D puppet rig: transform-only, one hit zone per hand ─────────── */
-      var puppets = $$('.hero__puppet').map(function (el) {
-        var left = el.classList.contains('hero__puppet--left');
-        return {
-          el: el,
-          dir: left ? -1 : 1,
-          lit: false,
-          arm: $('.puppet__arm', el),
-          fingers: $('.puppet__fingers', el),
-          flexTween: null,
-          qy: gsap.quickTo(el, 'y', { duration: .45, ease: 'power2.out' }),
-          qs: gsap.quickTo(el, 'scale', { duration: .45, ease: 'power2.out' }),
-          qr: gsap.quickTo(el, 'rotation', { duration: .45, ease: 'power2.out' })
-        };
-      });
-      var heroIdleStarted = false;
-
-      function startHeroIdle() {
-        if (heroIdleStarted || reduce || coarse || !puppets.length) return;
-        heroIdleStarted = true;
-        puppets.forEach(function (s) {
-          if (s.arm) {
-            gsap.to(s.arm, { y: -4, rotation: s.dir * 1.1, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-          }
-          if (s.fingers) {
-            s.flexTween = gsap.to(s.fingers, {
-              rotation: s.dir * 2.4, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut'
-            });
-          }
-        });
-      }
-
-      function closeFingers(s) {
-        if (!s.fingers) return;
-        gsap.to(s.fingers, {
-          rotation: 0, duration: .45, ease: 'power2.out', overwrite: true,
-          onComplete: function () { if (s.flexTween) s.flexTween.resume(); }
-        });
-      }
-
-      function heroHandHover(cx, cy) {
-        for (var i = 0; i < puppets.length; i++) {
-          var s = puppets[i];
-          var r = (s.arm || s.el).getBoundingClientRect();
-          if (!r.width) continue;
-          var inside = cx > r.left - 14 && cx < r.right + 14 && cy > r.top - 14 && cy < r.bottom + 14;
-          if (inside !== s.lit) {
-            s.lit = inside;
-            s.el.classList.toggle('is-lit', inside);
-            if (inside) {
-              if (s.flexTween) s.flexTween.pause();
-              if (s.fingers) gsap.to(s.fingers, {
-                rotation: s.dir * 4.2, duration: .45, ease: 'power2.out', overwrite: true
-              });
-            } else {
-              closeFingers(s);
-            }
-          }
-          if (inside) {
-            var t = Math.max(-1, Math.min(1, (cx - (r.left + r.width / 2)) / (r.width / 2)));
-            s.qy(-7); s.qs(1.02); s.qr(t * 2);
-          } else {
-            s.qy(0); s.qs(1); s.qr(0);
-          }
-        }
-      }
-
       /* background parallax: the plate drifts against the cursor, the lamp follows it */
       var plateEl = $('.hero__bg-plate');
-      if (plateEl && !coarse) {
+      if (plateEl && !coarse && window.innerWidth >= 768) {
         (function initHeroParallax() {
           gsap.set(plateEl, { scale: 1.04 });
           var toX = gsap.quickTo(plateEl, 'x', { duration: .85, ease: 'power3.out' });
@@ -386,16 +319,11 @@
             var ny = ((e.clientY - r.top) / r.height - .5) * 2;
             toX(-nx * 14); toY(-ny * 14);
             if (lampX) { lampX(e.clientX - r.left - r.width / 2); lampY(e.clientY - r.top - r.height / 2); }
-            heroHandHover(e.clientX, e.clientY);
           }, { passive: true });
 
           hero.addEventListener('pointerleave', function () {
             toX(0); toY(0);
             if (lampX) { lampX(0); lampY(0); }
-            puppets.forEach(function (s) {
-              if (s.lit) { s.lit = false; s.el.classList.remove('is-lit'); closeFingers(s); }
-              s.qy(0); s.qs(1); s.qr(0);
-            });
           }, { passive: true });
         })();
       }
@@ -403,9 +331,8 @@
       /* entry choreography */
       function runHeroReveal(delay) {
         var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: delay || 0 });
-        /* hands arrive first and settle into the composition, then the type */
-        tl.from('.hero__puppet--left', { x: -110, rotate: -3.5, opacity: 0, duration: 1.05, ease: 'power3.out' }, 0)
-          .from('.hero__puppet--right', { x: 110, rotate: 3.5, opacity: 0, duration: 1.05, ease: 'power3.out' }, 0.08)
+        /* the painted border settles first, then the type rises into the void */
+        tl.from('.hero__bg-plate', { opacity: 0, scale: 1.1, duration: 1.8, ease: 'power3.out' }, 0)
           .from('.hero__arch', { opacity: 0, duration: 1.4 }, 0.2)
           .from('.hero__frame', { scale: .975, duration: 1.6 }, 0.2)
           .from('.hero__lotus', { scale: .85, opacity: 0, duration: 1.0, stagger: .1 }, 0.4)
@@ -421,11 +348,10 @@
           .from('.topbar, .rail', { opacity: 0, x: -15, duration: 1.0, stagger: .05 }, 0.1);
 
         tl.add(ui, 0.62);
-        tl.add(function () { startHeroIdle(); }, 1.3);
       }
 
       if (firstVisit && preloader) {
-        gsap.set('.hero__inner, .hero__puppet, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
+        gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
         var startCurtain = function () {
           var master = gsap.timeline();
           master.to(preloader, {
@@ -433,7 +359,7 @@
             onComplete: function () { preloader.remove(); }
           });
           master.add(function () {
-            gsap.set('.hero__inner, .hero__puppet, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+            gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
             runHeroReveal(0);
           }, '+=0.05');
         };
