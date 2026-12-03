@@ -26,5 +26,7 @@ Thumbs.db
 /.agent/
 /.agents/
 /.claude/
+/.codex/
 /.gemini/
 /.opencode/
+/.impeccable/
