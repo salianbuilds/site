@@ -13,3 +13,18 @@
 .DS_Store
 Thumbs.db
 *.swp
+
+# Local build output (Freebuff Sites)
+/freebuff-sites-build/
+
+# Scratch: working screenshots, probes and generated plates — never site files
+/tmp/
+/artifacts/
+/.taste-skill/
+
+# Agent tooling copied in per editor
+/.agent/
+/.agents/
+/.claude/
+/.gemini/
+/.opencode/
