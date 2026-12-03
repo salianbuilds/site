@@ -9,7 +9,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 const state = {
-  stage: null, cards: [], stageTop: 0, stageSpan: 1, index: null, dots: [],
+  stage: null, cards: [], stageTop: 0, stageSpan: 1, index: null, dots: [], title: null,
   rail: null, track: null, railTop: 0, travel: 0,
   beams: [], parallax: [],
 };
@@ -27,6 +27,7 @@ function measure() {
     state.stageSpan = Math.max(1, state.stage.offsetHeight - window.innerHeight);
     state.index = $('#deckIndex');
     state.dots = $$('[data-deck-dot]');
+    state.title = $('#deckTitle');
   }
 
   state.rail = $('#rail');
@@ -97,6 +98,12 @@ function update() {
       state.index.textContent = String(active + 1).padStart(2, '0') + ' / ' +
         String(state.cards.length).padStart(2, '0');
       state.dots.forEach((dot, i) => dot.classList.toggle('is-on', i === active));
+
+      if (state.title) {
+        const card = state.cards[active];
+        const label = card && card.dataset.title;
+        if (label && state.title.textContent !== label) state.title.textContent = label;
+      }
     }
   }
 

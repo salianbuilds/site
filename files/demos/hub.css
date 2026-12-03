@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SAMPLES HUB · local overrides
+   Loaded only by files/demos/index.html, on top of edition.css and
+   pages.css. Everything here is the hub's own layout: the two-column
+   hero, the four-preview mosaic, the per-sample rows and the tap-target
+   floor. Nothing outside this page is affected.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* the shared svg symbol sheet sits outside the flow */
+.hub-sprite{position:absolute}
+
+/* ── tap targets: every navigation link and button clears 44×44 ── */
+.btn{min-height:44px}
+.topnav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding-block:0;
+}
+.topnav a::after{bottom:11px}
+.topbar__cta{min-height:44px}
+.mobilemenu__also a{
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.mob-bar a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* ── hero: copy left, the four builds right, all above the fold ── */
+.hub-hero{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(32px,4vw,64px);align-items:center;
+  min-height:min(84vh,760px);
+}
+.hub-hero > *{max-width:none}
+.hub-hero .lede{max-width:48ch}
+
+.hub-hero__mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hub-tile{
+  position:relative;display:block;overflow:hidden;
+  border:var(--line);background:#0a0908;text-decoration:none;
+  transition:border-color .45s var(--ease),transform .45s var(--ease);
+}
+.hub-tile img{
+  width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  filter:saturate(.9) contrast(1.05);transition:transform 1s var(--ease);
+}
+.hub-tile::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 46%,rgba(8,7,6,.82));
+}
+.hub-tile:hover,.hub-tile:focus-visible{border-color:var(--gold-bright);transform:translateY(-2px)}
+.hub-tile:hover img{transform:scale(1.04)}
+.hub-tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hub-tile__label{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:22px 12px 10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sand);
+}
+.hub-tile__label span{display:block;margin-top:3px;color:rgba(212,175,55,.9);font-size:9.5px}
+
+/* ── the four samples, one balanced row each ── */
+.hub-intro{padding-block:clamp(56px,8vh,96px) 0}
+.hub-intro__lede{margin-top:clamp(48px,6vw,80px);margin-bottom:0}
+.hub-intro__title{margin-top:14px}
+
+.hub-sample .build{
+  display:grid;grid-template-columns:1.04fr .96fr;
+  align-items:stretch;min-height:clamp(400px,55vh,520px);
+}
+.hub-sample .build__shot{
+  height:100%;aspect-ratio:auto;max-height:none;
+  border-bottom:0;border-right:var(--line);
+}
+.hub-sample .build__shot::after{
+  background:linear-gradient(180deg,transparent 60%,rgba(8,7,6,.34));
+  mix-blend-mode:normal;
+}
+.hub-sample .build__view{
+  position:absolute;right:14px;bottom:14px;z-index:1;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:8px 14px;border:1px solid rgba(212,175,55,.55);
+  background:rgba(12,10,9,.9);color:var(--sand);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.hub-sample .build__shot:hover .build__view,
+.hub-sample .build__shot:focus-visible .build__view{
+  background:var(--gold);border-color:var(--gold);color:var(--bg-obsidian);
+}
+.hub-sample .build__body{padding:clamp(24px,2.6vw,38px);gap:12px}
+.hub-sample .build__body h3{font-size:clamp(1.7rem,2.6vw,2.35rem)}
+
+.hub-cta{justify-content:flex-start;margin-top:12px}
+.hub-cta .btn{min-height:44px}
+.proof-details summary{min-height:44px;display:flex;align-items:center}
+.hub-note{margin-top:26px}
+
+.hub-end{padding-bottom:80px}
+
+/* ── narrow: one column, mosaic first ── */
+@media (max-width:1023px){
+  .hub-hero{
+    grid-template-columns:1fr;gap:clamp(28px,5vw,44px);
+    min-height:0;padding-bottom:clamp(36px,5vh,56px);
+  }
+  .hub-hero__mosaic{order:-1}
+  .hub-hero .lede{max-width:60ch}
+}
+@media (max-width:900px){
+  .hub-sample .build{grid-template-columns:1fr;min-height:0}
+  .hub-sample .build__shot{
+    height:auto;aspect-ratio:16/10;border-right:0;border-bottom:var(--line);
+  }
+  .hub-sample .build__body h3{font-size:clamp(1.5rem,6vw,2rem)}
+  .hub-intro{padding-block:clamp(40px,6vh,64px) 0}
+}
+@media (max-width:520px){
+  .hub-hero__mosaic{gap:8px}
+  .hub-tile__label{padding:18px 9px 8px;font-size:9px;letter-spacing:.08em}
+  .hub-tile__label span{display:none}
+}

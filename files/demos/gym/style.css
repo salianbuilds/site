@@ -15,6 +15,7 @@
   --display:'Anton',Impact,'Arial Narrow',sans-serif;
   --body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
   --measure:58ch;
+  --sample-pill-h:58px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -60,7 +61,11 @@ p{margin:0 0 1em;max-width:var(--measure)}
 }
 .brand span{color:var(--lime)}
 .nav-links{display:flex;align-items:center;gap:26px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em}
-.nav-links a{text-decoration:none;color:rgba(239,237,231,.68);padding:6px 0;border-bottom:3px solid transparent}
+.nav-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 2px;
+  text-decoration:none;color:rgba(239,237,231,.68);border-bottom:3px solid transparent;
+}
 .nav-links a:hover{color:var(--bone)}
 .nav-links a[aria-current="page"]{color:var(--bone);border-bottom-color:var(--lime)}
 
@@ -125,6 +130,12 @@ section{padding:72px 0}
 .section-head{max-width:var(--measure);margin-bottom:36px}
 .section-head p{color:var(--muted)}
 
+/* spacing utilities — the pages carry no inline padding or margins */
+.page-head{padding-top:56px;padding-bottom:10px}
+.section--rise{padding-top:28px}
+.section--flush{padding-top:0}
+.wrap--end{padding-bottom:52px}
+
 /* plans */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:2px solid var(--ink)}
 .plan{
@@ -170,14 +181,17 @@ section{padding:72px 0}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--bone-2);border:3px solid var(--ink)}
+.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;background:var(--bone-2);border:3px solid var(--ink)}
 .gallery img:first-child{grid-column:span 2;aspect-ratio:2/1}
+.gallery--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery--four img{aspect-ratio:4/5}
+.gallery--four img:first-child{grid-column:auto;aspect-ratio:4/5}
 
 /* info panels */
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink)}
 .panel{background:var(--card);padding:28px 26px;border-right:1px solid var(--ink)}
 .panel:last-child{border-right:0}
-.panel h3{font-size:1.25rem;margin-bottom:.5em}
+.panel h2,.panel h3{font-size:1.25rem;margin-bottom:.5em}
 .panel p{color:var(--muted);font-size:.95rem}
 .panel a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--lime)}
 .hours{width:100%;border-collapse:collapse;font-size:.94rem}
@@ -206,7 +220,11 @@ section{padding:72px 0}
 .cta .btn{background:var(--ink);border-color:var(--ink);color:var(--lime)}
 .cta .btn:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
 
-.site-footer{background:var(--ink);color:rgba(239,237,231,.6);padding:26px 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-top:6px solid var(--lime)}
+.site-footer{
+  background:var(--ink);color:rgba(239,237,231,.6);
+  padding:26px 0 calc(var(--sample-pill-h) + 24px);
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-top:6px solid var(--lime);
+}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--lime);text-decoration:none}
 
@@ -252,6 +270,7 @@ dialog.checkout::backdrop{background:rgba(16,17,18,.72)}
   font-family:var(--display);font-size:2rem;letter-spacing:.06em;
   color:var(--lime);margin:6px 0 16px;
 }
+.success__title{font-size:1.5rem}
 
 .sample-pill{
   position:fixed;right:18px;bottom:18px;z-index:50;
@@ -273,6 +292,8 @@ dialog.checkout::backdrop{background:rgba(16,17,18,.72)}
   .plans{border-width:2px}
   .gallery{grid-template-columns:1fr 1fr}
   .gallery img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .gallery--four{grid-template-columns:1fr 1fr}
+  .gallery--four img,.gallery--four img:first-child{grid-column:auto;aspect-ratio:1/1}
   .strip div{padding:22px 0 0;border-right:0;border-bottom:1px solid var(--line)}
   .strip div:last-child{border-bottom:0}
   .cta{padding:34px 20px}

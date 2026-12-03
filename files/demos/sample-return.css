@@ -1,3 +1,8 @@
+/* every link in the notice bar clears a 44px tap target */
+.samplebar a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 4px;
+}
 body.sample-has-return .samplebar{
   position:relative;
   min-height:56px;

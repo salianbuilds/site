@@ -11,6 +11,7 @@
   --brass:#9c8449;
   --radius:3px;
   --measure:62ch;
+  --sample-pill-h:58px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -54,7 +55,9 @@ p{margin:0 0 1em;max-width:var(--measure)}
 .brand span{color:var(--green)}
 .nav-links{display:flex;align-items:center;gap:26px;font-size:.95rem}
 .nav-links a{
-  text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 2px;
+  text-decoration:none;color:var(--muted);border-bottom:1px solid transparent;
 }
 .nav-links a:hover{color:var(--ink)}
 .nav-links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
@@ -123,6 +126,16 @@ section{padding:64px 0}
 .pricerow .amt{font-variant-numeric:tabular-nums;color:var(--green);font-weight:600;white-space:nowrap}
 .pricecols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 
+/* photo row: four portrait frames under the three services */
+.photo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,4vh,42px)}
+.photo-row img{
+  width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;
+  border-radius:var(--radius);background:var(--green-soft);
+}
+.wrap--end{padding-bottom:64px}
+.page-close{padding-bottom:76px}
+.invite .invite-actions{justify-content:center}
+
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .tile{
@@ -166,7 +179,11 @@ section{padding:64px 0}
 .invite .btn.quiet:hover{background:rgba(244,242,237,.12)}
 
 /* footer */
-.site-footer{border-top:1px solid var(--line);padding:32px 0;font-size:.9rem;color:var(--muted)}
+.site-footer{
+  border-top:1px solid var(--line);
+  padding:32px 0 calc(var(--sample-pill-h) + 24px);
+  font-size:.9rem;color:var(--muted);
+}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .foot a{color:var(--green);text-decoration:none}
 .foot a:hover{text-decoration:underline}
@@ -184,6 +201,8 @@ section{padding:64px 0}
   .hero{grid-template-columns:1fr;gap:32px;padding:44px 0 32px}
   .hero-photo img{aspect-ratio:16/11}
   .pricecols,.panels{grid-template-columns:1fr}
+  .photo-row{grid-template-columns:1fr 1fr;gap:10px}
+  .photo-row img{aspect-ratio:4/3}
   section{padding:48px 0}
   .invite{padding:40px 22px}
   .sample-pill{left:18px;right:18px;max-width:none;text-align:center}

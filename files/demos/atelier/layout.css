@@ -18,15 +18,29 @@
 .panel-list div{border-top:1px solid var(--soft);padding-top:14px}
 .panel-list dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .panel-list dd{margin:0;font-size:.96rem}
-.site-footer{border-top:1px solid var(--soft);padding:clamp(36px,5vw,58px) 0;background:var(--void)}
+.site-footer{
+  border-top:1px solid var(--soft);
+  padding:clamp(36px,5vw,58px) 0 calc(var(--sample-pill-h) + 24px);
+  background:var(--void);
+}
 .foot{display:grid;grid-template-columns:1.2fr auto;gap:28px;align-items:start}
 .foot-brand{font-family:var(--display);font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em}
 .foot-brand em{color:var(--sand)}
 .foot-links{display:flex;gap:22px;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.foot-links a{text-decoration:none}
+.foot-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;text-decoration:none;
+}
 .foot-links a:hover{color:var(--text)}
 .foot-note{grid-column:1/-1;margin:0;padding-top:22px;border-top:1px solid var(--soft);color:var(--dim);font-size:.68rem;letter-spacing:.12em}
 .foot-note a{color:var(--ice);text-decoration:none}
+.credits-line{
+  grid-column:1/-1;list-style:none;margin:0;padding:22px 0 0;
+  border-top:1px solid var(--soft);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:7px 24px;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+}
+.credits-line + .foot-note{border-top:0;padding-top:8px}
 .sample-pill{position:fixed;right:16px;bottom:16px;z-index:90;display:block;max-width:250px;padding:11px 16px;border-radius:999px;background:rgba(12,14,18,.9);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.78rem;line-height:1.35;box-shadow:0 20px 40px -24px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
 .sample-pill b{display:block;font-weight:600}
 .sample-pill span{color:var(--muted);font-size:.72rem}
@@ -36,7 +50,6 @@
 .has-js [data-split].is-in{opacity:1}
 .studio-shot{margin:0;border:1px solid var(--soft);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
 .studio-shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.studio-shot figcaption{padding:14px 16px;border-top:1px solid var(--soft);color:var(--dim);letter-spacing:.14em;font-size:.62rem}
 [id]{scroll-margin-top:96px}
 code{font-family:var(--mono);font-size:.88em;color:var(--sand)}
 @media (max-width:980px){.split{grid-template-columns:1fr;gap:26px}

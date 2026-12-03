@@ -29,6 +29,48 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Blackboards_%E2%80%93_UNM_Astrophysics.JPG",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f148275375-960.jpg",
+   "files": [
+    "photo-f148275375-500.jpg",
+    "photo-f148275375-960.jpg"
+   ],
+   "id": "f148275375",
+   "alt": "The interior of an air-conditioned classroom at a school.",
+   "by": "Curpharar",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_an_air-conditioned_classroom.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f31443109-960.jpg",
+   "files": [
+    "photo-f31443109-500.jpg",
+    "photo-f31443109-960.jpg"
+   ],
+   "id": "f31443109",
+   "alt": "Student in a classroom writing exam papers.",
+   "by": "Alison wood",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hand-writing-exam-classroom.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f101030547-960.jpg",
+   "files": [
+    "photo-f101030547-500.jpg",
+    "photo-f101030547-960.jpg"
+   ],
+   "id": "f101030547",
+   "alt": "An empty classroom with chairs standing on a table in Har Nof, Jerusalem, during sunset",
+   "by": "Yitzilitt",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Empty_classroom_with_chairs_on_table_in_Har_Nof.jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }
