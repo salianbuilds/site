@@ -43,6 +43,12 @@ DEMOS = [("salon", "Salon"), ("coaching", "Coaching"),
 PAGES = ["index.html", "how-it-works.html", "demos/index.html",
          "privacy.html", "terms.html"]
 
+# Redirect stubs at the repo root. These are the URLs people actually paste
+# (salianbuilds.github.io/site/), and scrapers read their head instead of
+# following the meta refresh, so they carry the preview tags too.
+STUBS = ["index.html", "site/index.html", "how-it-works.html",
+         "terms.html", "demos/index.html", "404.html"]
+
 OG_BLOCK = [
     ("og:image", OG_URL),
     ("og:image:secure_url", OG_URL),
@@ -385,6 +391,45 @@ def update_pages() -> None:
     ok(f"demo subpages: {changed} file(s) moved to ?v=18")
 
 
+def update_stubs() -> None:
+    head("redirect stubs (the URLs people share)")
+    for name in STUBS:
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"missing stub: {name}")
+            continue
+        html = path.read_text(encoding="utf-8")
+        before = html
+        html, a = rewrite_family(html, "og:image", OG_BLOCK, "property")
+        html, b = rewrite_family(html, "twitter:image", TW_BLOCK, "name")
+        if html != before:
+            path.write_text(html, encoding="utf-8")
+            ok(f"{name}: og:image {a}, twitter:image {b}")
+        else:
+            ok(f"{name}: already current")
+
+
+def verify_stubs() -> None:
+    head("stub verification")
+    before = len(FAILS)
+    for name in STUBS:
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"missing stub: {name}")
+            continue
+        html = path.read_text(encoding="utf-8")
+        for key in ("og:image", "twitter:image"):
+            m = re.search(r'<meta\s+(?:property|name)="' + re.escape(key) +
+                          r'"\s+content="([^"]*)"', html, re.I)
+            if not m or m.group(1) != OG_URL:
+                fail(f"{name}: {key} missing or not og-card.jpg?v=18")
+        if 'og:image:width" content="1200"' not in html or \
+           'og:image:height" content="630"' not in html:
+            fail(f"{name}: og:image is not 1200x630")
+    if len(FAILS) == before:
+        ok(f"{len(STUBS)} stubs serve og-card.jpg?v=18 at 1200x630")
+
+
 def verify() -> None:
     head("verify")
     for name in PAGES:
@@ -405,7 +450,9 @@ def verify() -> None:
     ok("five pages point at og-card.jpg?v=18 with 1200x630")
 
     stale = []
-    for path in sorted(FILES.rglob("*.html")):
+    scan = sorted(FILES.rglob("*.html")) + \
+        [ROOT / name for name in STUBS if (ROOT / name).is_file()]
+    for path in scan:
         text = path.read_text(encoding="utf-8", errors="replace")
         for m in re.finditer(r'<meta\s+(?:property|name)="(?:og:image|twitter:image)[^"]*"'
                              r'\s+content="([^"]*)"', text, re.I):
@@ -469,7 +516,9 @@ def main() -> int:
         ok("removed temp card source")
 
     update_pages()
+    update_stubs()
     verify()
+    verify_stubs()
 
     head("summary")
     if FAILS:
