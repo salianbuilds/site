@@ -83,6 +83,76 @@
   var ST = window.ScrollTrigger;
   var motion = !!(gsap && ST) && !reduce;
 
+  /* ── matrix decode: scroll-driven copy resolves out of noise ── */
+  var MATRIX_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+=<>/';
+  var matrixRuns = [];
+
+  function matrixNodes(el) {
+    var nodes = [];
+    if (!el || !el.childNodes || !doc.createTreeWalker) return nodes;
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var parent = node.parentNode;
+      if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
+      if (parent && parent.closest && parent.closest('.facts')) continue;
+      nodes.push(node);
+    }
+    return nodes;
+  }
+
+  function cancelMatrixRun(run) {
+    if (!run) return;
+    if (run.raf) cancelAnimationFrame(run.raf);
+    run.raf = 0;
+    if (run.restore) run.restore();
+    var at = matrixRuns.indexOf(run);
+    if (at > -1) matrixRuns.splice(at, 1);
+  }
+
+  function cancelMatrix() {
+    while (matrixRuns.length) cancelMatrixRun(matrixRuns[matrixRuns.length - 1]);
+  }
+
+  function matrixText(el, duration) {
+    if (!el || reduce || !window.requestAnimationFrame) return;
+    var nodes = matrixNodes(el);
+    if (!nodes.length) return;
+    if (el.__matrix) cancelMatrixRun(el.__matrix);
+    var finals = nodes.map(function (n) { return n.nodeValue; });
+    var run = {
+      raf: 0,
+      restore: function () {
+        nodes.forEach(function (n, i) { n.nodeValue = finals[i]; });
+      }
+    };
+    el.__matrix = run;
+    matrixRuns.push(run);
+    var started = performance.now();
+    var dur = duration || 680;
+
+    function frame(now) {
+      var t = Math.min(1, (now - started) / dur);
+      nodes.forEach(function (node, i) {
+        var src = finals[i];
+        var out = '';
+        for (var c = 0; c < src.length; c++) {
+          var ch = src.charAt(c);
+          if (!/[A-Za-z0-9]/.test(ch)) { out += ch; continue; }
+          out += (c / src.length < t - 0.15) ? ch : MATRIX_GLYPHS.charAt((Math.random() * MATRIX_GLYPHS.length) | 0);
+        }
+        node.nodeValue = out;
+      });
+      if (t < 1) { run.raf = requestAnimationFrame(frame); return; }
+      run.restore();
+      run.raf = 0;
+      var at = matrixRuns.indexOf(run);
+      if (at > -1) matrixRuns.splice(at, 1);
+      if (el.__matrix === run) el.__matrix = null;
+    }
+    run.raf = requestAnimationFrame(frame);
+  }
+
   if (ST) ST.config({ ignoreMobileResize: true });
   if (motion) {
     gsap.registerPlugin(ST);
@@ -106,6 +176,7 @@
       ? $$(FLIP_SELECTOR)
       : [];
     var flipState = flipEls.length ? Flip.getState(flipEls) : null;
+    cancelMatrix();
     root.setAttribute('data-lang', next);
     $$('[data-hi], [data-mr]').forEach(function (el) {
       if (!el.dataset.en) el.dataset.en = el.textContent;
@@ -492,6 +563,8 @@
         pips.forEach(function (d, k) { d.classList.toggle('is-on', k === n); });
         panels.forEach(function (p, k) { p.classList.toggle('is-active', k === n); });
         arts.forEach(function (a, k) { a.classList.toggle('is-active', k === n); });
+        matrixText(panels[n]);
+        matrixText(arts[n]);
       }
 
       var tl = gsap.timeline({
@@ -527,6 +600,7 @@
         pips.forEach(function (d, k) { d.classList.toggle('is-on', k === 0); });
         if (cHi) cHi.textContent = nums[0][0];
         if (cEn) cEn.textContent = nums[0][1];
+        cancelMatrix();
         $$('.craft__panel,.artifact', craft).forEach(function (el) {
           el.classList.remove('is-active');
           gsap.set(el, { clearProps: 'transform,opacity,visibility,clipPath' });
