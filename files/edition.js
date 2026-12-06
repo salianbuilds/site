@@ -400,28 +400,23 @@
         });
       });
 
-      /* background parallax: the plate drifts against the cursor, the lamp follows it */
+      /* background parallax: the plate drifts against the cursor */
       var plateEl = $('.hero__bg-plate');
       if (plateEl && !coarse && window.innerWidth >= 768) {
         (function initHeroParallax() {
           gsap.set(plateEl, { scale: 1.04 });
           var toX = gsap.quickTo(plateEl, 'x', { duration: .85, ease: 'power3.out' });
           var toY = gsap.quickTo(plateEl, 'y', { duration: .85, ease: 'power3.out' });
-          var lampEl = $('.hero__lamp');
-          var lampX = lampEl ? gsap.quickTo(lampEl, 'x', { duration: .8, ease: 'power3.out' }) : null;
-          var lampY = lampEl ? gsap.quickTo(lampEl, 'y', { duration: .8, ease: 'power3.out' }) : null;
 
           hero.addEventListener('pointermove', function (e) {
             var r = hero.getBoundingClientRect();
             var nx = ((e.clientX - r.left) / r.width - .5) * 2;
             var ny = ((e.clientY - r.top) / r.height - .5) * 2;
             toX(-nx * 14); toY(-ny * 14);
-            if (lampX) { lampX(e.clientX - r.left - r.width / 2); lampY(e.clientY - r.top - r.height / 2); }
           }, { passive: true });
 
           hero.addEventListener('pointerleave', function () {
             toX(0); toY(0);
-            if (lampX) { lampX(0); lampY(0); }
           }, { passive: true });
         })();
       }

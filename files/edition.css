@@ -327,12 +327,6 @@ html,body{overflow-x:clip}
 }
 @media (prefers-reduced-motion: reduce){.hero__petals{display:none}}
 .hero__fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero__lamp{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse 30% 24% at 50% 56%,rgba(255,200,95,.28),rgba(255,176,64,.12) 38%,rgba(12,10,9,0) 74%);
-  mix-blend-mode:screen;opacity:.8;transition:opacity .5s var(--ease);
-  will-change:transform,opacity;
-}
 .hero__mandala{
   position:absolute;left:50%;top:50%;width:min(92vmin,860px);height:min(92vmin,860px);
   transform:translate(-50%,-50%);color:var(--gold);opacity:.105;
