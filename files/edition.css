@@ -1263,3 +1263,53 @@ html[data-lang="hi"] .display em{font-style:normal}
   .counter__item--tall{transform:none}
   .btn__ico{transition:none}
 }
+
+/* ═══ TASTE PASS · anti-slop (dials: variance 8 / motion 7 / density 3)
+   One accent. No eyebrow-per-section, no decorative numbering, no mono
+   shouting, no glass, no competing glows, no infinite loops. ═══ */
+:root{--terra:var(--marigold);--glow-lotus:transparent;--glow-peacock:transparent;--muted:#BDB09A}
+.ambient__pool{display:none}
+.grain{opacity:.02}
+body{background:var(--bg-obsidian)}
+/* metadata & controls: quiet sans, sentence case — mono kept for receipt/sizes only */
+.meta,.btn,.link-arrow,.rail__t,.lang,.mobilemenu__also a,.counter__item i{
+  font-family:var(--body);text-transform:none;letter-spacing:.01em}
+.meta{font-size:12.5px;line-height:1.55}
+.btn{font-size:13.5px;font-weight:600;min-height:48px}
+.btn--sm{min-height:44px}
+.link-arrow{font-size:13.5px;font-weight:600}
+html[data-lang="hi"] .meta,html[data-lang="mr"] .meta{font-family:var(--deva-body)}
+/* chapter marks: Hindi word stays as signature, eyebrow line goes;
+   giant ghost numerals and rail numbers are decoration — removed */
+.chapter__mark .meta{display:none}
+.chapter__mark{margin-bottom:10px}
+.chapter__mark-hi{font-size:1.3rem;color:var(--marigold)}
+.chapter__num,.rail__no,.pkg__ghost{display:none}
+.pkg__no{color:var(--marigold);font-weight:600}
+/* nav: solid stage bar, no glass pill */
+@media(min-width:1024px){
+  .topbar__inner{margin:0 auto;border:0;border-radius:0;background:transparent;backdrop-filter:none;padding-inline:var(--gutter)}
+  .topbar.is-scrolled{background:rgba(8,7,6,.96);backdrop-filter:none}
+}
+.btn--ghost{backdrop-filter:none;background:transparent}
+/* headlines: italic accent is seasoning, not template — sand italic in
+   most, marigold reserved for hero + epilogue; descender clearance */
+.display{line-height:1.04;padding-bottom:.06em}
+.display em{color:var(--sand)}
+.hero .display em,.epilogue .display em{color:var(--marigold)}
+/* hairlines: keep only where they do ledger work */
+.pkg,.build{border-top:0}
+.proof__block,.proof__try{border-top:0;padding-top:0}
+.proof__list li,.proof__log li,.proof__sizes li{border-bottom-color:rgba(243,234,216,.09)}
+/* resting shadows off; light comes from the counter, not card glow */
+.pkg__media,.build__shot,.counter__item img{box-shadow:none}
+.counter::before{background:radial-gradient(60% 100% at 50% 100%,rgba(242,168,29,.12),transparent 70%)}
+.counter__sign{text-shadow:none}
+.archive__arrow{animation:none}
+.hero__petal{display:none}
+/* varied rhythm: density only where the task needs it */
+.chapter{padding-block:clamp(88px,13vh,170px)}
+.quote-builder{padding-block:clamp(64px,9vh,110px)}
+.proof-kit{padding-block:clamp(64px,9vh,110px)}
+.lede{max-width:62ch}
+@media(prefers-reduced-motion:reduce){.archive__arrow{animation:none}}
