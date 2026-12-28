@@ -1146,6 +1146,272 @@
     if (ST) ST.refresh();
   });
 
+    /* ───────────────────────────────────── quote builder (Phase 2)
+     Rule-based tier recommendation, no invented add-on prices.
+     Defaults pending Chirag's confirmation (see PR): tier-only logic,
+     typical ~2 week timeline as already claimed on the page, domain
+     and hosting at actuals. WhatsApp message stays in English so
+     Chirag receives a consistent summary; UI copy is trilingual.
+     Translations added 2026-12-28, pending Chirag's review.
+     Logic table:
+       starter features only, 1-3 pages ............ Package 1 ₹3,000
+       enquiry form, booking, bilingual, 4-6 pages . Package 2 ₹6,000
+       database/inbox, payments, or 7+ pages ....... Package 3 ₹9,000
+       payments + (booking|inbox|7+ pages), or
+       7+ pages with 2+ advanced features .......... Package 4 ₹25,000
+     Advanced = inbox, payments, booking. Anything beyond the
+     recommended tier is listed as scoped in the fixed quote. */
+  var QB_TIERS = [
+    { id: 1, price: 3000 }, { id: 2, price: 6000 },
+    { id: 3, price: 9000 }, { id: 4, price: 25000 }
+  ];
+  function qbRecommend(pages, features) {
+    var f = {};
+    features.forEach(function (x) { f[x] = true; });
+    var advanced = ['inbox', 'payments', 'booking'].filter(function (x) { return f[x]; }).length;
+    var why = [];
+    var tier = 1;
+    if (f.whatsapp) { tier = Math.max(tier, 2); why.push('whatsapp'); }
+    if (f.booking) { tier = Math.max(tier, 2); why.push('booking'); }
+    if (f.bilingual) { tier = Math.max(tier, 2); why.push('bilingual'); }
+    if (pages === '4-6') { tier = Math.max(tier, 2); why.push('pages46'); }
+    if (f.inbox) { tier = Math.max(tier, 3); why.push('inbox'); }
+    if (f.payments) { tier = Math.max(tier, 3); why.push('payments'); }
+    if (pages === '7+') { tier = Math.max(tier, 3); why.push('pages7'); }
+    if ((f.payments && (f.booking || f.inbox || pages === '7+')) ||
+        (pages === '7+' && advanced >= 2)) {
+      tier = 4; why.push('premium');
+    }
+    if (!why.length) why.push('starter');
+    return { tier: tier, why: why };
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { qbRecommend: qbRecommend, QB_TIERS: QB_TIERS };
+  }
+
+  var QB_COPY = {
+    en: {
+      recommended: 'Recommended package', included: 'Included', scoped: 'Scoped in the fixed quote',
+      pkg: ['Package 1 · Starter', 'Package 2 · Enquiry site', 'Package 3 · Database site', 'Package 4 · Premium / custom'],
+      whyLabel: 'Why this package: ',
+      why: { starter: 'a starter site covers 1–3 pages', whatsapp: 'an enquiry form to WhatsApp', booking: 'booking', bilingual: 'a Hindi/Marathi version', pages46: '4–6 pages', inbox: 'an enquiry database/inbox', payments: 'online payments', pages7: '7+ pages', premium: 'payments combined with booking, inbox or a larger site is premium/custom scope' },
+      inc: [
+        ['1–3 page website, mobile-first', 'Hours, address and WhatsApp button', 'Gallery / menu / price list section', 'Fixed price agreed in writing'],
+        ['Everything in Package 1, up to 6 pages', 'Enquiry form to WhatsApp', 'Booking or bilingual version as selected', 'Fixed price agreed in writing'],
+        ['Everything in Package 2', 'Enquiry database/inbox or online payments as selected', 'Larger site structure (7+ pages if selected)', 'Fixed price agreed in writing'],
+        ['Premium/custom scope, agreed in writing', 'Payments with booking, inbox or larger structure', 'Animation-led design where it earns its place', 'Fixed price agreed in writing']
+      ],
+      domain: 'Domain and hosting at actuals, in your name',
+      google: 'Google profile help — scoped in the fixed quote',
+      timeline: 'Typically live in about two weeks once your content is ready.',
+      fixed: 'Estimate only — your fixed quote is confirmed on WhatsApp before any payment.',
+      copied: 'Summary copied. Paste it anywhere, or send it on WhatsApp.',
+      copyFail: 'Copy did not work here — the WhatsApp button carries the same summary.',
+      biz: { salon: 'Salon', coaching: 'Coaching', gym: 'Gym', clinic: 'Clinic', shop: 'Shop', other: 'Other business' },
+      feat: { whatsapp: 'Enquiry form to WhatsApp', inbox: 'Enquiry database / inbox', payments: 'Online payments', booking: 'Booking', gallery: 'Gallery / menu / price list', bilingual: 'Hindi / Marathi version', google: 'Google profile help' }
+    },
+    hi: {
+      recommended: 'सुझाया गया पैकेज', included: 'शामिल है', scoped: 'तय कोटेशन में तय होगा',
+      pkg: ['पैकेज 1 · स्टार्टर', 'पैकेज 2 · पूछताछ साइट', 'पैकेज 3 · डेटाबेस साइट', 'पैकेज 4 · प्रीमियम / कस्टम'],
+      whyLabel: 'यह पैकेज क्यों: ',
+      why: { starter: '1–3 पेज के लिए स्टार्टर साइट काफी है', whatsapp: 'WhatsApp पर पूछताछ फ़ॉर्म', booking: 'बुकिंग', bilingual: 'हिंदी/मराठी संस्करण', pages46: '4–6 पेज', inbox: 'पूछताछ डेटाबेस/इनबॉक्स', payments: 'ऑनलाइन भुगतान', pages7: '7+ पेज', premium: 'भुगतान के साथ बुकिंग, इनबॉक्स या बड़ी साइट प्रीमियम/कस्टम दायरा है' },
+      inc: [
+        ['1–3 पेज वेबसाइट, मोबाइल-फ़र्स्ट', 'समय, पता और WhatsApp बटन', 'गैलरी / मेनू / कीमत सूची', 'कीमत लिखित में तय'],
+        ['पैकेज 1 का सब कुछ, 6 पेज तक', 'WhatsApp पर पूछताछ फ़ॉर्म', 'चुनी हुई बुकिंग या द्विभाषी संस्करण', 'कीमत लिखित में तय'],
+        ['पैकेज 2 का सब कुछ', 'चुना हुआ डेटाबेस/इनबॉक्स या ऑनलाइन भुगतान', 'बड़ी साइट संरचना (चुने हों तो 7+ पेज)', 'कीमत लिखित में तय'],
+        ['प्रीमियम/कस्टम दायरा, लिखित में तय', 'बुकिंग, इनबॉक्स या बड़ी संरचना के साथ भुगतान', 'जहाँ ज़रूरी हो वहाँ एनिमेशन-आधारित डिज़ाइन', 'कीमत लिखित में तय']
+      ],
+      domain: 'डोमेन और होस्टिंग वास्तविक खर्च पर, आपके नाम पर',
+      google: 'Google प्रोफ़ाइल मदद — तय कोटेशन में तय होगी',
+      timeline: 'कंटेंट तैयार होने पर आमतौर पर लगभग दो हफ़्ते में लाइव।',
+      fixed: 'यह सिर्फ़ अनुमान है — कोई भुगतान से पहले तय कोटेशन WhatsApp पर पक्का होगा।',
+      copied: 'सारांश कॉपी हो गया। कहीं भी चिपकाएं, या WhatsApp पर भेजें।',
+      copyFail: 'यहाँ कॉपी नहीं हुआ — WhatsApp बटन में वही सारांश है।',
+      biz: { salon: 'सैलून', coaching: 'कोचिंग', gym: 'जिम', clinic: 'क्लीनिक', shop: 'दुकान', other: 'अन्य कारोबार' },
+      feat: { whatsapp: 'WhatsApp पूछताछ फ़ॉर्म', inbox: 'पूछताछ डेटाबेस / इनबॉक्स', payments: 'ऑनलाइन भुगतान', booking: 'बुकिंग', gallery: 'गैलरी / मेनू / कीमत सूची', bilingual: 'हिंदी / मराठी संस्करण', google: 'Google प्रोफ़ाइल मदद' }
+    },
+    mr: {
+      recommended: 'शिफारस केलेले पॅकेज', included: 'समाविष्ट आहे', scoped: 'ठरलेल्या कोटेशनमध्ये ठरेल',
+      pkg: ['पॅकेज 1 · स्टार्टर', 'पॅकेज 2 · चौकशी साइट', 'पॅकेज 3 · डेटाबेस साइट', 'पॅकेज 4 · प्रीमियम / कस्टम'],
+      whyLabel: 'हे पॅकेज का: ',
+      why: { starter: '1–3 पानांसाठी स्टार्टर साइट पुरेशी आहे', whatsapp: 'WhatsApp वर चौकशी फॉर्म', booking: 'बुकिंग', bilingual: 'हिंदी/मराठी आवृत्ती', pages46: '4–6 पाने', inbox: 'चौकशी डेटाबेस/इनबॉक्स', payments: 'ऑनलाइन पेमेंट', pages7: '7+ पाने', premium: 'पेमेंटसह बुकिंग, इनबॉक्स किंवा मोठी साइट हा प्रीमियम/कस्टम व्याप आहे' },
+      inc: [
+        ['1–3 पानांची वेबसाइट, मोबाइल-फर्स्ट', 'वेळ, पत्ता आणि WhatsApp बटण', 'गॅलरी / मेनू / किंमत यादी', 'किंमत लिखितमध्ये ठरलेली'],
+        ['पॅकेज 1 मधील सर्व, 6 पानांपर्यंत', 'WhatsApp वर चौकशी फॉर्म', 'निवडलेली बुकिंग किंवा द्विभाषिक आवृत्ती', 'किंमत लिखितमध्ये ठरलेली'],
+        ['पॅकेज 2 मधील सर्व', 'निवडलेला डेटाबेस/इनबॉक्स किंवा ऑनलाइन पेमेंट', 'मोठी साइट रचना (निवडल्यास 7+ पाने)', 'किंमत लिखितमध्ये ठरलेली'],
+        ['प्रीमियम/कस्टम व्याप, लिखितमध्ये ठरलेला', 'बुकिंग, इनबॉक्स किंवा मोठ्या रचनेसह पेमेंट', 'जिथे गरज तिथे अॅनिमेशन-आधारित डिझाइन', 'किंमत लिखितमध्ये ठरलेली']
+      ],
+      domain: 'डोमेन आणि होस्टिंग प्रत्यक्ष खर्चावर, तुमच्या नावावर',
+      google: 'Google प्रोफाइल मदत — ठरलेल्या कोटेशनमध्ये ठरेल',
+      timeline: 'कंटेंट तयार झाल्यावर साधारणतः दोन आठवड्यांत लाइव.',
+      fixed: 'हा फक्त अंदाज आहे — कोणतेही पेमेंटपूर्वी ठरलेले कोटेशन WhatsApp वर निश्चित होईल.',
+      copied: 'सारांश कॉपी झाला. कुठेही चिकटवा, किंवा WhatsApp वर पाठवा.',
+      copyFail: 'इथे कॉपी झाले नाही — WhatsApp बटणात तोच सारांश आहे.',
+      biz: { salon: 'सलून', coaching: 'कोचिंग', gym: 'जिम', clinic: 'क्लिनिक', shop: 'दुकान', other: 'इतर व्यवसाय' },
+      feat: { whatsapp: 'WhatsApp चौकशी फॉर्म', inbox: 'चौकशी डेटाबेस / इनबॉक्स', payments: 'ऑनलाइन पेमेंट', booking: 'बुकिंग', gallery: 'गॅलरी / मेनू / किंमत यादी', bilingual: 'हिंदी / मराठी आवृत्ती', google: 'Google प्रोफाइल मदत' }
+    }
+  };
+
+  function initQuoteBuilder() {
+    var rootEl = $('[data-qb]');
+    var ba = $('[data-ba]');
+    if (ba) {
+      var range = $('[data-ba-range]', ba), after = $('[data-ba-after]', ba), line = $('[data-ba-line]', ba);
+      if (range && after) {
+        var setBa = function () {
+          var v = Number(range.value);
+          after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+          if (line) line.style.left = v + '%';
+        };
+        range.addEventListener('input', setBa); setBa();
+      }
+    }
+    if (!rootEl) return;
+    var state = { business: 'salon', pages: '1-3', features: [] };
+    var currentPrice = 3000;
+    var anime = null, animeTried = false;
+
+    /* Restore from #quote?b=salon&p=1-3&f=whatsapp,gallery */
+    var fromHash = false;
+    try {
+      var m = window.location.hash.match(/^#quote\?(.+)$/);
+      if (m) {
+        var q = new URLSearchParams(m[1]);
+        if (QB_COPY.en.biz[q.get('b')]) state.business = q.get('b');
+        if (['1-3', '4-6', '7+'].indexOf(q.get('p')) > -1) state.pages = q.get('p');
+        state.features = (q.get('f') || '').split(',').filter(function (x) { return QB_COPY.en.feat[x]; });
+        fromHash = true;
+      }
+    } catch (e) {}
+
+    function syncChips() {
+      $$('[data-qb-group]', rootEl).forEach(function (group) {
+        var name = group.getAttribute('data-qb-group');
+        $$('.qb__chip', group).forEach(function (chip) {
+          var v = chip.getAttribute('data-value');
+          var on = name === 'features' ? state.features.indexOf(v) > -1 : state[name] === v;
+          chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    }
+    function summaryLines(rec) {
+      var en = QB_COPY.en;
+      var lines = [
+        'Hi Chirag, I built a quote on your site.',
+        '',
+        'Business: ' + en.biz[state.business],
+        'Pages: ' + state.pages,
+        'Features: ' + (state.features.length ? state.features.map(function (x) { return en.feat[x]; }).join(', ') : 'Starter site only'),
+        'Recommended: ' + en.pkg[rec.tier - 1] + ' — ₹' + QB_TIERS[rec.tier - 1].price.toLocaleString('en-IN') + ' (estimate)',
+        '',
+        'Please confirm my fixed quote.'
+      ];
+      return lines;
+    }
+    function render(animateIt) {
+      var T = QB_COPY[lang] || QB_COPY.en;
+      var rec = qbRecommend(state.pages, state.features);
+      var price = QB_TIERS[rec.tier - 1].price;
+      $('[data-qb-recommended]', rootEl).textContent = T.recommended;
+      $('[data-qb-pkg]', rootEl).textContent = T.pkg[rec.tier - 1];
+      $('[data-qb-why]', rootEl).textContent = T.whyLabel + rec.why.map(function (k) { return T.why[k]; }).join('; ') + '.';
+      $('[data-qb-inc-label]', rootEl).textContent = T.included;
+      $('[data-qb-scope-label]', rootEl).textContent = T.scoped;
+      $('[data-qb-included]', rootEl).innerHTML = T.inc[rec.tier - 1].map(function (x) {
+        return '<li>' + x + '</li>';
+      }).join('');
+      var scoped = [T.domain];
+      if (state.features.indexOf('google') > -1) scoped.push(T.google);
+      $('[data-qb-scoped]', rootEl).innerHTML = scoped.map(function (x) {
+        return '<li>' + x + '</li>';
+      }).join('');
+      $('[data-qb-timeline]', rootEl).textContent = T.timeline;
+      $('[data-qb-fixed]', rootEl).textContent = T.fixed;
+      var wa = $('[data-qb-whatsapp]', rootEl);
+      wa.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
+        encodeURIComponent(summaryLines(rec).join('\n'));
+      var priceEl = $('[data-qb-price]', rootEl);
+      if (animateIt && anime && !reduce) {
+        var obj = { v: currentPrice };
+        anime.animate(obj, {
+          v: price, duration: 700, ease: 'outQuint',
+          onUpdate: function () { priceEl.textContent = '₹' + Math.round(obj.v).toLocaleString('en-IN'); }
+        });
+        anime.animate($$('.qb__chip[aria-pressed="true"]', rootEl), {
+          scale: [0.96, 1], duration: 380, delay: anime.stagger(45), ease: 'outBack'
+        });
+        if (anime.svg && anime.svg.createDrawable) {
+          anime.animate(anime.svg.createDrawable($$('.qb-arch-path', rootEl)), {
+            draw: ['0 0', '0 1'], duration: 900, delay: anime.stagger(120), ease: 'inOutQuad'
+          });
+        }
+      } else {
+        priceEl.textContent = '₹' + price.toLocaleString('en-IN');
+      }
+      currentPrice = price;
+      return rec;
+    }
+    function updateHash() {
+      if (!history.replaceState) return;
+      var hash = '#quote?b=' + state.business + '&p=' + state.pages +
+        (state.features.length ? '&f=' + state.features.join(',') : '');
+      history.replaceState(null, '', hash);
+    }
+    $$('[data-qb-group]', rootEl).forEach(function (group) {
+      var name = group.getAttribute('data-qb-group');
+      $$('.qb__chip', group).forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var v = chip.getAttribute('data-value');
+          if (name === 'features') {
+            var i = state.features.indexOf(v);
+            if (i > -1) state.features.splice(i, 1); else state.features.push(v);
+          } else { state[name] = v; }
+          syncChips(); render(true); updateHash();
+        });
+      });
+    });
+    var copyBtn = $('[data-qb-copy]', rootEl);
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var T = QB_COPY[lang] || QB_COPY.en;
+      var rec = qbRecommend(state.pages, state.features);
+      var text = summaryLines(rec).join('\n');
+      var status = $('[data-qb-status]', rootEl);
+      function done(ok) { if (status) status.textContent = ok ? T.copied : T.copyFail; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+    doc.addEventListener('sb:langchange', function () { render(false); });
+
+    /* Anime.js v4, same CDN pattern as the atelier demo. Lazy: only
+       when the builder nears the viewport. Builder works without it. */
+    function loadAnime() {
+      if (animeTried) return; animeTried = true;
+      if (reduce || !window.Promise) return;
+      import('https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm').then(function (mod) {
+        anime = mod;
+        anime.animate($$('.qb__chip', rootEl), {
+          y: [10, 0], opacity: [0, 1], delay: anime.stagger(35, { from: 'center' }),
+          duration: 480, ease: 'outQuint'
+        });
+        render(true);
+      }).catch(function () { anime = null; });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { loadAnime(); io.disconnect(); }
+      }, { rootMargin: '240px' });
+      io.observe(rootEl);
+    } else { loadAnime(); }
+
+    syncChips(); render(false);
+    if (fromHash) {
+      var section = doc.getElementById('quote');
+      if (section) setTimeout(function () { scrollToEl(section); }, 60);
+    }
+  }
+
+
   /* ─── Quote form (WhatsApp) ───
      The form builds a prefilled WhatsApp message from the enquiry and
      opens it in WhatsApp, so the visitor only has to tap send. There is
@@ -1243,9 +1509,9 @@
   }
 
   if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', function () { initQuoteForm(); initWhatsAppLinks(); });
+    doc.addEventListener('DOMContentLoaded', function () { initQuoteBuilder(); initQuoteForm(); initWhatsAppLinks(); });
   } else {
-    initQuoteForm(); initWhatsAppLinks();
+    initQuoteBuilder(); initQuoteForm(); initWhatsAppLinks();
   }
 
   window.SalianEdition = {
