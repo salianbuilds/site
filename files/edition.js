@@ -14,7 +14,6 @@
   var clamp = function (min, val, max) { return Math.min(max, Math.max(min, val)); };
 
   /* ─── Quote form config ─── */
-  var WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
   var WHATSAPP_NUMBER = '919004910077';
   var WHATSAPP_QUOTE_TEXT = 'Hi Chirag, I\'d like to get a quote for a website for my business.';
 
@@ -1222,57 +1221,70 @@
     if (ST) ST.refresh();
   });
 
-  /* ─── Quote form (Web3Forms) ─── */
+  /* ─── Quote form (WhatsApp) ───
+     The form builds a prefilled WhatsApp message from the enquiry and
+     opens it in WhatsApp, so the visitor only has to tap send. There is
+     no form backend and nothing is stored on the site. */
   function initQuoteForm() {
     var forms = $$('form[data-quote-form]');
     forms.forEach(function (form) {
       var status = form.querySelector('[data-quote-status]');
-      var submitBtn = form.querySelector('button[type="submit"]');
-      var submitLabel = submitBtn ? submitBtn.textContent : '';
+      function field(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        return el ? el.value.trim() : '';
+      }
+      function setStatus(text, ok) {
+        if (!status) return;
+        status.textContent = text;
+        status.className = 'quote-status ' + (ok ? 'quote-status--ok' : 'quote-status--err');
+      }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var botcheck = form.querySelector('input[name="botcheck"]');
-        if (botcheck && botcheck.value) return;
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
-        if (status) { status.textContent = ''; status.className = 'quote-status'; }
+        if (botcheck && botcheck.checked) return;
 
-        var data = new FormData(form);
-        var payload = {};
-        data.forEach(function (v, k) { payload[k] = v; });
-        payload.access_key = WEB3FORMS_ACCESS_KEY;
-        payload.subject = 'New website enquiry — Salian Builds';
+        var name = field('name');
+        var email = field('email');
+        var phone = field('phone');
+        var business = field('business');
+        var message = field('message');
 
-        var keyUnset = (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY');
-        if (keyUnset) {
-          // mailto fallback
-          var name = (payload.name || '').toString();
-          var email = (payload.email || '').toString();
-          var phone = (payload.phone || '').toString();
-          var message = (payload.message || '').toString();
-          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPhone/WhatsApp: ' + phone + '\n\n' + message);
-          var mailto = 'mailto:chiragsalian1601@gmail.com?subject=' + encodeURIComponent('Website enquiry') + '&body=' + body;
-          window.location.href = mailto;
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
-          if (status) { status.textContent = 'Opened your email app. Or WhatsApp me at +91 90049 10077.'; status.className = 'quote-status quote-status--ok'; }
+        var problems = [];
+        if (!name) problems.push(['name', 'your name']);
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(['email', 'a valid email']);
+        if (!message) problems.push(['message', 'what you need']);
+        ['name', 'email', 'message'].forEach(function (n) {
+          var el = form.querySelector('[name="' + n + '"]');
+          if (el) el.removeAttribute('aria-invalid');
+        });
+        if (problems.length) {
+          problems.forEach(function (p) {
+            var el = form.querySelector('[name="' + p[0] + '"]');
+            if (el) el.setAttribute('aria-invalid', 'true');
+          });
+          setStatus('Please add ' + problems.map(function (p) { return p[1]; }).join(', ') + '.', false);
+          var first = form.querySelector('[name="' + problems[0][0] + '"]');
+          if (first) first.focus();
           return;
         }
 
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (r) { return r.json(); }).then(function (json) {
-          if (json && json.success) {
-            form.reset();
-            if (status) { status.textContent = 'Thank you — I\'ll reply within a day with a price and timeline.'; status.className = 'quote-status quote-status--ok'; }
-          } else {
-            throw new Error((json && json.message) || 'Submission failed');
-          }
-        }).catch(function (err) {
-          if (status) { status.textContent = 'Couldn\'t send just now. WhatsApp me at +91 90049 10077 or email chiragsalian1601@gmail.com.'; status.className = 'quote-status quote-status--err'; }
-        }).finally(function () {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
-        });
+        var lines = [
+          'Hi Chirag, I would like a quote for a website.',
+          '',
+          'Name: ' + name,
+          'Email: ' + email
+        ];
+        if (phone) lines.push('Phone / WhatsApp: ' + phone);
+        if (business) lines.push('Business: ' + business);
+        lines.push('', 'What I need:', message);
+
+        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        var opened = window.open(url, '_blank');
+        if (opened) {
+          setStatus('Opening WhatsApp with your enquiry filled in — just tap send there.', true);
+        } else {
+          window.location.href = url;
+        }
       });
     });
   }
