@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   SALIAN BUILDS · EDITION 01
+   SALIAN BUILDS · EDITION 02
    "The Obsidian Manuscript" — a bilingual edition page.
    Self-contained stylesheet for index.html only. Subpages add pages.css.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -1192,3 +1192,74 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
 .proof__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .proof__actions .btn{min-height:44px}
 @media (max-width:820px){.proof__grid{grid-template-columns:1fr}}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EDITION 02 · "The Shop Counter"
+   Dark stage, counter staging, editorial spreads. Original staging
+   inspired by gallery portfolios; no copied design, text or assets.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{--bg-obsidian:#080706;--marigold:#F2A81D;--gold:#E8B33C;--muted:#B3A68F;--wrap:1380px}
+body{background:radial-gradient(120% 60% at 50% -10%,#171208 0%,var(--bg-obsidian) 55%)}
+.display{font-size:clamp(2.9rem,7vw,6.2rem);line-height:.96}
+.display em,.display .em{font-family:var(--display);font-style:italic;color:var(--marigold)}
+html[data-lang="hi"] .display em{font-style:normal}
+.chapter{padding-block:clamp(100px,15vh,190px)}
+.chapter__mark .meta--dim{color:var(--marigold);letter-spacing:.22em}
+.meta b{color:var(--marigold);font-weight:600}
+/* nav: quiet floating pill on desktop, obvious bar retained on mobile */
+@media(min-width:1024px){
+  .topbar{background:transparent}
+  .topbar__inner{margin:14px var(--gutter) 0;border:1px solid rgba(232,179,60,.22);border-radius:999px;background:rgba(10,8,6,.72);backdrop-filter:blur(14px);padding-inline:22px}
+  .topbar__rule{display:none}
+}
+/* hero: sparse statement, lit counter of exhibits */
+.hero__intro-card{background:transparent;border:0;padding:0;box-shadow:none}
+.hero__offer{color:var(--sand);font-size:12px;margin-top:4px}
+.hero__offer .sep{color:var(--marigold)}
+.counter{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,3vw,40px);margin:clamp(36px,7vh,72px) auto 0;max-width:1060px;padding-inline:var(--gutter)}
+.counter::before{content:"";position:absolute;left:2%;right:2%;bottom:34px;height:120px;background:radial-gradient(60% 100% at 50% 100%,rgba(242,168,29,.20),transparent 70%);pointer-events:none}
+.counter::after{content:"";position:absolute;left:0;right:0;bottom:30px;height:10px;background:linear-gradient(180deg,#4a3418,#241806);border-top:1px solid rgba(242,168,29,.55);box-shadow:0 18px 34px rgba(0,0,0,.65)}
+.counter__item{position:relative;z-index:1;width:min(30%,300px);text-align:center}
+.counter__item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid rgba(232,179,60,.35);box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.counter__item--tall{transform:translateY(-16px)}
+.counter__item i{display:block;margin-top:16px;font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.counter__sign{position:absolute;z-index:2;top:-34px;right:4%;font-family:var(--deva);color:var(--marigold);font-size:clamp(1rem,2vw,1.35rem);transform:rotate(-3deg);text-shadow:0 0 18px rgba(242,168,29,.45)}
+@media(max-width:640px){.counter{gap:10px}.counter__item i{font-size:8.5px;letter-spacing:.06em}.counter__sign{top:-28px}}
+/* de-box: packages, builds, proof become staged spreads */
+.pkg,.build,.arch-card{background:transparent;border:0;border-top:1px solid rgba(232,179,60,.28);box-shadow:none}
+.pkg:hover,.build:hover{background:transparent;transform:none}
+.pkg__media,.build__shot{border:0;box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.pkg__body,.build__body{padding-inline:2px}
+.pkg__price b{color:var(--marigold)}
+.build__meta{color:var(--muted)}
+@media(min-width:1024px){
+  .bento{display:flex;flex-direction:column;gap:clamp(70px,11vh,130px)}
+  .build{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,76px);align-items:center;border-top:0}
+  .build:nth-child(even){grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .build:nth-child(even) .build__shot{order:2}
+  .build__shot{max-height:none;aspect-ratio:16/10}
+  .build__shot::before{content:"";position:absolute;left:-4%;right:-4%;bottom:-14px;height:8px;background:linear-gradient(180deg,#4a3418,#241806);border-top:1px solid rgba(242,168,29,.5);z-index:2}
+  .build__body h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+  .build--wide{display:block}
+}
+.build__body h3{font-weight:400}
+.link-arrow{color:var(--marigold)}
+/* quote builder on the counter */
+.quote-builder .qb,.quote-builder form{border-top:2px solid rgba(242,168,29,.6)}
+[data-qb-price],.qb__price{color:var(--marigold)!important}
+/* buttons: tactile inversion */
+.btn{border-radius:999px}
+.btn--fill{background:var(--marigold);border-color:var(--marigold);color:#171106}
+.btn--fill:hover{background:var(--sand);color:#171106}
+.btn:hover .btn__ico{transform:translateX(3px)}
+.btn__ico{transition:transform .3s var(--ease)}
+/* footer: receipt / shop-sign set piece, still functional */
+.footer--receipt{border-top:2px dashed rgba(232,179,60,.45);background:linear-gradient(180deg,rgba(242,168,29,.05),transparent 40%)}
+.footer--receipt .foot__mark{color:var(--marigold)}
+.footer--receipt .foot-links a:hover{color:var(--marigold)}
+/* mobile sticky bar: obvious, thumb-first */
+.mob-bar{background:rgba(10,8,6,.94);border-top:1px solid rgba(242,168,29,.4)}
+@media(prefers-reduced-motion:reduce){
+  .counter__item--tall{transform:none}
+  .btn__ico{transition:none}
+}

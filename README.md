@@ -1,6 +1,6 @@
 # Sample websites — Chirag
 
-Four demo websites for small businesses, built to show what a client actually gets. Plain HTML, CSS and JavaScript — no build step, no install. Open any file by double-clicking it.
+Edition 02 homepage (shop-counter staging, 2026-12-28). Four demo websites for small businesses, built to show what a client actually gets. Plain HTML, CSS and JavaScript — no build step, no install. Open any file by double-clicking it.
 
 ## What's here
 
