@@ -601,7 +601,7 @@ html[data-lang="hi"] .facts span{font-family:var(--deva-body);letter-spacing:0;t
 .archive__aside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .archive__hint{display:flex;align-items:center;gap:12px;text-align:right}
 .archive__arrow{width:18px;height:18px;color:var(--gold);animation:nudge 2.4s var(--ease-soft) infinite}
-.lucide{stroke-width:1.25;flex:0 0 auto}
+.archive__arrow,.nc-arrow{flex:0 0 auto}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 .archive__progress{width:100%;height:1px;background:rgba(212,175,55,.18);overflow:hidden}
 .archive__progress-fill{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
@@ -869,8 +869,8 @@ html[data-lang="hi"] .contact__lede{font-family:var(--deva-body);line-height:1.9
 .next-chapter .nc-title em{font-style:normal;font-family:var(--body);color:var(--gold)}
 html[data-lang="hi"] .next-chapter .nc-title{font-family:var(--deva);line-height:1.35;letter-spacing:0}
 .next-chapter .nc-go{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
-.next-chapter .nc-go .lucide{width:15px;height:15px;transition:transform .4s var(--ease)}
-.next-chapter:hover .nc-go .lucide{transform:translateX(6px)}
+.next-chapter .nc-go .nc-arrow{width:15px;height:15px;transition:transform .4s var(--ease)}
+.next-chapter:hover .nc-go .nc-arrow{transform:translateX(6px)}
 
 /* SplitType: English-only masked line reveals. Devanagari is never split. */
 .sb-line{display:block;overflow:hidden;padding-block:.08em;margin-block:-.08em}
