@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="fonts/f5.css">
 <link rel="preload" as="image" href="img/hero-bg-plate.webp?v=17" media="(min-width:768px)">
 <link rel="preload" as="image" href="img/edition-hero-mobile.webp?v=17" media="(max-width:767px)">
-<link rel="stylesheet" href="edition.css?v=21">
+<link rel="stylesheet" href="edition.css?v=22">
 <!--
   SALIAN BUILDS · EDITION 01 · THE FIXED-PRICE EDITION
   A bilingual manuscript in five chapters, modelled on the structure of an
@@ -36,7 +36,7 @@
     प्रस्तावना · Prologue        the offer, in one screen
     शिल्प · Craft               fixed price, two weeks, ownership (pinned)
     वास्तुकला · Architecture     the four packages (horizontal archive)
-    सृजन · Builds               the three sample sites (bento)
+    सृजन · Builds               the four sample sites (bento)
     संवाद · Connect             about, care plan, FAQ, contact
   Every price, link and line of copy is the real business. Full package detail
   lives in <template> drawers, never in invented cards.
@@ -183,7 +183,7 @@
   <div class="topbar__rule" aria-hidden="true"><span></span></div>
 </header>
 
-<div class="mobilemenu" id="mobile-menu" aria-hidden="true">
+<div class="mobilemenu" id="mobile-menu" inert>
   <div class="mobilemenu__scrim" data-menu-close></div>
   <div class="mobilemenu__panel" role="dialog" aria-modal="true" aria-label="Chapters and pages">
     <div class="mobilemenu__top">
@@ -233,11 +233,11 @@
   </a>
 </aside>
 
-<div class="mob-bar" aria-hidden="true">
-  <span class="mob-bar__bar"><i></i></span>
-  <span class="mob-bar__label">०० · Prologue</span>
-  <span class="mob-bar__pct">0%</span>
-  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business.">Quote</a>
+<div class="mob-bar">
+  <span class="mob-bar__bar" aria-hidden="true"><i></i></span>
+  <span class="mob-bar__label" aria-hidden="true">०० · Prologue</span>
+  <span class="mob-bar__pct" aria-hidden="true">0%</span>
+  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business." data-hi="कोटेशन" data-mr="कोटेशन">Quote</a>
 </div>
 
 <main id="main">
@@ -504,9 +504,9 @@
             </div>
           </div>
           <template id="pkg1">
-            <p class="meta">Package 01 · From ₹3,000</p>
-            <h2 class="drawer__title" data-drawer-title>A starter business website</h2>
-            <p>For a shop, salon, tradesperson or clinic that people search for and find nothing yet.</p>
+            <p class="meta" data-hi="पैकेज 01 · ₹3,000 से" data-mr="पॅकेज 01 · ₹3,000 पासून">Package 01 · From ₹3,000</p>
+            <h2 class="drawer__title" data-drawer-title data-hi="शुरुआती बिज़नेस वेबसाइट" data-mr="सुरुवातीची व्यवसाय वेबसाइट">A starter business website</h2>
+            <p data-hi="उस दुकान, सैलून, कारीगर या क्लीनिक के लिए जिसे लोग खोजते हैं और कुछ नहीं मिलता।" data-mr="त्या दुकान, सलून, कारागीर किंवा क्लिनिकसाठी ज्याला लोक शोधतात आणि काहीच मिळत नाही.">For a shop, salon, tradesperson or clinic that people search for and find nothing yet.</p>
             <ul>
               <li data-hi="१–३ पेज: होम, सेवाएँ, संपर्क" data-mr="१–३ पाने: होम, सेवा, संपर्क">1–3 pages: home, services, contact</li>
               <li data-hi="आपकी सेवाएँ और कीमतें सूचीबद्ध" data-mr="तुमच्या सेवा आणि किंमती सूचीबद्ध">Your services and prices listed</li>
@@ -540,9 +540,9 @@
             </div>
           </div>
           <template id="pkg2">
-            <p class="meta">Package 02 · From ₹6,000</p>
-            <h2 class="drawer__title" data-drawer-title>A proper business website</h2>
-            <p>When you want the site to do the selling, not just exist.</p>
+            <p class="meta" data-hi="पैकेज 02 · ₹6,000 से" data-mr="पॅकेज 02 · ₹6,000 पासून">Package 02 · From ₹6,000</p>
+            <h2 class="drawer__title" data-drawer-title data-hi="पूरी बिज़नेस वेबसाइट" data-mr="संपूर्ण व्यवसाय वेबसाइट">A proper business website</h2>
+            <p data-hi="जब साइट सिर्फ़ हो नहीं, बल्कि बेचे भी।" data-mr="जेव्हा साइट फक्त असणे नाही, तर विकणे देखील.">When you want the site to do the selling, not just exist.</p>
             <ul>
               <li data-hi="शुरुआती पैकेज की सब सुविधाएँ" data-mr="सुरुवातीच्या पॅकेजच्या सर्व सुविधा">Everything in the starter package</li>
               <li data-hi="४–६ पेज: सेवाएँ, कीमतें, समय और नक्शे पर पता" data-mr="४–६ पाने: सेवा, किंमती, वेळ आणि नकाशावर पत्ता">4–6 pages with services, prices, hours and location on a map</li>
@@ -576,9 +576,9 @@
             </div>
           </div>
           <template id="pkg3">
-            <p class="meta">Package 03 · From ₹9,000</p>
-            <h2 class="drawer__title" data-drawer-title>Website with a database</h2>
-            <p>When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
+            <p class="meta" data-hi="पैकेज 03 · ₹9,000 से" data-mr="पॅकेज 03 · ₹9,000 पासून">Package 03 · From ₹9,000</p>
+            <h2 class="drawer__title" data-drawer-title data-hi="डेटाबेस वाली वेबसाइट" data-mr="डेटाबेस असलेली वेबसाइट">Website with a database</h2>
+            <p data-hi="जब पूछताछ, बुकिंग या आवेदन इनबॉक्स में खोने के बजाय दर्ज रहें।" data-mr="जेव्हा चौकशी, बुकिंग किंवा अर्ज इनबॉक्समध्ये हरवण्याऐवजी नोंद होतील.">When enquiries, bookings or applications need to be tracked instead of lost in your inbox.</p>
             <ul>
               <li data-hi="पहले दो पैकेज की सब सुविधाएँ" data-mr="पहिल्या दोन पॅकेजच्या सर्व सुविधा">Everything in the first two packages</li>
               <li data-hi="पूछताछ इनबॉक्स के साथ डेटाबेस में सुरक्षित" data-mr="चौकशी इनबॉक्ससह डेटाबेसमध्ये सुरक्षित">Enquiries saved to a database, not just an inbox</li>
@@ -613,9 +613,9 @@
             </div>
           </div>
           <template id="pkg4">
-            <p class="meta">Package 04 · From ₹25,000 (estimate)</p>
-            <h2 class="drawer__title" data-drawer-title>Selling and payments</h2>
-            <p>For anyone taking deposits or orders online, without a shop till. The price is a starting estimate, since the final number depends on what you need built.</p>
+            <p class="meta" data-hi="पैकेज 04 · ₹25,000 से (अनुमान)" data-mr="पॅकेज 04 · ₹25,000 पासून (अंदाज)">Package 04 · From ₹25,000 (estimate)</p>
+            <h2 class="drawer__title" data-drawer-title data-hi="बिक्री और भुगतान" data-mr="विक्री आणि पेमेंट">Selling and payments</h2>
+            <p data-hi="जो ऑनलाइन एडवांस या ऑर्डर लेते हैं, बिना दुकान के काउंटर के। कीमत शुरुआती अनुमान है, अंतिम संख्या ज़रूरत पर निर्भर है।" data-mr="जे ऑनलाइन ऍडव्हान्स किंवा ऑर्डर घेतात, दुकानाच्या काउंटरशिवाय. किंमत सुरुवातीचा अंदाज आहे, अंतिम संख्या गरजेवर अवलंबून आहे.">For anyone taking deposits or orders online, without a shop till. The price is a starting estimate, since the final number depends on what you need built.</p>
             <ul>
               <li data-hi="पहले तीन पैकेज की सब सुविधाएँ" data-mr="पहिल्या तीन पॅकेजच्या सर्व सुविधा">Everything in the first three packages</li>
               <li data-hi="Razorpay या PayU आपके नाम पर: UPI, कार्ड और नेटबैंकिंग" data-mr="Razorpay किंवा PayU तुमच्या नावावर: UPI, कार्ड आणि नेटबँकिंग">Razorpay or PayU set up in your name: UPI, cards and netbanking</li>
@@ -654,7 +654,7 @@
             <span class="chapter__mark-hi" lang="hi">सृजन</span>
             <span class="meta meta--dim">Builds</span>
           </p>
-          <h2 class="display display--sm" id="creations-title" data-reveal-lines><span data-hi="तीन साइटें" data-mr="तीन साइट्स">Three sites</span> <em data-hi="अभी खोलिए।" data-mr="आता उघडा.">you can open right now.</em></h2>
+          <h2 class="display display--sm" id="creations-title" data-reveal-lines><span data-hi="चार साइटें" data-mr="चार साइट्स">Four sites</span> <em data-hi="अभी खोलिए।" data-mr="आता उघडा.">you can open right now.</em></h2>
           <p class="lede" data-hi="अभी क्लाइंट के कोट्स नहीं हैं। मैं शुरुआत में हूँ और कुछ बनाकर नहीं बताऊँगा। जो है वह मेरे बनाए पूरे साइट हैं: कल्पित कारोबार, असली पेज, शब्द और फ़ॉर्म। फ़ोन पर खोलिए और मेरे काम को परखिए, संदेश भेजने से पहले।" data-mr="सध्या क्लायंटचे कोट्स नाहीत. मी सुरुवातीस आहे आणि बनवून दाखवणार नाही. जे आहे ते माझ्या बनवलेल्या पूर्ण साइट्स आहेत: काल्पनिक व्यवसाय, खरे पाने, शब्द आणि फॉर्म. फोनवर उघडा आणि माझे काम तपासा, संदेश पाठवण्यापूर्वी.">
             No client quotes yet. I'm early in this and I won't invent any. What I do have is complete sites I built myself, start to finish. The businesses in them are invented, but every page and form works. Each card below gives its real page count and file size. Open one on your phone and judge the build before you message me.
           </p>
@@ -673,20 +673,20 @@
             <p class="meta">०१ · Package 1</p>
             <h3>Neem Salon &amp; Spa</h3>
             <p data-hi="तीन पेज, पूरी कीमत सूची, समय, नक्शा और WhatsApp पर बुकिंग बटन।" data-mr="तीन पाने, पूर्ण किंमत सूची, वेळ, नकाशा आणि WhatsApp वर बुकिंग बटण.">Three pages, a full price list, opening hours, a map and a booking button that opens WhatsApp.</p>
-            <p class="build__facts meta">4 pages, one of them photo credits · 38 KB of HTML and CSS · no JavaScript</p>
+            <p class="build__facts meta" data-hi="4 पेज, एक फ़ोटो क्रेडिट · 38 KB HTML और CSS · कोई JavaScript नहीं" data-mr="4 पाने, एक फोटो क्रेडिट · 38 KB HTML आणि CSS · JavaScript नाही">4 pages, one of them photo credits · 38 KB of HTML and CSS · no JavaScript</p>
             <span class="link-arrow"><span data-hi="बिल्ड पढ़ें" data-mr="बिल्ड वाचा">Read the build</span><span aria-hidden="true">→</span></span>
           </div>
           <template id="proof1">
-            <p class="meta">Proof · Package 1</p>
+            <p class="meta" data-hi="प्रमाण · पैकेज 1" data-mr="पुरावा · पॅकेज 1">Proof · Package 1</p>
             <h2 class="drawer__title" data-drawer-title>Neem Salon &amp; Spa</h2>
-            <p>Three pages, a full price list, opening hours, a map and a booking button that opens WhatsApp.</p>
+            <p data-hi="तीन पेज, पूरी कीमत सूची, समय, नक्शा और WhatsApp पर बुकिंग बटन।" data-mr="तीन पाने, पूर्ण किंमत सूची, वेळ, नकाशा आणि WhatsApp वर बुकिंग बटण.">Three pages, a full price list, opening hours, a map and a booking button that opens WhatsApp.</p>
             <ul>
-              <li>4 pages, one of them photo credits</li>
-              <li>38 KB of HTML and CSS</li>
-              <li>No JavaScript</li>
+              <li data-hi="4 पेज, एक फ़ोटो क्रेडिट" data-mr="4 पाने, एक फोटो क्रेडिट">4 pages, one of them photo credits</li>
+              <li data-hi="38 KB HTML और CSS" data-mr="38 KB HTML आणि CSS">38 KB of HTML and CSS</li>
+              <li data-hi="कोई JavaScript नहीं" data-mr="JavaScript नाही">No JavaScript</li>
             </ul>
             <div class="drawer__actions">
-       <a class="btn" href="demos/salon/index.html" >Open the salon site →</a>
+       <a class="btn" href="demos/salon/index.html" data-hi="सैलून साइट खोलें →" data-mr="सलून साइट उघडा →">Open the salon site →</a>
             </div>
           </template>
         </article>
@@ -700,20 +700,47 @@
             <p class="meta">०२ · Package 2</p>
             <h3>Bright Minds Classes</h3>
             <p data-hi="पूछताछ DM में खोने के बजाय सूची में दर्ज, मुफ़्त ट्रायल फ़ॉर्म के साथ। नमूने में वे ब्राउज़र में रहती हैं; असली साइट में आपके नाम का डेटाबेस।" data-mr="चौकशी DM मध्ये हरवण्याऐवजी सूचीत नोंद, मोफत ट्रायल फॉर्मसह. नमुन्यात ते ब्राउझरमध्ये राहतात; खऱ्या साइटवर तुमच्या नावाचा डेटाबेस.">Enquiries saved as a list instead of lost in a DM, with a free-trial booking form. In the sample they're kept in the browser; a real build swaps that for a database in your name.</p>
-            <p class="build__facts meta">4 pages, one of them photo credits · 43 KB of HTML and CSS · the form works without a server</p>
+            <p class="build__facts meta" data-hi="4 पेज, एक फ़ोटो क्रेडिट · 43 KB HTML और CSS · फ़ॉर्म बिना सर्वर के काम करता है" data-mr="4 पाने, एक फोटो क्रेडिट · 43 KB HTML आणि CSS · फॉर्म सर्व्हरशिवाय काम करतो">4 pages, one of them photo credits · 43 KB of HTML and CSS · the form works without a server</p>
             <span class="link-arrow"><span data-hi="बिल्ड पढ़ें" data-mr="बिल्ड वाचा">Read the build</span><span aria-hidden="true">→</span></span>
           </div>
           <template id="proof2">
-            <p class="meta">Proof · Package 2</p>
+            <p class="meta" data-hi="प्रमाण · पैकेज 2" data-mr="पुरावा · पॅकेज 2">Proof · Package 2</p>
             <h2 class="drawer__title" data-drawer-title>Bright Minds Classes</h2>
-            <p>Enquiries saved as a list instead of lost in a DM, with a free-trial booking form. In the sample they're kept in the browser; a real build swaps that for a database in your name.</p>
+            <p data-hi="पूछताछ DM में खोने के बजाय सूची में दर्ज, मुफ़्त ट्रायल फ़ॉर्म के साथ। नमूने में वे ब्राउज़र में रहती हैं; असली साइट में आपके नाम का डेटाबेस।" data-mr="चौकशी DM मध्ये हरवण्याऐवजी सूचीत नोंद, मोफत ट्रायल फॉर्मसह. नमुन्यात ते ब्राउझरमध्ये राहतात; खऱ्या साइटवर तुमच्या नावाचा डेटाबेस.">Enquiries saved as a list instead of lost in a DM, with a free-trial booking form. In the sample they're kept in the browser; a real build swaps that for a database in your name.</p>
             <ul>
-              <li>4 pages, one of them photo credits</li>
-              <li>43 KB of HTML and CSS</li>
-              <li>The form works without a server</li>
+              <li data-hi="4 पेज, एक फ़ोटो क्रेडिट" data-mr="4 पाने, एक फोटो क्रेडिट">4 pages, one of them photo credits</li>
+              <li data-hi="43 KB HTML और CSS" data-mr="43 KB HTML आणि CSS">43 KB of HTML and CSS</li>
+              <li data-hi="फ़ॉर्म बिना सर्वर के काम करता है" data-mr="फॉर्म सर्व्हरशिवाय काम करतो">The form works without a server</li>
             </ul>
             <div class="drawer__actions">
-       <a class="btn" href="demos/coaching/index.html" >Open the tuition site →</a>
+       <a class="btn" href="demos/coaching/index.html" data-hi="ट्यूशन साइट खोलें →" data-mr="ट्युशन साइट उघडा →">Open the tuition site →</a>
+            </div>
+          </template>
+        </article>
+
+        <article class="build build--gym" data-drawer="proof-gym" data-cursor="explore">
+          <div class="build__shot">
+            <img src="demos/previews/template-gym.jpg?v=17" alt="The Iron Yard Fitness sample site" width="1000" height="625" loading="lazy">
+            <span class="build__badge meta" data-hi="पैकेज 3" data-mr="पॅकेज 3">Package 3</span>
+          </div>
+          <div class="build__body">
+            <p class="meta">०३ · Package 3</p>
+            <h3>Iron Yard Fitness</h3>
+            <p data-hi="मेंबरशिप प्लान, समय और ऑनलाइन जॉइनिंग चेकआउट के साथ जिम साइट। नमूने में चेकआउट एक डेमो स्क्रीन है; असली साइट में आपके नाम पर Razorpay।" data-mr="मेंबरशिप प्लान, वेळ आणि ऑनलाइन जॉइनिंग चेकआउटसह जिम साइट. नमुन्यात चेकआउट ही डेमो स्क्रीन आहे; खऱ्या साइटवर तुमच्या नावावर Razorpay.">A gym site with membership plans, hours and an online joining checkout. In the sample the checkout is a demo screen; a real build uses Razorpay in your name.</p>
+            <p class="build__facts meta" data-hi="4 पेज, एक फ़ोटो क्रेडिट · 48 KB HTML और CSS · चेकआउट डेमो स्क्रीन" data-mr="4 पाने, एक फोटो क्रेडिट · 48 KB HTML आणि CSS · चेकआउट डेमो स्क्रीन">4 pages, one of them photo credits · 48 KB of HTML and CSS · checkout is a demo screen</p>
+            <span class="link-arrow"><span data-hi="बिल्ड पढ़ें" data-mr="बिल्ड वाचा">Read the build</span><span aria-hidden="true">→</span></span>
+          </div>
+          <template id="proof-gym">
+            <p class="meta" data-hi="प्रमाण · पैकेज 3" data-mr="पुरावा · पॅकेज 3">Proof · Package 3</p>
+            <h2 class="drawer__title" data-drawer-title>Iron Yard Fitness</h2>
+            <p data-hi="मेंबरशिप प्लान, समय और ऑनलाइन जॉइनिंग चेकआउट के साथ जिम साइट। नमूने में चेकआउट एक डेमो स्क्रीन है; असली साइट में आपके नाम पर Razorpay।" data-mr="मेंबरशिप प्लान, वेळ आणि ऑनलाइन जॉइनिंग चेकआउटसह जिम साइट. नमुन्यात चेकआउट ही डेमो स्क्रीन आहे; खऱ्या साइटवर तुमच्या नावावर Razorpay.">A gym site with membership plans, hours and an online joining checkout. In the sample the checkout is a demo screen; a real build uses Razorpay in your name.</p>
+            <ul>
+              <li data-hi="4 पेज, एक फ़ोटो क्रेडिट" data-mr="4 पाने, एक फोटो क्रेडिट">4 pages, one of them photo credits</li>
+              <li data-hi="48 KB HTML और CSS" data-mr="48 KB HTML आणि CSS">48 KB of HTML and CSS</li>
+              <li data-hi="चेकआउट डेमो स्क्रीन है; असली साइट में Razorpay" data-mr="चेकआउट डेमो स्क्रीन आहे; खऱ्या साइटवर Razorpay">Checkout is a demo screen; a real build uses Razorpay</li>
+            </ul>
+            <div class="drawer__actions">
+       <a class="btn" href="demos/gym/index.html" data-hi="जिम साइट खोलें →" data-mr="जिम साइट उघडा →">Open the gym site →</a>
             </div>
           </template>
         </article>
@@ -724,23 +751,23 @@
             <span class="build__badge meta">Custom quote</span>
           </div>
           <div class="build__body">
-            <p class="meta">०३ · Custom quote</p>
+            <p class="meta">०४ · Custom quote</p>
             <h3>Sable &amp; Stone</h3>
             <p data-hi="स्टूडियो ब्रांड साइट जहाँ टाइप, स्क्रॉल और फ़ोटो बेचते हैं। दायरा और कीमत लिखित में तय।" data-mr="स्टुडिओ ब्रँड साइट जिथे टाइप, स्क्रोल आणि फोटो विकतात. दायरा आणि किंमत लिखितमध्ये ठरलेली.">A studio brand site where the look is the pitch: big photographs, a slow scroll, motion on top. Scope and price agreed in writing.</p>
-            <p class="build__facts meta">4 pages · 113 KB across eleven files · animation libraries from a CDN, still readable if they fail</p>
+            <p class="build__facts meta" data-hi="4 पेज · ग्यारह फ़ाइलों में 113 KB · CDN से एनिमेशन लाइब्रेरी, वे विफल हों तो भी पढ़ने योग्य" data-mr="4 पाने · अकरा फाइल्समध्ये 113 KB · CDN वरून अॅनिमेशन लायब्ररी, त्या अयशस्वी झाल्या तरी वाचनीय">4 pages · 113 KB across eleven files · animation libraries from a CDN, still readable if they fail</p>
             <span class="link-arrow"><span data-hi="बिल्ड पढ़ें" data-mr="बिल्ड वाचा">Read the build</span><span aria-hidden="true">→</span></span>
           </div>
           <template id="proof3">
-            <p class="meta">Proof · Custom quote</p>
+            <p class="meta" data-hi="प्रमाण · कस्टम कोटेशन" data-mr="पुरावा · कस्टम कोटेशन">Proof · Custom quote</p>
             <h2 class="drawer__title" data-drawer-title>Sable &amp; Stone</h2>
-            <p>A studio brand site where the look is the pitch: big photographs, a slow scroll, motion on top. Scope and price agreed in writing.</p>
+            <p data-hi="स्टूडियो ब्रांड साइट जहाँ लुक ही बिक्री है: बड़ी फ़ोटो, धीमा स्क्रॉल, ऊपर से मोशन। दायरा और कीमत लिखित में तय।" data-mr="स्टुडिओ ब्रँड साइट जिथे लूक हीच विक्री आहे: मोठे फोटो, हळू स्क्रोल, वर मोशन. दायरा आणि किंमत लिखितमध्ये ठरलेली.">A studio brand site where the look is the pitch: big photographs, a slow scroll, motion on top. Scope and price agreed in writing.</p>
             <ul>
-              <li>4 pages</li>
-              <li>113 KB across eleven files</li>
-              <li>Animation libraries from a CDN, still readable if they fail</li>
+              <li data-hi="4 पेज" data-mr="4 पाने">4 pages</li>
+              <li data-hi="ग्यारह फ़ाइलों में 113 KB" data-mr="अकरा फाइल्समध्ये 113 KB">113 KB across eleven files</li>
+              <li data-hi="CDN से एनिमेशन लाइब्रेरी, वे विफल हों तो भी पढ़ने योग्य" data-mr="CDN वरून अॅनिमेशन लायब्ररी, त्या अयशस्वी झाल्या तरी वाचनीय">Animation libraries from a CDN, still readable if they fail</li>
             </ul>
             <div class="drawer__actions">
-       <a class="btn" href="demos/atelier/index.html" >Open the studio site →</a>
+       <a class="btn" href="demos/atelier/index.html" data-hi="स्टूडियो साइट खोलें →" data-mr="स्टुडिओ साइट उघडा →">Open the studio site →</a>
             </div>
           </template>
         </article>
@@ -824,31 +851,31 @@
         <div class="faq__list">
           <details>
             <summary data-hi="वेबसाइट की असली कीमत कितनी है?" data-mr="वेबसाइटची खरी किंमत किती आहे?">How much does a website actually cost?</summary>
-            <p>Most small business sites come in between ₹3,000 and ₹25,000 depending on how many pages you need and whether you need a database, bookings or payments. The ₹3,000, ₹6,000 and ₹9,000 packages are fixed prices, agreed in writing before any work starts, so the number never moves unless you ask for something extra. Payments and other custom work start at an estimated ₹25,000, and the quote is finalised once I know the requirements.</p>
+            <p data-hi="ज़्यादातर छोटे कारोबारों की साइट ₹3,000 से ₹25,000 के बीच आती है, यह इस पर निर्भर है कि कितने पेज चाहिए और डेटाबेस, बुकिंग या भुगतान चाहिए या नहीं। ₹3,000, ₹6,000 और ₹9,000 के पैकेज तय कीमत हैं, काम शुरू होने से पहले लिखित में तय, इसलिए संख्या तभी बदलती है जब आप कुछ अतिरिक्त माँगें। भुगतान और अन्य कस्टम काम अनुमानित ₹25,000 से शुरू होता है, और ज़रूरत जानने के बाद कोटेशन पक्का होता है।" data-mr="बहुतेक लहान व्यवसायांच्या साइट्स ₹3,000 ते ₹25,000 च्या दरम्यान येतात, हे किती पाने हवीत आणि डेटाबेस, बुकिंग किंवा पेमेंट हवे आहे का यावर अवलंबून आहे. ₹3,000, ₹6,000 आणि ₹9,000 ची पॅकेजेस ठरलेल्या किंमती आहेत, काम सुरू होण्यापूर्वी लिखितमध्ये ठरलेल्या, म्हणून संख्या तेव्हाच बदलते जेव्हा तुम्ही काही अतिरिक्त मागता. पेमेंट आणि इतर कस्टम काम अंदाजे ₹25,000 पासून सुरू होते, आणि गरज कळल्यानंतर कोटेशन पक्के होते.">Most small business sites come in between ₹3,000 and ₹25,000 depending on how many pages you need and whether you need a database, bookings or payments. The ₹3,000, ₹6,000 and ₹9,000 packages are fixed prices, agreed in writing before any work starts, so the number never moves unless you ask for something extra. Payments and other custom work start at an estimated ₹25,000, and the quote is finalised once I know the requirements.</p>
           </details>
           <details>
             <summary data-hi="इसमें कितना समय लगता है?" data-mr="यात किती वेळ लागतो?">How long does it take?</summary>
-            <p>Usually one to three weeks. The main thing that slows a project down is waiting for your text and photos, so once I have those, most sites are live within two weeks.</p>
+            <p data-hi="आम तौर पर एक से तीन हफ़्ते। सबसे ज़्यादा देरी आपके टेक्स्ट और फ़ोटो के इंतज़ार में होती है, इसलिए वे मिलते ही ज़्यादातर साइट दो हफ़्ते में लाइव हो जाती हैं।" data-mr="साधारणतः एक ते तीन आठवडे. सर्वात जास्त उशीर तुमच्या मजकूर आणि फोटोंच्या प्रतीक्षेत होतो, म्हणून ते मिळताच बहुतेक साइट्स दोन आठवड्यांत लाइव्ह होतात.">Usually one to three weeks. The main thing that slows a project down is waiting for your text and photos, so once I have those, most sites are live within two weeks.</p>
           </details>
           <details>
             <summary data-hi="वेबसाइट मेरी होगी?" data-mr="वेबसाइट माझी होईल?">Do I own the website?</summary>
-            <p>Yes. The domain, the hosting account, the code and any payment account are all registered in your name. If you ever want to work with someone else, you take everything with you. No permission needed from me.</p>
+            <p data-hi="हाँ। डोमेन, होस्टिंग खाता, कोड और कोई भी भुगतान खाता, सब आपके नाम पर दर्ज होते हैं। कभी किसी और के साथ काम करना हो तो सब कुछ साथ ले जाइए। मेरी अनुमति नहीं चाहिए।" data-mr="होय. डोमेन, होस्टिंग खाते, कोड आणि कोणतेही पेमेंट खाते, सर्व तुमच्या नावावर नोंदलेले असते. कधी दुसऱ्यासोबत काम करायचे असल्यास सर्व काही सोबत घेऊन जा. माझी परवानगी लागत नाही.">Yes. The domain, the hosting account, the code and any payment account are all registered in your name. If you ever want to work with someone else, you take everything with you. No permission needed from me.</p>
           </details>
           <details>
             <summary data-hi="कार्ड से भुगतान ले सकते हैं?" data-mr="कार्डने पेमेंट घेता येते?">Can you take card payments?</summary>
-            <p>Yes. I set up Razorpay or PayU in your name, so customers can pay by UPI, card or netbanking: a deposit, a fixed price, or a small order. The gateway sends the receipt and confirmation email, and you can issue refunds from its own dashboard. It charges around 2% per transaction, which is their fee, not mine.</p>
+            <p data-hi="हाँ। मैं Razorpay या PayU आपके नाम पर सेट करता हूँ, ताकि ग्राहक UPI, कार्ड या नेटबैंकिंग से भुगतान करें: एडवांस, तय कीमत, या छोटा ऑर्डर। गेटवे रसीद और पुष्टि ईमेल भेजता है, और रिफ़ंड आप उसके डैशबोर्ड से कर सकते हैं। वह प्रति लेन-देन लगभग 2% लेता है, यह उनका शुल्क है, मेरा नहीं।" data-mr="होय. मी Razorpay किंवा PayU तुमच्या नावावर सेट करतो, जेणेकरून ग्राहक UPI, कार्ड किंवा नेटबँकिंगने पेमेंट करतील: ऍडव्हान्स, ठरलेली किंमत, किंवा छोटा ऑर्डर. गेटवे पावती आणि पुष्टी ईमेल पाठवते, आणि रिफंड तुम्ही त्याच्या डॅशबोर्डवरून करू शकता. ते प्रति व्यवहार साधारणतः 2% घेते, हे त्यांचे शुल्क आहे, माझे नाही.">Yes. I set up Razorpay or PayU in your name, so customers can pay by UPI, card or netbanking: a deposit, a fixed price, or a small order. The gateway sends the receipt and confirmation email, and you can issue refunds from its own dashboard. It charges around 2% per transaction, which is their fee, not mine.</p>
           </details>
           <details>
             <summary data-hi="मेरा स्टाफ़ साइट में लॉगिन कर सकता है?" data-mr="माझा स्टाफ साइटमध्ये लॉगिन करू शकतो?">Can my staff log in to the site?</summary>
-            <p>Yes, a staff login area can be added. It's quoted separately, because the work depends on what your staff need to see and do. We talk it through on the call.</p>
+            <p data-hi="हाँ, स्टाफ़ लॉगिन जोड़ा जा सकता है। इसकी कीमत अलग से तय होती है, क्योंकि काम इस पर निर्भर है कि स्टाफ़ को क्या देखना और करना है। कॉल पर बात करेंगे।" data-mr="होय, स्टाफ लॉगिन जोडता येते. याची किंमत वेगळी ठरते, कारण काम स्टाफला काय पाहायचे आणि करायचे आहे यावर अवलंबून आहे. कॉलवर बोलू.">Yes, a staff login area can be added. It's quoted separately, because the work depends on what your staff need to see and do. We talk it through on the call.</p>
           </details>
           <details>
             <summary data-hi="मेरी पुरानी साइट है, क्या आप नई बना सकते हैं?" data-mr="माझी जुनी साइट आहे, तुम्ही नवीन बनवू शकता?">I already have a website, but it's old. Can you redo it?</summary>
-            <p>Often, yes. It's usually cheaper than starting over, because we keep your existing text and photos. Send me the address and I'll tell you honestly whether it's worth rebuilding.</p>
+            <p data-hi="अक्सर हाँ। यह आमतौर पर नए सिरे से शुरू करने से सस्ता पड़ता है, क्योंकि आपका मौजूदा टेक्स्ट और फ़ोटो बने रहते हैं। पता भेजिए, मैं ईमानदारी से बताऊँगा कि नई बनाना सार्थक है या नहीं।" data-mr="बहुतेकदा होय. हे साधारणतः नव्याने सुरू करण्यापेक्षा स्वस्त पडते, कारण तुमचा विद्यमान मजकूर आणि फोटो राहतात. पत्ता पाठवा, मी प्रामाणिकपणे सांगेन की नवीन बनवणे योग्य आहे का.">Often, yes. It's usually cheaper than starting over, because we keep your existing text and photos. Send me the address and I'll tell you honestly whether it's worth rebuilding.</p>
           </details>
           <details>
             <summary data-hi="लाइव होने के बाद क्या?" data-mr="लाइव्ह झाल्यानंतर काय?">What happens after it goes live?</summary>
-            <p>Thirty days of fixes are included. After that you can update the text and photos yourself, and I'll show you how on the call. If you'd rather not touch it, the care plan is ₹399 a month: two changes, a backup before each one, and a monthly check that the site and the form are still working. Or manage it yourself. The site is yours either way.</p>
+            <p data-hi="तीस दिन की मरम्मत शामिल है। उसके बाद टेक्स्ट और फ़ोटो आप खुद बदल सकते हैं, कॉल पर दिखा दूँगा कैसे। खुद छेड़ना न चाहें तो केयर प्लान ₹399 महीना है: दो बदलाव, हर एक से पहले बैकअप, और महीने में एक जाँच कि साइट और फ़ॉर्म काम कर रहे हैं। या खुद संभालिए। साइट आपकी ही है।" data-mr="तीस दिवसांची दुरुस्ती समाविष्ट आहे. त्यानंतर मजकूर आणि फोटो तुम्ही स्वतः बदलू शकता, कॉलवर दाखवेन कसे. स्वतः छेडायचे नसल्यास केअर प्लान ₹399 महिना आहे: दोन बदल, प्रत्येकापूर्वी बॅकअप, आणि महिन्यात एक तपासणी की साइट आणि फॉर्म काम करत आहेत. किंवा स्वतः सांभाळा. साइट तुमचीच आहे.">Thirty days of fixes are included. After that you can update the text and photos yourself, and I'll show you how on the call. If you'd rather not touch it, the care plan is ₹399 a month: two changes, a backup before each one, and a monthly check that the site and the form are still working. Or manage it yourself. The site is yours either way.</p>
           </details>
         </div>
       </div>
@@ -909,7 +936,7 @@
   </div>
 </footer>
 
-<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+<div class="drawer" id="drawer" inert role="dialog" aria-modal="true" aria-labelledby="drawer-title">
   <div class="drawer__scrim" data-drawer-close></div>
   <div class="drawer__panel" role="document">
     <button class="drawer__close" type="button" data-drawer-close aria-label="Close details">✕</button>
@@ -923,7 +950,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" integrity="sha384-CHvG5TSBYWY4gs18D+se5IrGOZ6r8JlhAWob7LbkaUcfqD8PWzaYz2pqZdH7LsXQ" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous" defer></script>
-<script src="edition.js?v=22" defer></script>
+<script src="edition.js?v=23" defer></script>
 
 </body>
 </html>

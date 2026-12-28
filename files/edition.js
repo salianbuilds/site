@@ -259,7 +259,7 @@
     menuOpen = true;
     lastFocus = doc.activeElement;
     menu.classList.add('is-open');
-    menu.setAttribute('aria-hidden', 'false');
+    menu.removeAttribute('inert');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     root.classList.add('is-locked');
     doc.body.classList.add('is-locked');
@@ -271,7 +271,7 @@
     if (!menu || !menuOpen) return;
     menuOpen = false;
     menu.classList.remove('is-open');
-    menu.setAttribute('aria-hidden', 'true');
+    menu.setAttribute('inert', '');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     root.classList.remove('is-locked');
     if (!drawerOpen) doc.body.classList.remove('is-locked');
@@ -314,52 +314,10 @@
   if (motion) {
     var hero = $('.hero');
     if (hero) {
-      var firstVisit = true;
-      try {
-        firstVisit = !sessionStorage.getItem('sb-entered');
-        sessionStorage.setItem('sb-entered', '1');
-      } catch (e) { firstVisit = true; }
-
-      /* preloader overlay */
-      var preloader = null;
-      if (firstVisit) {
-        preloader = doc.createElement('div');
-        preloader.className = 'preloader';
-        preloader.innerHTML =
-          '<div class="preloader__grain"></div>' +
-          '<svg class="preloader__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418"/><path class="arch-inner" d="M996,418 L996,250 C996,196 960,150 904,141 C888,86 832,44 764,36 C738,8 694,8 668,30 C630,2 580,2 542,30 C516,8 472,8 446,36 C378,44 322,86 306,141 C250,150 214,196 214,250 L214,418"/></svg>' +
-          '<svg class="preloader__yantra" viewBox="0 0 600 600" aria-hidden="true"><use href="#mandala"/></svg>' +
-          '<p class="preloader__meta">सालियन बिल्ड्स · EDITION 01</p>' +
-          '<p class="preloader__counter"><span class="preloader__num">00</span><span class="preloader__pct">%</span></p>';
-        doc.body.appendChild(preloader);
-
-        /* draw arch strokes */
-        var archPaths = $$('.preloader__arch path');
-        archPaths.forEach(function (p, i) {
-          var len = 0;
-          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
-          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        });
-
-        /* counter 00 -> 100 */
-        var counterObj = { n: 0 };
-        gsap.to(counterObj, {
-          n: 100, duration: 0.85, ease: 'power2.inOut',
-          onUpdate: function () {
-            var v = Math.round(counterObj.n);
-            var el = $('.preloader__num', preloader);
-            if (el) el.textContent = (v < 10 ? '0' : '') + v;
-          }
-        });
-
-        /* draw arch */
-        archPaths.forEach(function (p, i) {
-          var len = 0;
-          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
-          gsap.to(p, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut', delay: 0.05 + i * 0.1 });
-        });
-      }
-
+      /* No preloader: hero content is visible immediately; the entrance
+         choreography below animates transform/opacity only and never
+         gates content on window load. Reduced motion skips it entirely
+         (this whole block only runs when motion is allowed). */
       /* hero scrubbed parallax (always) */
       gsap.to('.hero__sky', {
         yPercent: 25, scale: 1.08, ease: 'none',
@@ -442,40 +400,7 @@
         tl.add(ui, 0.62);
       }
 
-      if (firstVisit && preloader) {
-        gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
-        var startCurtain = function () {
-          var master = gsap.timeline();
-          master.to(preloader, {
-            yPercent: -100, duration: 0.85, ease: 'power4.inOut',
-            onComplete: function () { preloader.remove(); }
-          });
-          master.add(function () {
-            gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
-            runHeroReveal(0);
-          }, '+=0.05');
-        };
-        var curtainStarted = false;
-        var startCurtainOnce = function () {
-          if (curtainStarted) return;
-          curtainStarted = true;
-          gsap.delayedCall(0.9, startCurtain);
-        };
-        if (document.readyState === 'complete') {
-          startCurtainOnce();
-        } else {
-          window.addEventListener('load', startCurtainOnce, { once: true });
-          /* load may never settle on slow connections: never trap the reader */
-          setTimeout(startCurtainOnce, 4000);
-        }
-      } else {
-        /* subsequent visit: fast 0.35s veil */
-        var fastVeil = doc.createElement('div');
-        fastVeil.className = 'veil is-in';
-        doc.body.appendChild(fastVeil);
-        gsap.to(fastVeil, { opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: function () { fastVeil.remove(); } });
-        runHeroReveal(0.1);
-      }
+      runHeroReveal(0.1);
     }
   }
 
@@ -566,7 +491,7 @@
         scrollTrigger: {
           trigger: craft,
           start: 'top top',
-          end: '+=260%',
+          end: '+=180%', /* capped at <=2 viewport heights (adopted motion rule) */
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -848,7 +773,7 @@
     if (h) h.id = 'drawer-title';
     drawerBody.appendChild(frag);
     drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
+    drawer.removeAttribute('inert');
     techLock(true);
     drawerOpen = true;
     lastFocus = doc.activeElement;
@@ -860,7 +785,7 @@
   function closeDrawer() {
     if (!drawer || !drawerOpen) return;
     drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
     drawerOpen = false;
     techLock(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1249,10 +1174,24 @@
         var business = field('business');
         var message = field('message');
 
+        /* Status copy follows the page language. Translations added
+           2026-12-28, pending Chirag's review. */
+        var STATUS = {
+          en: { name: 'your name', email: 'a valid email', message: 'what you need',
+                add: function (list) { return 'Please add ' + list + '.'; },
+                opening: 'Opening WhatsApp with your enquiry filled in — just tap send there.' },
+          hi: { name: 'अपना नाम', email: 'सही ईमेल', message: 'आपको क्या चाहिए',
+                add: function (list) { return 'कृपया जोड़ें: ' + list + '।'; },
+                opening: 'आपकी पूछताछ के साथ WhatsApp खुल रहा है — वहाँ बस भेजें दबाएँ।' },
+          mr: { name: 'तुमचे नाव', email: 'बरोबर ईमेल', message: 'तुम्हाला काय हवे',
+                add: function (list) { return 'कृपया जोडा: ' + list + '.'; },
+                opening: 'तुमच्या चौकशीसह WhatsApp उघडत आहे — तिथे फक्त पाठवा दाबा.' }
+        };
+        var T = STATUS[lang] || STATUS.en;
         var problems = [];
-        if (!name) problems.push(['name', 'your name']);
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(['email', 'a valid email']);
-        if (!message) problems.push(['message', 'what you need']);
+        if (!name) problems.push(['name', T.name]);
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(['email', T.email]);
+        if (!message) problems.push(['message', T.message]);
         ['name', 'email', 'message'].forEach(function (n) {
           var el = form.querySelector('[name="' + n + '"]');
           if (el) el.removeAttribute('aria-invalid');
@@ -1262,7 +1201,7 @@
             var el = form.querySelector('[name="' + p[0] + '"]');
             if (el) el.setAttribute('aria-invalid', 'true');
           });
-          setStatus('Please add ' + problems.map(function (p) { return p[1]; }).join(', ') + '.', false);
+          setStatus(T.add(problems.map(function (p) { return p[1]; }).join(', ')), false);
           var first = form.querySelector('[name="' + problems[0][0] + '"]');
           if (first) first.focus();
           return;
@@ -1281,7 +1220,7 @@
         var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
         var opened = window.open(url, '_blank');
         if (opened) {
-          setStatus('Opening WhatsApp with your enquiry filled in — just tap send there.', true);
+          setStatus(T.opening, true);
         } else {
           window.location.href = url;
         }
