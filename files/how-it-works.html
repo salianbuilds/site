@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a09">
 <title>How it works and what it costs to run · Chirag</title>
@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://salianbuilds.github.io/site/files/og-card.jpg?v=18">
 <meta name="twitter:image:alt" content="Salian Builds · fixed-price websites for small businesses in Mumbai and Navi Mumbai, from ₹3,000, live in two weeks.">
 <link rel="stylesheet" href="fonts/f4.css">
-<link rel="stylesheet" href="edition.css?v=28">
+<link rel="stylesheet" href="edition.css?v=21">
 <link rel="stylesheet" href="pages.css?v=17">
 <script type="application/ld+json">
 {
@@ -145,7 +145,7 @@
   <div class="topbar__rule" aria-hidden="true"><span></span></div>
 </header>
 
-<div class="mobilemenu" id="mobile-menu" inert>
+<div class="mobilemenu" id="mobile-menu" aria-hidden="true">
   <div class="mobilemenu__scrim" data-menu-close></div>
   <div class="mobilemenu__panel" role="dialog" aria-modal="true" aria-label="Chapters and pages">
     <div class="mobilemenu__top">
@@ -180,11 +180,11 @@
   <a class="rail__item" href="#quote" data-rail="quote" data-short="05 · Quote"><span class="rail__no">05</span><span class="rail__words"><span class="rail__t">Quote</span><span class="rail__hi" lang="hi">कोट</span></span></a>
 </aside>
 
-<div class="mob-bar">
-  <span class="mob-bar__bar" aria-hidden="true"><i></i></span>
-  <span class="mob-bar__label" aria-hidden="true">०० · Prologue</span>
-  <span class="mob-bar__pct" aria-hidden="true">0%</span>
-  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business." data-hi="कोटेशन" data-mr="कोटेशन">Quote</a>
+<div class="mob-bar" aria-hidden="true">
+  <span class="mob-bar__bar"><i></i></span>
+  <span class="mob-bar__label">०० · Prologue</span>
+  <span class="mob-bar__pct">0%</span>
+  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business.">Quote</a>
 </div>
 
 
@@ -392,7 +392,7 @@
   </div>
 </footer>
 
-<div class="drawer" id="drawer" inert role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
   <div class="drawer__scrim" data-drawer-close></div>
   <div class="drawer__panel" role="document">
     <button class="drawer__close" type="button" data-drawer-close aria-label="Close details">✕</button>
@@ -403,8 +403,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" integrity="sha384-CHvG5TSBYWY4gs18D+se5IrGOZ6r8JlhAWob7LbkaUcfqD8PWzaYz2pqZdH7LsXQ" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous" defer></script>
-<script src="edition.js?v=27" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous" defer></script>
+<script src="edition.js?v=21" defer></script>
 
 </body>
 </html>

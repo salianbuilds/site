@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a09">
 <title>Sample websites · Salian Builds</title>
@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://salianbuilds.github.io/site/files/og-card.jpg?v=18">
 <meta name="twitter:image:alt" content="Salian Builds · fixed-price websites for small businesses in Mumbai and Navi Mumbai, from ₹3,000, live in two weeks.">
 <link rel="stylesheet" href="../fonts/f5.css">
-<link rel="stylesheet" href="../edition.css?v=28">
+<link rel="stylesheet" href="../edition.css?v=21">
 <link rel="stylesheet" href="../pages.css?v=17">
 <link rel="stylesheet" href="hub.css?v=17">
 </head>
@@ -102,7 +102,7 @@
   <div class="topbar__rule" aria-hidden="true"><span></span></div>
 </header>
 
-<div class="mobilemenu" id="mobile-menu" inert>
+<div class="mobilemenu" id="mobile-menu" aria-hidden="true">
   <div class="mobilemenu__scrim" data-menu-close></div>
   <div class="mobilemenu__panel" role="dialog" aria-modal="true" aria-label="Chapters and pages">
     <div class="mobilemenu__top">
@@ -137,11 +137,11 @@
   <a class="rail__item" href="#quote" data-rail="quote" data-short="05 · Connect"><span class="rail__no">05</span><span class="rail__words"><span class="rail__t">Connect</span><span class="rail__hi" lang="hi">संपर्क</span></span></a>
 </aside>
 
-<div class="mob-bar">
-  <span class="mob-bar__bar" aria-hidden="true"><i></i></span>
-  <span class="mob-bar__label" aria-hidden="true">०० · Prologue</span>
-  <span class="mob-bar__pct" aria-hidden="true">0%</span>
-  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business." data-hi="कोटेशन" data-mr="कोटेशन">Quote</a>
+<div class="mob-bar" aria-hidden="true">
+  <span class="mob-bar__bar"><i></i></span>
+  <span class="mob-bar__label">०० · Prologue</span>
+  <span class="mob-bar__pct">0%</span>
+  <a href="https://wa.me/919004910077?text=Hi%20Chirag%2C%20I%20want%20a%20website%20for%20my%20business.">Quote</a>
 </div>
 
 <main id="top">
@@ -300,17 +300,6 @@
   </section>
 
   <p class="proof-note hub-note wrap" data-hi="ये चारों कारोबार काल्पनिक हैं। पेज, शब्द और फ़ॉर्म असली काम हैं; फ़ोटो मुफ़्त-लाइसेंस स्टॉक हैं, हर नमूने के अपने क्रेडिट पेज पर दर्ज।">These four businesses are invented. The pages, the words and the forms are real work; the photos are free-licence stock, credited on each sample's own credits page.</p>
-  
-  <section class="hub-sample" id="tools">
-    <div class="wrap">
-      <p class="meta">Proof tools · प्रमाण</p>
-      <h2 data-hi="डेटाबेस और चेकआउट, डेमो में।" data-mr="डेटाबेस आणि चेकआउट, डेमोमध्ये.">The database and the checkout, as demos.</h2>
-      <p data-hi="पूछताछ इनबॉक्स पैकेज 3 का डेटाबेस दिखाता है; जिम नमूने का चेकआउट सैंडबॉक्स है, असली पैसा नहीं लगता।" data-mr="चौकशी इनबॉक्स पॅकेज 3 चा डेटाबेस दाखवतो; जिम नमुन्याचा चेकआउट सँडबॉक्स आहे, खरे पैसे लागत नाहीत.">The enquiry inbox shows the Package 3 database in use; the gym sample's checkout is a sandbox and takes no money.</p>
-      <p><a class="btn" href="inbox/index.html" data-hi="पूछताछ इनबॉक्स डेमो →" data-mr="चौकशी इनबॉक्स डेमो →">Enquiry inbox demo →</a>
-      <a class="btn btn--ghost" href="gym/plans.html" data-hi="सैंडबॉक्स चेकआउट →" data-mr="सँडबॉक्स चेकआउट →">Sandbox checkout →</a></p>
-    </div>
-  </section>
-
   <div class="wrap hub-end" id="quote">
     <div class="contact">
       <h2 data-hi="इनमें से आपके सबसे करीब कौन है?">Which one is closest to yours?</h2>
@@ -349,8 +338,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" integrity="sha384-CHvG5TSBYWY4gs18D+se5IrGOZ6r8JlhAWob7LbkaUcfqD8PWzaYz2pqZdH7LsXQ" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous" defer></script>
-<script src="../edition.js?v=27" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous" defer></script>
+<script src="../edition.js?v=21" defer></script>
 
 </body>
 </html>
