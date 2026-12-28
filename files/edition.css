@@ -1174,3 +1174,21 @@ html[data-lang="hi"] .drawer__body p,html[data-lang="hi"] .drawer__body li,html[
 @media (prefers-reduced-motion:reduce){
   .qb__chip{transition:none}
 }
+
+/* ─────────────────────────────────────────────── proof kit (Phase 3) */
+.proof-kit .lede{margin-top:16px}
+.proof__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-top:clamp(28px,5vh,48px)}
+.proof__block{border-top:var(--line);padding-top:20px;min-width:0}
+.proof__block h3,.proof__try h3{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15;margin-bottom:12px}
+.proof__block p{color:var(--muted);font-size:15.5px}
+.proof__block p+p{margin-top:14px}
+.proof__list li,.proof__log li{padding-block:8px;border-bottom:1px solid rgba(212,175,55,.14);font-size:15px}
+.proof__log .meta{display:block;color:var(--gold);margin-bottom:2px}
+.proof__sizes{margin-top:14px}
+.proof__sizes li{display:flex;justify-content:space-between;gap:18px;padding-block:8px;border-bottom:1px solid rgba(212,175,55,.14);font-size:15px}
+.proof__sizes b{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.proof__try{border-top:var(--line);margin-top:clamp(28px,5vh,48px);padding-top:22px}
+.proof__try p{color:var(--muted);font-size:15.5px;max-width:62ch}
+.proof__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.proof__actions .btn{min-height:44px}
+@media (max-width:820px){.proof__grid{grid-template-columns:1fr}}
