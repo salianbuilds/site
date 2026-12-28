@@ -14,6 +14,7 @@
   var clamp = function (min, val, max) { return Math.min(max, Math.max(min, val)); };
 
   /* ─── Quote form config ─── */
+  var WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
   var WHATSAPP_NUMBER = '919004910077';
   var WHATSAPP_QUOTE_TEXT = 'Hi Chirag, I\'d like to get a quote for a website for my business.';
 
@@ -32,6 +33,8 @@
     'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js': 'sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm',
     'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
     'https://unpkg.com/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
+    'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu',
+    'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu'
   };
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -49,6 +52,12 @@
     return loadScript(cdn).catch(function () { return loadScript(fallback); })
       .catch(function () { return false; });
   }
+  function renderLucide() {
+    if (window.lucide && window.lucide.createIcons) {
+      try { window.lucide.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
+    }
+  }
+
   ensure('gsap',
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
     'https://unpkg.com/gsap@3.12.5/dist/gsap.min.js'
@@ -56,11 +65,14 @@
     return Promise.all([
       ensure('ScrollTrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', 'https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js'),
       ensure('Lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js', 'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js'),
-      ensure('SplitType', 'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js', 'https://unpkg.com/split-type@0.3.4/umd/index.min.js')
+      ensure('Flip', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js', 'https://unpkg.com/gsap@3.12.5/dist/Flip.min.js'),
+      ensure('SplitType', 'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js', 'https://unpkg.com/split-type@0.3.4/umd/index.min.js'),
+      ensure('lucide', 'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js', 'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js')
     ]);
   }).then(boot, boot);
 
   function boot() {
+    renderLucide();
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
@@ -189,21 +201,7 @@
     doc.dispatchEvent(new CustomEvent('sb:langchange', { detail: { lang: next } }));
   }
 
-  /* Flip is only needed for the language-switch card animation, so it
-     lazy-loads on first intent to switch instead of blocking boot. If it
-     has not arrived by the click, applyLang simply skips the Flip tween
-     (the same fallback as a CDN failure today). */
-  var flipRequested = false;
-  function preloadFlip() {
-    if (flipRequested || window.Flip || !motion) return;
-    flipRequested = true;
-    ensure('Flip', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js', 'https://unpkg.com/gsap@3.12.5/dist/Flip.min.js')
-      .then(function () { if (window.Flip && gsap) gsap.registerPlugin(window.Flip); });
-  }
   $$('[data-lang-btn]').forEach(function (btn) {
-    btn.addEventListener('pointerenter', preloadFlip);
-    btn.addEventListener('focus', preloadFlip);
-    btn.addEventListener('touchstart', preloadFlip, { passive: true });
     btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang-btn')); });
   });
 
@@ -262,7 +260,7 @@
     menuOpen = true;
     lastFocus = doc.activeElement;
     menu.classList.add('is-open');
-    menu.removeAttribute('inert');
+    menu.setAttribute('aria-hidden', 'false');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     root.classList.add('is-locked');
     doc.body.classList.add('is-locked');
@@ -274,7 +272,7 @@
     if (!menu || !menuOpen) return;
     menuOpen = false;
     menu.classList.remove('is-open');
-    menu.setAttribute('inert', '');
+    menu.setAttribute('aria-hidden', 'true');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     root.classList.remove('is-locked');
     if (!drawerOpen) doc.body.classList.remove('is-locked');
@@ -317,10 +315,52 @@
   if (motion) {
     var hero = $('.hero');
     if (hero) {
-      /* No preloader: hero content is visible immediately; the entrance
-         choreography below animates transform/opacity only and never
-         gates content on window load. Reduced motion skips it entirely
-         (this whole block only runs when motion is allowed). */
+      var firstVisit = true;
+      try {
+        firstVisit = !sessionStorage.getItem('sb-entered');
+        sessionStorage.setItem('sb-entered', '1');
+      } catch (e) { firstVisit = true; }
+
+      /* preloader overlay */
+      var preloader = null;
+      if (firstVisit) {
+        preloader = doc.createElement('div');
+        preloader.className = 'preloader';
+        preloader.innerHTML =
+          '<div class="preloader__grain"></div>' +
+          '<svg class="preloader__arch" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path d="M4,418 L4,250 C4,196 40,150 96,141 C112,86 168,44 236,36 C262,8 306,8 332,30 C370,2 420,2 458,30 C484,8 528,8 554,36 C622,44 678,86 694,141 C750,150 786,196 786,250 L786,418"/><path class="arch-inner" d="M996,418 L996,250 C996,196 960,150 904,141 C888,86 832,44 764,36 C738,8 694,8 668,30 C630,2 580,2 542,30 C516,8 472,8 446,36 C378,44 322,86 306,141 C250,150 214,196 214,250 L214,418"/></svg>' +
+          '<svg class="preloader__yantra" viewBox="0 0 600 600" aria-hidden="true"><use href="#mandala"/></svg>' +
+          '<p class="preloader__meta">सालियन बिल्ड्स · EDITION 01</p>' +
+          '<p class="preloader__counter"><span class="preloader__num">00</span><span class="preloader__pct">%</span></p>';
+        doc.body.appendChild(preloader);
+
+        /* draw arch strokes */
+        var archPaths = $$('.preloader__arch path');
+        archPaths.forEach(function (p, i) {
+          var len = 0;
+          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        });
+
+        /* counter 00 -> 100 */
+        var counterObj = { n: 0 };
+        gsap.to(counterObj, {
+          n: 100, duration: 0.85, ease: 'power2.inOut',
+          onUpdate: function () {
+            var v = Math.round(counterObj.n);
+            var el = $('.preloader__num', preloader);
+            if (el) el.textContent = (v < 10 ? '0' : '') + v;
+          }
+        });
+
+        /* draw arch */
+        archPaths.forEach(function (p, i) {
+          var len = 0;
+          try { len = p.getTotalLength(); } catch (e) { len = 2200; }
+          gsap.to(p, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut', delay: 0.05 + i * 0.1 });
+        });
+      }
+
       /* hero scrubbed parallax (always) */
       gsap.to('.hero__sky', {
         yPercent: 25, scale: 1.08, ease: 'none',
@@ -403,7 +443,40 @@
         tl.add(ui, 0.62);
       }
 
-      runHeroReveal(0.1);
+      if (firstVisit && preloader) {
+        gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 0 });
+        var startCurtain = function () {
+          var master = gsap.timeline();
+          master.to(preloader, {
+            yPercent: -100, duration: 0.85, ease: 'power4.inOut',
+            onComplete: function () { preloader.remove(); }
+          });
+          master.add(function () {
+            gsap.set('.hero__inner, .hero__frame, .hero__arch, .hero__lotus, .topbar, .rail', { opacity: 1 });
+            runHeroReveal(0);
+          }, '+=0.05');
+        };
+        var curtainStarted = false;
+        var startCurtainOnce = function () {
+          if (curtainStarted) return;
+          curtainStarted = true;
+          gsap.delayedCall(0.9, startCurtain);
+        };
+        if (document.readyState === 'complete') {
+          startCurtainOnce();
+        } else {
+          window.addEventListener('load', startCurtainOnce, { once: true });
+          /* load may never settle on slow connections: never trap the reader */
+          setTimeout(startCurtainOnce, 4000);
+        }
+      } else {
+        /* subsequent visit: fast 0.35s veil */
+        var fastVeil = doc.createElement('div');
+        fastVeil.className = 'veil is-in';
+        doc.body.appendChild(fastVeil);
+        gsap.to(fastVeil, { opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: function () { fastVeil.remove(); } });
+        runHeroReveal(0.1);
+      }
     }
   }
 
@@ -494,7 +567,7 @@
         scrollTrigger: {
           trigger: craft,
           start: 'top top',
-          end: '+=180%', /* capped at <=2 viewport heights (adopted motion rule) */
+          end: '+=260%',
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -776,7 +849,7 @@
     if (h) h.id = 'drawer-title';
     drawerBody.appendChild(frag);
     drawer.classList.add('is-open');
-    drawer.removeAttribute('inert');
+    drawer.setAttribute('aria-hidden', 'false');
     techLock(true);
     drawerOpen = true;
     lastFocus = doc.activeElement;
@@ -788,7 +861,7 @@
   function closeDrawer() {
     if (!drawer || !drawerOpen) return;
     drawer.classList.remove('is-open');
-    drawer.setAttribute('inert', '');
+    drawer.setAttribute('aria-hidden', 'true');
     drawerOpen = false;
     techLock(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1018,13 +1091,16 @@
       var banner = doc.createElement('a');
       banner.className = 'next-chapter';
       banner.href = nc.href;
-      banner.innerHTML = '<div class="wrap"><div><p class="meta">' + nc.meta + '</p><p class="nc-title">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class="nc-go">Open the chapter<svg class="nc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>';
+      banner.innerHTML = '<div class="wrap"><div><p class="meta">' + nc.meta + '</p><p class="nc-title">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class="nc-go">Open the chapter<i data-lucide="arrow-right" aria-hidden="true"></i></span></div>';
       var footer = doc.querySelector('footer.footer');
       if (footer && footer.parentNode) footer.parentNode.insertBefore(banner, footer);
       renderIcons();
     }
 
     function renderIcons() {
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
+      }
     }
     renderIcons();
   })();
@@ -1047,8 +1123,16 @@
   (function () {
     if (!motion) return;
 
+    function renderIcons(lib) {
+      if (lib && lib.createIcons) {
+        try { lib.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
+      }
+    }
+
     Promise.resolve().then(function () {
-      var Split = window.SplitType;
+      var FlipLib = window.Flip, Split = window.SplitType, Lucide = window.lucide;
+      if (FlipLib) gsap.registerPlugin(FlipLib);
+      renderIcons(Lucide);
 
       /* English headings only: Devanagari stays whole-word / whole-line. */
       var splitPairs = [];
@@ -1073,7 +1157,7 @@
       doc.addEventListener('sb:langchange', function () {
         splitPairs.forEach(function (pair) { try { pair.inst.revert(); } catch (e) {} });
         splitPairs.length = 0;
-        setTimeout(function () { buildSplits(); if (ST) ST.refresh(); }, 0);
+        setTimeout(function () { buildSplits(); renderIcons(Lucide); if (ST) ST.refresh(); }, 0);
       });
 
       /* Floating petals: crisp vector geometry, never a raster mask. */
@@ -1138,350 +1222,57 @@
     if (ST) ST.refresh();
   });
 
-    /* ───────────────────────────────────── quote builder (Phase 2)
-     Rule-based tier recommendation, no invented add-on prices.
-     Defaults pending Chirag's confirmation (see PR): tier-only logic,
-     typical ~2 week timeline as already claimed on the page, domain
-     and hosting at actuals. WhatsApp message stays in English so
-     Chirag receives a consistent summary; UI copy is trilingual.
-     Translations added 2026-12-28, pending Chirag's review.
-     Logic table:
-       starter features only, 1-3 pages ............ Package 1 ₹3,000
-       enquiry form, booking, bilingual, 4-6 pages . Package 2 ₹6,000
-       database/inbox, payments, or 7+ pages ....... Package 3 ₹9,000
-       payments + (booking|inbox|7+ pages), or
-       7+ pages with 2+ advanced features .......... Package 4 ₹25,000
-     Advanced = inbox, payments, booking. Anything beyond the
-     recommended tier is listed as scoped in the fixed quote. */
-  var QB_TIERS = [
-    { id: 1, price: 3000 }, { id: 2, price: 6000 },
-    { id: 3, price: 9000 }, { id: 4, price: 25000 }
-  ];
-  function qbRecommend(pages, features) {
-    var f = {};
-    features.forEach(function (x) { f[x] = true; });
-    var advanced = ['inbox', 'payments', 'booking'].filter(function (x) { return f[x]; }).length;
-    var why = [];
-    var tier = 1;
-    if (f.whatsapp) { tier = Math.max(tier, 2); why.push('whatsapp'); }
-    if (f.booking) { tier = Math.max(tier, 2); why.push('booking'); }
-    if (f.bilingual) { tier = Math.max(tier, 2); why.push('bilingual'); }
-    if (pages === '4-6') { tier = Math.max(tier, 2); why.push('pages46'); }
-    if (f.inbox) { tier = Math.max(tier, 3); why.push('inbox'); }
-    if (f.payments) { tier = Math.max(tier, 3); why.push('payments'); }
-    if (pages === '7+') { tier = Math.max(tier, 3); why.push('pages7'); }
-    if ((f.payments && (f.booking || f.inbox || pages === '7+')) ||
-        (pages === '7+' && advanced >= 2)) {
-      tier = 4; why.push('premium');
-    }
-    if (!why.length) why.push('starter');
-    return { tier: tier, why: why };
-  }
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { qbRecommend: qbRecommend, QB_TIERS: QB_TIERS };
-  }
-
-  var QB_COPY = {
-    en: {
-      recommended: 'Recommended package', included: 'Included', scoped: 'Scoped in the fixed quote',
-      pkg: ['Package 1 · Starter', 'Package 2 · Enquiry site', 'Package 3 · Database site', 'Package 4 · Premium / custom'],
-      whyLabel: 'Why this package: ',
-      why: { starter: 'a starter site covers 1–3 pages', whatsapp: 'an enquiry form to WhatsApp', booking: 'booking', bilingual: 'a Hindi/Marathi version', pages46: '4–6 pages', inbox: 'an enquiry database/inbox', payments: 'online payments', pages7: '7+ pages', premium: 'payments combined with booking, inbox or a larger site is premium/custom scope' },
-      inc: [
-        ['1–3 page website, mobile-first', 'Hours, address and WhatsApp button', 'Gallery / menu / price list section', 'Fixed price agreed in writing'],
-        ['Everything in Package 1, up to 6 pages', 'Enquiry form to WhatsApp', 'Booking or bilingual version as selected', 'Fixed price agreed in writing'],
-        ['Everything in Package 2', 'Enquiry database/inbox or online payments as selected', 'Larger site structure (7+ pages if selected)', 'Fixed price agreed in writing'],
-        ['Premium/custom scope, agreed in writing', 'Payments with booking, inbox or larger structure', 'Animation-led design where it earns its place', 'Fixed price agreed in writing']
-      ],
-      domain: 'Domain and hosting at actuals, in your name',
-      google: 'Google profile help — scoped in the fixed quote',
-      timeline: 'Typically live in about two weeks once your content is ready.',
-      fixed: 'Estimate only — your fixed quote is confirmed on WhatsApp before any payment.',
-      copied: 'Summary copied. Paste it anywhere, or send it on WhatsApp.',
-      copyFail: 'Copy did not work here — the WhatsApp button carries the same summary.',
-      biz: { salon: 'Salon', coaching: 'Coaching', gym: 'Gym', clinic: 'Clinic', shop: 'Shop', other: 'Other business' },
-      feat: { whatsapp: 'Enquiry form to WhatsApp', inbox: 'Enquiry database / inbox', payments: 'Online payments', booking: 'Booking', gallery: 'Gallery / menu / price list', bilingual: 'Hindi / Marathi version', google: 'Google profile help' }
-    },
-    hi: {
-      recommended: 'सुझाया गया पैकेज', included: 'शामिल है', scoped: 'तय कोटेशन में तय होगा',
-      pkg: ['पैकेज 1 · स्टार्टर', 'पैकेज 2 · पूछताछ साइट', 'पैकेज 3 · डेटाबेस साइट', 'पैकेज 4 · प्रीमियम / कस्टम'],
-      whyLabel: 'यह पैकेज क्यों: ',
-      why: { starter: '1–3 पेज के लिए स्टार्टर साइट काफी है', whatsapp: 'WhatsApp पर पूछताछ फ़ॉर्म', booking: 'बुकिंग', bilingual: 'हिंदी/मराठी संस्करण', pages46: '4–6 पेज', inbox: 'पूछताछ डेटाबेस/इनबॉक्स', payments: 'ऑनलाइन भुगतान', pages7: '7+ पेज', premium: 'भुगतान के साथ बुकिंग, इनबॉक्स या बड़ी साइट प्रीमियम/कस्टम दायरा है' },
-      inc: [
-        ['1–3 पेज वेबसाइट, मोबाइल-फ़र्स्ट', 'समय, पता और WhatsApp बटन', 'गैलरी / मेनू / कीमत सूची', 'कीमत लिखित में तय'],
-        ['पैकेज 1 का सब कुछ, 6 पेज तक', 'WhatsApp पर पूछताछ फ़ॉर्म', 'चुनी हुई बुकिंग या द्विभाषी संस्करण', 'कीमत लिखित में तय'],
-        ['पैकेज 2 का सब कुछ', 'चुना हुआ डेटाबेस/इनबॉक्स या ऑनलाइन भुगतान', 'बड़ी साइट संरचना (चुने हों तो 7+ पेज)', 'कीमत लिखित में तय'],
-        ['प्रीमियम/कस्टम दायरा, लिखित में तय', 'बुकिंग, इनबॉक्स या बड़ी संरचना के साथ भुगतान', 'जहाँ ज़रूरी हो वहाँ एनिमेशन-आधारित डिज़ाइन', 'कीमत लिखित में तय']
-      ],
-      domain: 'डोमेन और होस्टिंग वास्तविक खर्च पर, आपके नाम पर',
-      google: 'Google प्रोफ़ाइल मदद — तय कोटेशन में तय होगी',
-      timeline: 'कंटेंट तैयार होने पर आमतौर पर लगभग दो हफ़्ते में लाइव।',
-      fixed: 'यह सिर्फ़ अनुमान है — कोई भुगतान से पहले तय कोटेशन WhatsApp पर पक्का होगा।',
-      copied: 'सारांश कॉपी हो गया। कहीं भी चिपकाएं, या WhatsApp पर भेजें।',
-      copyFail: 'यहाँ कॉपी नहीं हुआ — WhatsApp बटन में वही सारांश है।',
-      biz: { salon: 'सैलून', coaching: 'कोचिंग', gym: 'जिम', clinic: 'क्लीनिक', shop: 'दुकान', other: 'अन्य कारोबार' },
-      feat: { whatsapp: 'WhatsApp पूछताछ फ़ॉर्म', inbox: 'पूछताछ डेटाबेस / इनबॉक्स', payments: 'ऑनलाइन भुगतान', booking: 'बुकिंग', gallery: 'गैलरी / मेनू / कीमत सूची', bilingual: 'हिंदी / मराठी संस्करण', google: 'Google प्रोफ़ाइल मदद' }
-    },
-    mr: {
-      recommended: 'शिफारस केलेले पॅकेज', included: 'समाविष्ट आहे', scoped: 'ठरलेल्या कोटेशनमध्ये ठरेल',
-      pkg: ['पॅकेज 1 · स्टार्टर', 'पॅकेज 2 · चौकशी साइट', 'पॅकेज 3 · डेटाबेस साइट', 'पॅकेज 4 · प्रीमियम / कस्टम'],
-      whyLabel: 'हे पॅकेज का: ',
-      why: { starter: '1–3 पानांसाठी स्टार्टर साइट पुरेशी आहे', whatsapp: 'WhatsApp वर चौकशी फॉर्म', booking: 'बुकिंग', bilingual: 'हिंदी/मराठी आवृत्ती', pages46: '4–6 पाने', inbox: 'चौकशी डेटाबेस/इनबॉक्स', payments: 'ऑनलाइन पेमेंट', pages7: '7+ पाने', premium: 'पेमेंटसह बुकिंग, इनबॉक्स किंवा मोठी साइट हा प्रीमियम/कस्टम व्याप आहे' },
-      inc: [
-        ['1–3 पानांची वेबसाइट, मोबाइल-फर्स्ट', 'वेळ, पत्ता आणि WhatsApp बटण', 'गॅलरी / मेनू / किंमत यादी', 'किंमत लिखितमध्ये ठरलेली'],
-        ['पॅकेज 1 मधील सर्व, 6 पानांपर्यंत', 'WhatsApp वर चौकशी फॉर्म', 'निवडलेली बुकिंग किंवा द्विभाषिक आवृत्ती', 'किंमत लिखितमध्ये ठरलेली'],
-        ['पॅकेज 2 मधील सर्व', 'निवडलेला डेटाबेस/इनबॉक्स किंवा ऑनलाइन पेमेंट', 'मोठी साइट रचना (निवडल्यास 7+ पाने)', 'किंमत लिखितमध्ये ठरलेली'],
-        ['प्रीमियम/कस्टम व्याप, लिखितमध्ये ठरलेला', 'बुकिंग, इनबॉक्स किंवा मोठ्या रचनेसह पेमेंट', 'जिथे गरज तिथे अॅनिमेशन-आधारित डिझाइन', 'किंमत लिखितमध्ये ठरलेली']
-      ],
-      domain: 'डोमेन आणि होस्टिंग प्रत्यक्ष खर्चावर, तुमच्या नावावर',
-      google: 'Google प्रोफाइल मदत — ठरलेल्या कोटेशनमध्ये ठरेल',
-      timeline: 'कंटेंट तयार झाल्यावर साधारणतः दोन आठवड्यांत लाइव.',
-      fixed: 'हा फक्त अंदाज आहे — कोणतेही पेमेंटपूर्वी ठरलेले कोटेशन WhatsApp वर निश्चित होईल.',
-      copied: 'सारांश कॉपी झाला. कुठेही चिकटवा, किंवा WhatsApp वर पाठवा.',
-      copyFail: 'इथे कॉपी झाले नाही — WhatsApp बटणात तोच सारांश आहे.',
-      biz: { salon: 'सलून', coaching: 'कोचिंग', gym: 'जिम', clinic: 'क्लिनिक', shop: 'दुकान', other: 'इतर व्यवसाय' },
-      feat: { whatsapp: 'WhatsApp चौकशी फॉर्म', inbox: 'चौकशी डेटाबेस / इनबॉक्स', payments: 'ऑनलाइन पेमेंट', booking: 'बुकिंग', gallery: 'गॅलरी / मेनू / किंमत यादी', bilingual: 'हिंदी / मराठी आवृत्ती', google: 'Google प्रोफाइल मदत' }
-    }
-  };
-
-  function initQuoteBuilder() {
-    var rootEl = $('[data-qb]');
-    var ba = $('[data-ba]');
-    if (ba) {
-      var range = $('[data-ba-range]', ba), after = $('[data-ba-after]', ba), line = $('[data-ba-line]', ba);
-      if (range && after) {
-        var setBa = function () {
-          var v = Number(range.value);
-          after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-          if (line) line.style.left = v + '%';
-        };
-        range.addEventListener('input', setBa); setBa();
-      }
-    }
-    if (!rootEl) return;
-    var state = { business: 'salon', pages: '1-3', features: [] };
-    var currentPrice = 3000;
-    var anime = null, animeTried = false;
-
-    /* Restore from #quote?b=salon&p=1-3&f=whatsapp,gallery */
-    var fromHash = false;
-    try {
-      var m = window.location.hash.match(/^#quote\?(.+)$/);
-      if (m) {
-        var q = new URLSearchParams(m[1]);
-        if (QB_COPY.en.biz[q.get('b')]) state.business = q.get('b');
-        if (['1-3', '4-6', '7+'].indexOf(q.get('p')) > -1) state.pages = q.get('p');
-        state.features = (q.get('f') || '').split(',').filter(function (x) { return QB_COPY.en.feat[x]; });
-        fromHash = true;
-      }
-    } catch (e) {}
-
-    function syncChips() {
-      $$('[data-qb-group]', rootEl).forEach(function (group) {
-        var name = group.getAttribute('data-qb-group');
-        $$('.qb__chip', group).forEach(function (chip) {
-          var v = chip.getAttribute('data-value');
-          var on = name === 'features' ? state.features.indexOf(v) > -1 : state[name] === v;
-          chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-      });
-    }
-    function summaryLines(rec) {
-      var en = QB_COPY.en;
-      var lines = [
-        'Hi Chirag, I built a quote on your site.',
-        '',
-        'Business: ' + en.biz[state.business],
-        'Pages: ' + state.pages,
-        'Features: ' + (state.features.length ? state.features.map(function (x) { return en.feat[x]; }).join(', ') : 'Starter site only'),
-        'Recommended: ' + en.pkg[rec.tier - 1] + ' — ₹' + QB_TIERS[rec.tier - 1].price.toLocaleString('en-IN') + ' (estimate)',
-        '',
-        'Please confirm my fixed quote.'
-      ];
-      return lines;
-    }
-    function render(animateIt) {
-      var T = QB_COPY[lang] || QB_COPY.en;
-      var rec = qbRecommend(state.pages, state.features);
-      var price = QB_TIERS[rec.tier - 1].price;
-      $('[data-qb-recommended]', rootEl).textContent = T.recommended;
-      $('[data-qb-pkg]', rootEl).textContent = T.pkg[rec.tier - 1];
-      $('[data-qb-why]', rootEl).textContent = T.whyLabel + rec.why.map(function (k) { return T.why[k]; }).join('; ') + '.';
-      $('[data-qb-inc-label]', rootEl).textContent = T.included;
-      $('[data-qb-scope-label]', rootEl).textContent = T.scoped;
-      $('[data-qb-included]', rootEl).innerHTML = T.inc[rec.tier - 1].map(function (x) {
-        return '<li>' + x + '</li>';
-      }).join('');
-      var scoped = [T.domain];
-      if (state.features.indexOf('google') > -1) scoped.push(T.google);
-      $('[data-qb-scoped]', rootEl).innerHTML = scoped.map(function (x) {
-        return '<li>' + x + '</li>';
-      }).join('');
-      $('[data-qb-timeline]', rootEl).textContent = T.timeline;
-      $('[data-qb-fixed]', rootEl).textContent = T.fixed;
-      var wa = $('[data-qb-whatsapp]', rootEl);
-      wa.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
-        encodeURIComponent(summaryLines(rec).join('\n'));
-      var priceEl = $('[data-qb-price]', rootEl);
-      if (animateIt && anime && !reduce) {
-        var obj = { v: currentPrice };
-        anime.animate(obj, {
-          v: price, duration: 700, ease: 'outQuint',
-          onUpdate: function () { priceEl.textContent = '₹' + Math.round(obj.v).toLocaleString('en-IN'); }
-        });
-        anime.animate($$('.qb__chip[aria-pressed="true"]', rootEl), {
-          scale: [0.96, 1], duration: 380, delay: anime.stagger(45), ease: 'outBack'
-        });
-        if (anime.svg && anime.svg.createDrawable) {
-          anime.animate(anime.svg.createDrawable($$('.qb-arch-path', rootEl)), {
-            draw: ['0 0', '0 1'], duration: 900, delay: anime.stagger(120), ease: 'inOutQuad'
-          });
-        }
-      } else {
-        priceEl.textContent = '₹' + price.toLocaleString('en-IN');
-      }
-      currentPrice = price;
-      return rec;
-    }
-    function updateHash() {
-      if (!history.replaceState) return;
-      var hash = '#quote?b=' + state.business + '&p=' + state.pages +
-        (state.features.length ? '&f=' + state.features.join(',') : '');
-      history.replaceState(null, '', hash);
-    }
-    $$('[data-qb-group]', rootEl).forEach(function (group) {
-      var name = group.getAttribute('data-qb-group');
-      $$('.qb__chip', group).forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var v = chip.getAttribute('data-value');
-          if (name === 'features') {
-            var i = state.features.indexOf(v);
-            if (i > -1) state.features.splice(i, 1); else state.features.push(v);
-          } else { state[name] = v; }
-          syncChips(); render(true); updateHash();
-        });
-      });
-    });
-    var copyBtn = $('[data-qb-copy]', rootEl);
-    if (copyBtn) copyBtn.addEventListener('click', function () {
-      var T = QB_COPY[lang] || QB_COPY.en;
-      var rec = qbRecommend(state.pages, state.features);
-      var text = summaryLines(rec).join('\n');
-      var status = $('[data-qb-status]', rootEl);
-      function done(ok) { if (status) status.textContent = ok ? T.copied : T.copyFail; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-      } else { done(false); }
-    });
-    doc.addEventListener('sb:langchange', function () { render(false); });
-
-    /* Anime.js v4, same CDN pattern as the atelier demo. Lazy: only
-       when the builder nears the viewport. Builder works without it. */
-    function loadAnime() {
-      if (animeTried) return; animeTried = true;
-      if (reduce || !window.Promise) return;
-      import('https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm').then(function (mod) {
-        anime = mod;
-        anime.animate($$('.qb__chip', rootEl), {
-          y: [10, 0], opacity: [0, 1], delay: anime.stagger(35, { from: 'center' }),
-          duration: 480, ease: 'outQuint'
-        });
-        render(true);
-      }).catch(function () { anime = null; });
-    }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { loadAnime(); io.disconnect(); }
-      }, { rootMargin: '240px' });
-      io.observe(rootEl);
-    } else { loadAnime(); }
-
-    syncChips(); render(false);
-    if (fromHash) {
-      var section = doc.getElementById('quote');
-      if (section) setTimeout(function () { scrollToEl(section); }, 60);
-    }
-  }
-
-
-  /* ─── Quote form (WhatsApp) ───
-     The form builds a prefilled WhatsApp message from the enquiry and
-     opens it in WhatsApp, so the visitor only has to tap send. There is
-     no form backend and nothing is stored on the site. */
+  /* ─── Quote form (Web3Forms) ─── */
   function initQuoteForm() {
     var forms = $$('form[data-quote-form]');
     forms.forEach(function (form) {
       var status = form.querySelector('[data-quote-status]');
-      function field(name) {
-        var el = form.querySelector('[name="' + name + '"]');
-        return el ? el.value.trim() : '';
-      }
-      function setStatus(text, ok) {
-        if (!status) return;
-        status.textContent = text;
-        status.className = 'quote-status ' + (ok ? 'quote-status--ok' : 'quote-status--err');
-      }
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var submitLabel = submitBtn ? submitBtn.textContent : '';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var botcheck = form.querySelector('input[name="botcheck"]');
-        if (botcheck && botcheck.checked) return;
+        if (botcheck && botcheck.value) return;
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+        if (status) { status.textContent = ''; status.className = 'quote-status'; }
 
-        var name = field('name');
-        var email = field('email');
-        var phone = field('phone');
-        var business = field('business');
-        var message = field('message');
+        var data = new FormData(form);
+        var payload = {};
+        data.forEach(function (v, k) { payload[k] = v; });
+        payload.access_key = WEB3FORMS_ACCESS_KEY;
+        payload.subject = 'New website enquiry — Salian Builds';
 
-        /* Status copy follows the page language. Translations added
-           2026-12-28, pending Chirag's review. */
-        var STATUS = {
-          en: { name: 'your name', email: 'a valid email', message: 'what you need',
-                add: function (list) { return 'Please add ' + list + '.'; },
-                opening: 'Opening WhatsApp with your enquiry filled in — just tap send there.' },
-          hi: { name: 'अपना नाम', email: 'सही ईमेल', message: 'आपको क्या चाहिए',
-                add: function (list) { return 'कृपया जोड़ें: ' + list + '।'; },
-                opening: 'आपकी पूछताछ के साथ WhatsApp खुल रहा है — वहाँ बस भेजें दबाएँ।' },
-          mr: { name: 'तुमचे नाव', email: 'बरोबर ईमेल', message: 'तुम्हाला काय हवे',
-                add: function (list) { return 'कृपया जोडा: ' + list + '.'; },
-                opening: 'तुमच्या चौकशीसह WhatsApp उघडत आहे — तिथे फक्त पाठवा दाबा.' }
-        };
-        var T = STATUS[lang] || STATUS.en;
-        var problems = [];
-        if (!name) problems.push(['name', T.name]);
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(['email', T.email]);
-        if (!message) problems.push(['message', T.message]);
-        ['name', 'email', 'message'].forEach(function (n) {
-          var el = form.querySelector('[name="' + n + '"]');
-          if (el) el.removeAttribute('aria-invalid');
-        });
-        if (problems.length) {
-          problems.forEach(function (p) {
-            var el = form.querySelector('[name="' + p[0] + '"]');
-            if (el) el.setAttribute('aria-invalid', 'true');
-          });
-          setStatus(T.add(problems.map(function (p) { return p[1]; }).join(', ')), false);
-          var first = form.querySelector('[name="' + problems[0][0] + '"]');
-          if (first) first.focus();
+        var keyUnset = (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY');
+        if (keyUnset) {
+          // mailto fallback
+          var name = (payload.name || '').toString();
+          var email = (payload.email || '').toString();
+          var phone = (payload.phone || '').toString();
+          var message = (payload.message || '').toString();
+          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPhone/WhatsApp: ' + phone + '\n\n' + message);
+          var mailto = 'mailto:chiragsalian1601@gmail.com?subject=' + encodeURIComponent('Website enquiry') + '&body=' + body;
+          window.location.href = mailto;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+          if (status) { status.textContent = 'Opened your email app. Or WhatsApp me at +91 90049 10077.'; status.className = 'quote-status quote-status--ok'; }
           return;
         }
 
-        var lines = [
-          'Hi Chirag, I would like a quote for a website.',
-          '',
-          'Name: ' + name,
-          'Email: ' + email
-        ];
-        if (phone) lines.push('Phone / WhatsApp: ' + phone);
-        if (business) lines.push('Business: ' + business);
-        lines.push('', 'What I need:', message);
-
-        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-        var opened = window.open(url, '_blank');
-        if (opened) {
-          setStatus(T.opening, true);
-        } else {
-          window.location.href = url;
-        }
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (json) {
+          if (json && json.success) {
+            form.reset();
+            if (status) { status.textContent = 'Thank you — I\'ll reply within a day with a price and timeline.'; status.className = 'quote-status quote-status--ok'; }
+          } else {
+            throw new Error((json && json.message) || 'Submission failed');
+          }
+        }).catch(function (err) {
+          if (status) { status.textContent = 'Couldn\'t send just now. WhatsApp me at +91 90049 10077 or email chiragsalian1601@gmail.com.'; status.className = 'quote-status quote-status--err'; }
+        }).finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+        });
       });
     });
   }
@@ -1501,9 +1292,9 @@
   }
 
   if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', function () { initQuoteBuilder(); initQuoteForm(); initWhatsAppLinks(); });
+    doc.addEventListener('DOMContentLoaded', function () { initQuoteForm(); initWhatsAppLinks(); });
   } else {
-    initQuoteBuilder(); initQuoteForm(); initWhatsAppLinks();
+    initQuoteForm(); initWhatsAppLinks();
   }
 
   window.SalianEdition = {
@@ -1521,6 +1312,3 @@
   };
   }
 })();
-
-/* nav current dot (reference structure pass) */
-(function(){var links=[].slice.call(document.querySelectorAll('.topnav a[data-spy]'));if(!links.length||!('IntersectionObserver' in window))return;var map={};links.forEach(function(a){map[a.getAttribute('data-spy')]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('is-current')});var a=map[e.target.id];if(a)a.classList.add('is-current')}})},{rootMargin:'-40% 0px -55% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();

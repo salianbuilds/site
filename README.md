@@ -1,6 +1,6 @@
 # Sample websites — Chirag
 
-Edition 02 homepage (shop-counter staging, 2026-12-28). Four demo websites for small businesses, built to show what a client actually gets. Plain HTML, CSS and JavaScript — no build step, no install. Open any file by double-clicking it.
+Four demo websites for small businesses, built to show what a client actually gets. Plain HTML, CSS and JavaScript — no build step, no install. Open any file by double-clicking it.
 
 ## What's here
 
@@ -8,16 +8,12 @@ Edition 02 homepage (shop-counter staging, 2026-12-28). Four demo websites for s
 |---|---|
 | `files/index.html` | My services and prices page |
 | `files/demos/index.html` | Hub page listing the four samples |
-| `files/demos/salon/` | Sample 1 — Package 1, a starter business website (from ₹3,000) |
-| `files/demos/coaching/` | Sample 2 — Package 2, a proper business website with a working enquiry form (from ₹6,000) |
-| `files/demos/gym/` | Sample 3 — memberships with an online checkout demo screen (shown with Package 3, from ₹9,000; see note below) |
-| `files/demos/inbox/` | Enquiry-inbox demo for the Package 3 database tier (fictional data, localStorage) |
-| `files/sample-quote.html` | Sample one-page fixed quote (fictional business, printable) |
-| `files/demos/atelier/` | Sample 4 — premium, animation-led brand site (shown with Package 4, selling and payments, from ₹25,000 estimate; see note below) |
+| `files/demos/salon/` | Sample 1 — simple business site (₹3,000) |
+| `files/demos/coaching/` | Sample 2 — site with a working enquiry form (₹6,000) |
+| `files/demos/gym/` | Sample 3 — memberships with an online checkout (₹9,000) |
+| `files/demos/atelier/` | Sample 4 — premium, animation-led brand site (₹25,000 estimate) |
 
-Every sample is a three-page site plus a photo-credits page, sharing one stylesheet per folder: home, a detail page, and a page where the customer does something (visit, book, pay, enquire).
-
-> Package/sample mapping note (decision pending, 2026-12-28): the homepage sells Package 3 (from ₹9,000) as a website with a database and Package 4 (from ₹25,000 estimate) as selling and payments, while the samples beside them demonstrate a gym checkout and a premium brand site respectively. Prices and promises are unchanged; aligning the samples with the packages (enquiry-inbox demo, sandbox checkout) is planned, and the final package definitions are Chirag's call.
+Every sample is a three-page site sharing one stylesheet per folder: home, a detail page, and a page where the customer does something (visit, book, pay, enquire).
 
 All four businesses are invented. They are demos of the work, not client projects.
 
@@ -38,9 +34,8 @@ The animation libraries load from a CDN at runtime. If they fail, or the visitor
 
 ## Notes on what is real vs simulated
 
-- The enquiry form in `files/demos/coaching/` stores submissions in the browser (localStorage) so the flow can be shown without a server.
-- The checkout in `files/demos/gym/` is a demo screen. On a live site it is replaced by Razorpay (UPI, cards, netbanking).
-- The enquiry inbox in `files/demos/inbox/` is simulated with fictional seeded data in localStorage; a real Package 3 build uses a database in the client's name.
+- The enquiry form in `demos/coaching/` stores submissions in the browser (localStorage) so the flow can be shown without a server.
+- The checkout in `demos/gym/` is a demo screen. On a live site it is replaced by Razorpay (UPI, cards, netbanking).
 - Photos are free-licence images (mostly Wikimedia Commons), copied into each sample's `assets/img/` folder. Each sample has a `credits.html` page listing the photographer, licence and source.
 
 ## Publishing it free with GitHub Pages
