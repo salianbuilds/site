@@ -32,8 +32,6 @@
     'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js': 'sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm',
     'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
     'https://unpkg.com/split-type@0.3.4/umd/index.min.js': 'sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X',
-    'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu',
-    'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js': 'sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu'
   };
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -51,12 +49,6 @@
     return loadScript(cdn).catch(function () { return loadScript(fallback); })
       .catch(function () { return false; });
   }
-  function renderLucide() {
-    if (window.lucide && window.lucide.createIcons) {
-      try { window.lucide.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
-    }
-  }
-
   ensure('gsap',
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
     'https://unpkg.com/gsap@3.12.5/dist/gsap.min.js'
@@ -64,14 +56,11 @@
     return Promise.all([
       ensure('ScrollTrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', 'https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js'),
       ensure('Lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js', 'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js'),
-      ensure('Flip', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js', 'https://unpkg.com/gsap@3.12.5/dist/Flip.min.js'),
-      ensure('SplitType', 'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js', 'https://unpkg.com/split-type@0.3.4/umd/index.min.js'),
-      ensure('lucide', 'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js', 'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js')
+      ensure('SplitType', 'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js', 'https://unpkg.com/split-type@0.3.4/umd/index.min.js')
     ]);
   }).then(boot, boot);
 
   function boot() {
-    renderLucide();
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
@@ -200,7 +189,21 @@
     doc.dispatchEvent(new CustomEvent('sb:langchange', { detail: { lang: next } }));
   }
 
+  /* Flip is only needed for the language-switch card animation, so it
+     lazy-loads on first intent to switch instead of blocking boot. If it
+     has not arrived by the click, applyLang simply skips the Flip tween
+     (the same fallback as a CDN failure today). */
+  var flipRequested = false;
+  function preloadFlip() {
+    if (flipRequested || window.Flip || !motion) return;
+    flipRequested = true;
+    ensure('Flip', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js', 'https://unpkg.com/gsap@3.12.5/dist/Flip.min.js')
+      .then(function () { if (window.Flip && gsap) gsap.registerPlugin(window.Flip); });
+  }
   $$('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('pointerenter', preloadFlip);
+    btn.addEventListener('focus', preloadFlip);
+    btn.addEventListener('touchstart', preloadFlip, { passive: true });
     btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang-btn')); });
   });
 
@@ -1015,16 +1018,13 @@
       var banner = doc.createElement('a');
       banner.className = 'next-chapter';
       banner.href = nc.href;
-      banner.innerHTML = '<div class="wrap"><div><p class="meta">' + nc.meta + '</p><p class="nc-title">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class="nc-go">Open the chapter<i data-lucide="arrow-right" aria-hidden="true"></i></span></div>';
+      banner.innerHTML = '<div class="wrap"><div><p class="meta">' + nc.meta + '</p><p class="nc-title">' + nc.title + ' <em>' + nc.hi + '</em></p></div><span class="nc-go">Open the chapter<svg class="nc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>';
       var footer = doc.querySelector('footer.footer');
       if (footer && footer.parentNode) footer.parentNode.insertBefore(banner, footer);
       renderIcons();
     }
 
     function renderIcons() {
-      if (window.lucide && window.lucide.createIcons) {
-        try { window.lucide.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
-      }
     }
     renderIcons();
   })();
@@ -1047,16 +1047,8 @@
   (function () {
     if (!motion) return;
 
-    function renderIcons(lib) {
-      if (lib && lib.createIcons) {
-        try { lib.createIcons({ attrs: { 'stroke-width': 1.25 } }); } catch (e) {}
-      }
-    }
-
     Promise.resolve().then(function () {
-      var FlipLib = window.Flip, Split = window.SplitType, Lucide = window.lucide;
-      if (FlipLib) gsap.registerPlugin(FlipLib);
-      renderIcons(Lucide);
+      var Split = window.SplitType;
 
       /* English headings only: Devanagari stays whole-word / whole-line. */
       var splitPairs = [];
@@ -1081,7 +1073,7 @@
       doc.addEventListener('sb:langchange', function () {
         splitPairs.forEach(function (pair) { try { pair.inst.revert(); } catch (e) {} });
         splitPairs.length = 0;
-        setTimeout(function () { buildSplits(); renderIcons(Lucide); if (ST) ST.refresh(); }, 0);
+        setTimeout(function () { buildSplits(); if (ST) ST.refresh(); }, 0);
       });
 
       /* Floating petals: crisp vector geometry, never a raster mask. */
